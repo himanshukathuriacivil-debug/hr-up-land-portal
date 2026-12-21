@@ -8,6 +8,13 @@ import secrets
 import sqlite3
 import ssl
 import tempfile
+import gc
+import threading
+import pyarrow as pa
+import pyarrow.parquet as pq
+
+_PARQUET_LOCK = threading.Lock()
+_TILE_SEM = threading.Semaphore(4)
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -813,19 +820,27 @@ def _query_khasras_bbox(cfg: dict, min_lon: float, min_lat: float, max_lon: floa
 
     if mode == "parquet" and vpath.lower().endswith(".parquet"):
         try:
-            df = pd.read_parquet(
-                vpath,
-                filters=[
-                    ("xmax", ">=", min_lon),
-                    ("xmin", "<=", max_lon),
-                    ("ymax", ">=", min_lat),
-                    ("ymin", "<=", max_lat),
-                ],
-            )
-            if df.empty:
-                return []
-            if len(df) > limit:
-                df = df.head(limit)
+            with _PARQUET_LOCK:
+                table = pq.read_table(
+                    vpath,
+                    filters=[
+                        ("xmax", ">=", min_lon),
+                        ("xmin", "<=", max_lon),
+                        ("ymax", ">=", min_lat),
+                        ("ymin", "<=", max_lat),
+                    ],
+                    use_threads=False,
+                    memory_map=True,
+                )
+                if table.num_rows == 0:
+                    del table
+                    pa.default_memory_pool().release_unused()
+                    return []
+                if table.num_rows > limit:
+                    table = table.slice(0, limit)
+                df = table.to_pandas()
+                del table
+
             parsed = shapely.from_wkb(df["geometry"].tolist(), on_invalid="ignore")
             non_geom_cols = [c for c in df.columns if c not in ("geometry", "xmin", "ymin", "xmax", "ymax")]
             records = df[non_geom_cols].to_dict(orient="records") if non_geom_cols else [{} for _ in range(len(df))]
@@ -840,6 +855,9 @@ def _query_khasras_bbox(cfg: dict, min_lon: float, min_lat: float, max_lon: floa
                     "geometry": mapping(g),
                     "properties": meta,
                 })
+            del df, parsed, records
+            pa.default_memory_pool().release_unused()
+            gc.collect()
         except Exception as e:
             print("Khasra Parquet query error:", e)
     elif mode == "geojson":
@@ -1333,7 +1351,7 @@ def get_khasras_geojson(bbox: str = Query(...)):
     if (max_lon - min_lon) > 0.08 or (max_lat - min_lat) > 0.08:
         return JSONResponse({"type": "FeatureCollection", "features": [], "hint": "Zoom in closer to view Khasra parcels"})
 
-    feats = _query_khasras_bbox(cfg, min_lon, min_lat, max_lon, max_lat, limit=1200)
+    feats = _query_khasras_bbox(cfg, min_lon, min_lat, max_lon, max_lat, limit=500)
     return JSONResponse({"type": "FeatureCollection", "features": feats})
 
 
@@ -2140,7 +2158,8 @@ def api_up_wms_tile(
     width: int = Query(256),
     height: int = Query(256),
 ):
-    content, ctype = fetch_up_wms_tile(gis_code, bbox, width=width, height=height)
+    with _TILE_SEM:
+        content, ctype = fetch_up_wms_tile(gis_code, bbox, width=width, height=height)
     return Response(content=content, media_type=ctype)
 
 
