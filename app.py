@@ -1,8 +1,10 @@
+import base64
 import io
 import json
 import math
 import os
 import re
+import secrets
 import sqlite3
 import ssl
 import tempfile
@@ -13,7 +15,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import pandas as pd
 import shapely
-from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
@@ -98,9 +100,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-import base64, os, secrets
-from fastapi import Request
-from fastapi.responses import Response
+
 
 @app.middleware("http")
 async def basic_auth_middleware(request: Request, call_next):
@@ -134,6 +134,8 @@ async def basic_auth_middleware(request: Request, call_next):
         status_code=401,
         headers={"WWW-Authenticate": 'Basic realm="Land Intelligence Portal"'},
     )
+
+
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 SQFT_PER_ACRE = 43560.0
@@ -529,7 +531,7 @@ def _default_overlay_config() -> dict:
             "raster_bounds": [[28.28784, 76.82657], [28.55523, 77.13585]],
             "service_url": "",
             "wms_layers": "",
-            "referer": "https://onemapggm.gmda.gov.in/",
+            "referer": "[https://onemapggm.gmda.gov.in/](https://onemapggm.gmda.gov.in/)",
             "opacity": 0.55,
             "source_label": "DTCP Haryana Final Development Plan 2031",
         },
@@ -540,7 +542,7 @@ def _default_overlay_config() -> dict:
             "raster_bounds": [[28.4550, 76.9550], [28.4950, 76.9950]],
             "service_url": "",
             "wms_layers": "",
-            "referer": "https://jamabandi.nic.in/",
+            "referer": "[https://jamabandi.nic.in/](https://jamabandi.nic.in/)",
             "opacity": 0.85,
             "source_label": "HARSAC / Jamabandi Haryana Cadastral Map",
         },
@@ -645,41 +647,6 @@ def _extract_khasra_meta(props: dict, uid: str = "") -> dict:
         ),
         substr_keys=("murr", "murab", "mustil", "musteel", "rect"),
         exclude_substrs=("area", "len", "code"),
-    )import base64, os, secrets
-from fastapi import Request
-from fastapi.responses import Response
-
-@app.middleware("http")
-async def basic_auth_middleware(request: Request, call_next):
-    # Allow Render's internal health checks (HEAD /)
-    if request.method == "HEAD":
-        return await call_next(request)
-
-    users_env = os.getenv("PORTAL_USERS", "").strip()
-    if not users_env:
-        return await call_next(request)  # No auth if env var is unset (e.g., local PC)
-
-    valid_users = {}
-    for pair in users_env.split(","):
-        if ":" in pair:
-            u, p = pair.strip().split(":", 1)
-            valid_users[u.strip()] = p.strip()
-
-    auth = request.headers.get("Authorization", "")
-    if auth.startswith("Basic "):
-        try:
-            decoded = base64.b64decode(auth.split(" ", 1)[1]).decode("utf-8")
-            username, password = decoded.split(":", 1)
-            expected = valid_users.get(username)
-            if expected is not None and secrets.compare_digest(password, expected):
-                return await call_next(request)
-        except Exception:
-            pass
-
-    return Response(
-        content="Unauthorized — Company Login Required",
-        status_code=401,
-        headers={"WWW-Authenticate": 'Basic realm="Land Intelligence Portal"'},
     )
     khasra = _pick(
         (
@@ -1447,7 +1414,7 @@ def proxy_govt_wms_or_arcgis(
 
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-        "Referer": cfg.get("referer") or "https://onemapggm.gmda.gov.in/",
+        "Referer": cfg.get("referer") or "[https://onemapggm.gmda.gov.in/](https://onemapggm.gmda.gov.in/)",
         "Accept": "image/png,image/*;q=0.9,*/*;q=0.8",
     }
     try:
@@ -2216,4 +2183,3 @@ def api_up_get_calibration(gis_code: str = Query(...)):
 @app.post("/api/up/calibration")
 def api_up_set_calibration(req: UpCalibrationRequest):
     return JSONResponse(set_up_calibration(req.gis_code, req.dx_m, req.dy_m, req.preferred_mode))
-
