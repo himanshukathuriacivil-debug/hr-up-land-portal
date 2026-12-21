@@ -2,6 +2,9 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
+ENV MALLOC_ARENA_MAX=2 \
+    ARROW_DEFAULT_MEMORY_POOL=system
+
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libexpat1 \
     libgeos-dev \
@@ -21,4 +24,4 @@ RUN mkdir -p static data/overlays && \
     -o data/overlays/gurgaon_khasras.parquet
 
 EXPOSE 7860
-CMD ["sh", "-c", "uvicorn app:app --host 0.0.0.0 --port ${PORT:-7860}"]
+CMD ["sh", "-c", "uvicorn app:app --host 0.0.0.0 --port ${PORT:-7860} --limit-concurrency 20"]
