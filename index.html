@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gurgaon Land & Development Feasibility Engine</title>
+  <title>HR & UP Land Intelligence Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css" />
@@ -26,33 +26,97 @@
       line-height: 1.2;
       white-space: nowrap;
     }
+    /* Strict Region Isolation */
+    body[data-active-region="up"] [data-region="haryana"],
+    body[data-active-region="haryana"] [data-region="up"],
+    body[data-active-region="none"] [data-region="haryana"],
+    body[data-active-region="none"] [data-region="up"] {
+      display: none !important;
+    }
+    body[data-active-region="up"] .leaflet-draw {
+      display: none !important;
+    }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-800 overflow-hidden">
+<body data-active-region="none" class="bg-slate-100 text-slate-800 overflow-hidden">
+
+  <!-- FULL-SCREEN REGION SELECTOR GATE (SHOWN AFTER LOGIN) -->
+  <div id="regionGate" class="fixed inset-0 z-[5000] bg-slate-950 text-white flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-3xl space-y-6 my-auto">
+      <div class="text-center space-y-2">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-emerald-500 text-slate-950 font-black text-lg shadow-lg">LI</div>
+        <h1 class="text-2xl sm:text-3xl font-black tracking-tight">Select Your Working Region</h1>
+        <p class="text-sm text-slate-300">Choose a state workspace to load its dedicated maps, cadastral layers, and tools.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- HARYANA CARD -->
+        <button type="button" onclick="selectRegion('haryana')" class="text-left group rounded-2xl border border-emerald-500/40 bg-slate-900 hover:bg-slate-800/90 hover:border-emerald-400 p-6 transition shadow-xl space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 text-xs font-black tracking-wide">HR</span>
+            <span class="text-emerald-400 text-xs font-bold group-hover:translate-x-0.5 transition">Open Workspace →</span>
+          </div>
+          <div>
+            <h2 class="text-xl font-extrabold text-white">Haryana</h2>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+              FDP 2031 Master Plan, Khasra parcels, Metro TOD corridors, HARERA supply, DTCP 2026 bylaws, Collector Rates, Jamabandi Ownership &amp; DOCX reports.
+            </p>
+          </div>
+          <p class="text-[10px] text-amber-300/90 pt-1 border-t border-slate-800">
+            Note: Render Free loads Gurugram Khasras (~69 MB); the full 1.4 GB Haryana file runs locally only.
+          </p>
+        </button>
+
+        <!-- UTTAR PRADESH CARD -->
+        <button type="button" onclick="selectRegion('up')" class="text-left group rounded-2xl border border-sky-500/40 bg-slate-900 hover:bg-slate-800/90 hover:border-sky-400 p-6 transition shadow-xl space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg bg-sky-500 text-slate-950 text-xs font-black tracking-wide">UP</span>
+            <span class="text-sky-400 text-xs font-bold group-hover:translate-x-0.5 transition">Open Workspace →</span>
+          </div>
+          <div>
+            <h2 class="text-xl font-extrabold text-white">Uttar Pradesh (UP)</h2>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+              Live UP BhuNaksha cadastral maps across UP districts with District → Tehsil → Village → Khasra/Plot search and WMS alignment tools.
+            </p>
+          </div>
+          <p class="text-[10px] text-sky-300/90 pt-1 border-t border-slate-800">
+            Hides Haryana feasibility, HARERA, and FDP 2031 panels for a clean UP workspace.
+          </p>
+        </button>
+      </div>
+
+      <p class="text-center text-[11px] text-slate-400">
+        You can switch between Haryana and Uttar Pradesh anytime using the <b>Switch Region</b> button in the top bar.
+      </p>
+    </div>
+  </div>
 
   <!-- TOP NAVIGATION BAR -->
   <header class="h-16 bg-slate-900 text-white px-4 flex items-center justify-between shadow-md gap-2">
-    <div class="flex items-center gap-3 shrink-0">
-      <div class="w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center font-black text-slate-950 text-sm">GF</div>
-      <div>
-        <h1 class="text-sm sm:text-base font-bold leading-tight">Gurgaon Development Feasibility Engine</h1>
-        <p id="headerStats" class="text-[11px] text-slate-300">Loading HARERA, DTCP Bylaws & GIS layers...</p>
+    <div class="flex items-center gap-3 shrink-0 min-w-0">
+      <div id="headerBrandBadge" class="w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center font-black text-slate-950 text-sm shrink-0">LI</div>
+      <div class="min-w-0">
+        <h1 id="headerTitle" class="text-sm sm:text-base font-bold leading-tight truncate">HR &amp; UP Land Intelligence Portal</h1>
+        <p id="headerStats" class="text-[11px] text-slate-300 truncate">Select a region to begin</p>
       </div>
     </div>
 
-    <!-- CONTROLS: REPORT EXPORT, OVERLAYS, SECTOR JUMP, LAT/LON -->
-    <div class="flex items-center gap-2 flex-wrap justify-end">
-      <button id="exportDocxBtn" onclick="downloadFeasibilityReport()" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow">
-        📄 Download Report (.docx)
+    <!-- CONTROLS: REGION SWITCH, REPORT EXPORT, OVERLAYS, SECTOR JUMP, LAT/LON -->
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="regionSwitchBtn" type="button" onclick="openRegionGate()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold text-xs shrink-0">
+        ⇄ Switch Region
       </button>
-      <button onclick="openOverlayModal()" class="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs">
+      <button id="exportDocxBtn" data-region="haryana" onclick="downloadFeasibilityReport()" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow hidden sm:inline-flex items-center">
+        📄 Report (.docx)
+      </button>
+      <button id="overlaysHeaderBtn" data-region="haryana" onclick="openOverlayModal()" class="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs hidden md:inline-flex items-center">
         🗺️ Overlays
       </button>
-      <select id="sectorJump" onchange="jumpToSector()" class="rounded-lg bg-slate-800 border border-slate-700 text-xs px-2 py-1.5 text-slate-100">
+      <select id="sectorJump" data-region="haryana" onchange="jumpToSector()" class="rounded-lg bg-slate-800 border border-slate-700 text-xs px-2 py-1.5 text-slate-100 max-w-[165px]">
         <option value="">Jump to Sector...</option>
       </select>
-      <input id="latLonInput" type="text" placeholder="Lat, Lon (e.g. 28.4507, 77.0738)" class="rounded-lg bg-slate-800 border border-slate-700 text-xs px-2.5 py-1.5 w-44 text-white placeholder-slate-400" />
-      <button onclick="analyzeFromLatLonInput()" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">
+      <input id="latLonInput" type="text" placeholder="Lat, Lon (e.g. 28.4507, 77.0738)" class="rounded-lg bg-slate-800 border border-slate-700 text-xs px-2.5 py-1.5 w-40 lg:w-44 text-white placeholder-slate-400" />
+      <button id="latLonActionBtn" onclick="analyzeFromLatLonInput()" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">
         Analyze
       </button>
     </div>
@@ -65,10 +129,10 @@
     <div class="lg:col-span-6 relative">
       <div id="map"></div>
 
-      <!-- FLOATING OVERLAY CONTROLS -->
-      <div class="absolute bottom-4 left-4 z-[500] bg-white/95 backdrop-blur rounded-xl shadow-lg border border-slate-200 p-3 text-xs space-y-2 w-72">
+      <!-- FLOATING OVERLAY CONTROLS (HARYANA ONLY) -->
+      <div id="haryanaOverlayBox" data-region="haryana" class="absolute bottom-4 left-4 z-[500] bg-white/95 backdrop-blur rounded-xl shadow-lg border border-slate-200 p-3 text-xs space-y-2 w-72">
         <div class="flex items-center justify-between border-b border-slate-100 pb-1.5">
-          <p class="font-bold text-[10px] uppercase tracking-wider text-slate-500">GIS Map Overlays</p>
+          <p class="font-bold text-[10px] uppercase tracking-wider text-slate-500">Haryana GIS Overlays</p>
           <button onclick="openOverlayModal()" class="text-[11px] font-bold text-sky-700 hover:underline">⚙️ Setup / Upload</button>
         </div>
 
@@ -100,17 +164,17 @@
             <span class="text-[10px] text-slate-400">Opacity</span>
             <input id="opKhasra" type="range" min="0.1" max="1" step="0.05" value="0.85" oninput="updateLayerOpacity('khasra', this.value)" class="w-full h-1.5 accent-cyan-500" />
           </div>
-          <p id="khasraZoomHint" class="hidden pl-5 text-[10px] text-cyan-700 font-semibold">Zoom in (≥14) to view & click Khasras</p>
+          <p id="khasraZoomHint" class="hidden pl-5 text-[10px] text-cyan-700 font-semibold">Zoom in (≥14) to view &amp; click Khasras</p>
         </div>
 
         <div class="pt-1.5 border-t border-slate-100 space-y-1">
           <label class="flex items-center gap-2 cursor-pointer">
             <input id="chkMetro" type="checkbox" checked onchange="toggleOverlay('metro')" />
-            <span>Metro Lines & Stations (TOD)</span>
+            <span>Metro Lines &amp; Stations (TOD)</span>
           </label>
           <label class="flex items-center gap-2 cursor-pointer">
             <input id="chkCatalysts" type="checkbox" checked onchange="toggleOverlay('catalysts')" />
-            <span>Growth Catalysts & Buffers</span>
+            <span>Growth Catalysts &amp; Buffers</span>
           </label>
           <label class="flex items-center gap-2 cursor-pointer">
             <input id="chkHarera" type="checkbox" checked onchange="toggleOverlay('harera')" />
@@ -123,28 +187,40 @@
         </div>
       </div>
 
-      <!-- MULTI-KHASRA SELECTION PILL -->
-      <div id="khasraSelectionBar" class="hidden absolute bottom-4 right-4 z-[500] bg-slate-900 text-white text-xs px-3 py-2 rounded-xl shadow-lg border border-cyan-400 flex items-center gap-2.5">
+      <!-- MULTI-KHASRA SELECTION PILL (HARYANA ONLY) -->
+      <div id="khasraSelectionBar" data-region="haryana" class="hidden absolute bottom-4 right-4 z-[500] bg-slate-900 text-white text-xs px-3 py-2 rounded-xl shadow-lg border border-cyan-400 flex items-center gap-2.5">
         <span id="khasraSelectionText" class="font-semibold"></span>
         <button onclick="clearKhasraSelection()" class="px-2 py-0.5 rounded bg-rose-600 hover:bg-rose-500 text-[10px] font-bold">Clear</button>
       </div>
 
       <!-- MAP HINT PILL -->
-      <div class="absolute top-3 left-14 z-[500] bg-slate-900/90 text-white text-[11px] px-3 py-1.5 rounded-full shadow pointer-events-none">
+      <div id="mapHintPill" class="absolute top-3 left-14 z-[500] bg-slate-900/90 text-white text-[11px] px-3 py-1.5 rounded-full shadow pointer-events-none">
         Click map, draw <b>Polygon</b>, or <b>Click / Shift+Click Khasras</b> to assemble a parcel
       </div>
     </div>
 
-    <!-- RIGHT: INSTITUTIONAL FEASIBILITY DOSSIER (NO VALUATION) -->
-    <div class="lg:col-span-6 dossier-scroll bg-slate-50 border-l border-slate-200 p-4 space-y-4">
+    <!-- RIGHT: WORKSPACE DOSSIER -->
+    <div id="dossierScroll" class="lg:col-span-6 dossier-scroll bg-slate-50 border-l border-slate-200 p-4 space-y-4">
 
-      <!-- SITE PARAMETERS BAR -->
-      <section class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 space-y-2.5">
+      <!-- UP REGION BANNER (SHOWN ONLY IN UP MODE) -->
+      <section id="upModeBanner" data-region="up" class="bg-sky-50 rounded-2xl p-4 shadow-sm border border-sky-200 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-sky-200 text-sky-900">Uttar Pradesh Workspace</span>
+          <h2 class="text-base font-extrabold text-slate-900 mt-1">UP BhuNaksha Live Cadastral Explorer</h2>
+          <p class="text-[11px] text-slate-600">Select District → Tehsil → Village in the UP BhuNaksha panel/controls to load live map tiles and inspect plots. Haryana panels are hidden in this view.</p>
+        </div>
+        <button type="button" onclick="selectRegion('haryana')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-emerald-700 text-white font-bold text-xs shrink-0">
+          Switch to Haryana
+        </button>
+      </section>
+
+      <!-- SITE PARAMETERS BAR (HARYANA ONLY) -->
+      <section id="haryanaSiteParams" data-region="haryana" class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <span id="corridorBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-indigo-100 text-indigo-800">Select a Location</span>
             <h2 id="siteTitle" class="text-base font-extrabold text-slate-900 mt-1">Click map, draw polygon, or enter Lat/Lon</h2>
-            <p id="siteSub" class="text-[11px] text-slate-500">Technical & Regulatory Feasibility: HARERA • DTCP Haryana 2026 Bylaws • Metro TOD • OSM POIs</p>
+            <p id="siteSub" class="text-[11px] text-slate-500">Technical &amp; Regulatory Feasibility: HARERA • DTCP Haryana 2026 Bylaws • Metro TOD • OSM POIs</p>
           </div>
           <div class="text-right">
             <p class="text-[10px] uppercase font-bold text-slate-400">Marketability</p>
@@ -182,17 +258,17 @@
         </div>
       </section>
 
-      <!-- TAB BAR -->
-      <div class="flex flex-wrap gap-2 text-xs">
-        <button id="tabBtn_overview" onclick="switchTab('overview')" class="tab-btn active px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white font-bold">1. Overview & Master Plan</button>
-        <button id="tabBtn_bylaws" onclick="switchTab('bylaws')" class="tab-btn px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white font-bold">2. Bylaws & Feasibility</button>
-        <button id="tabBtn_harera" onclick="switchTab('harera')" class="tab-btn px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white font-bold">3. Locality Comps (HARERA)</button>
-        <button id="tabBtn_collector" onclick="switchTab('collector')" class="tab-btn px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white font-bold">4. Collector Rates (2026-27)</button>
-        <button id="tabBtn_ownership" onclick="switchTab('ownership')" class="tab-btn px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white font-bold">5. Ownership <span id="ownTabBadge" class="ml-1 px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[9px]">0</span></button>
+      <!-- TAB BAR (INDIVIDUAL BUTTONS TAGGED SO UP_LAYER.JS TABS STAY VISIBLE) -->
+      <div id="portalTabBar" class="flex flex-wrap gap-2 text-xs">
+        <button id="tabBtn_overview" data-region="haryana" onclick="switchTab('overview')" class="tab-btn active px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white font-bold">1. Overview &amp; Master Plan</button>
+        <button id="tabBtn_bylaws" data-region="haryana" onclick="switchTab('bylaws')" class="tab-btn px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white font-bold">2. Bylaws &amp; Feasibility</button>
+        <button id="tabBtn_harera" data-region="haryana" onclick="switchTab('harera')" class="tab-btn px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white font-bold">3. Locality Comps (HARERA)</button>
+        <button id="tabBtn_collector" data-region="haryana" onclick="switchTab('collector')" class="tab-btn px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white font-bold">4. Collector Rates (2026-27)</button>
+        <button id="tabBtn_ownership" data-region="haryana" onclick="switchTab('ownership')" class="tab-btn px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white font-bold">5. Ownership <span id="ownTabBadge" class="ml-1 px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[9px]">0</span></button>
       </div>
 
       <!-- TAB 1: OVERVIEW & MASTER PLAN -->
-      <section id="tab_overview" class="space-y-3">
+      <section id="tab_overview" data-region="haryana" class="space-y-3">
         <!-- GIS ZONING & KHASRA IDENTITY BAR -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
           <div class="bg-amber-50/70 p-3 rounded-xl border border-amber-200">
@@ -204,7 +280,7 @@
           </div>
           <div class="bg-cyan-50/70 p-3 rounded-xl border border-cyan-200">
             <div class="flex justify-between items-center">
-              <p class="text-[10px] font-bold uppercase text-cyan-800">Khasra / Murabba & Village</p>
+              <p class="text-[10px] font-bold uppercase text-cyan-800">Khasra / Murabba &amp; Village</p>
               <button onclick="openOverlayModal('khasra')" class="text-[10px] font-bold text-cyan-900 underline">Configure</button>
             </div>
             <p id="ovKhasraInfo" class="text-xs font-extrabold text-slate-900 mt-1">--</p>
@@ -216,7 +292,7 @@
         <div id="mpDetailsCard" class="bg-white rounded-2xl p-4 shadow-sm border border-amber-200 space-y-2.5 text-xs">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
             <div>
-              <h3 class="text-xs font-bold uppercase text-amber-800">Master Plan 2031 (FDP) & TOD Compliance</h3>
+              <h3 class="text-xs font-bold uppercase text-amber-800">Master Plan 2031 (FDP) &amp; TOD Compliance</h3>
               <p id="mpDetailMethod" class="text-[10px] text-slate-500">--</p>
             </div>
             <span id="mpDetailBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900">--</span>
@@ -253,14 +329,14 @@
 
         <!-- SOCIAL & CIVIC INFRASTRUCTURE -->
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2.5">
-          <h3 class="text-xs font-bold uppercase text-slate-500">Social & Transit Infrastructure (Verified)</h3>
+          <h3 class="text-xs font-bold uppercase text-slate-500">Social &amp; Transit Infrastructure (Verified)</h3>
           <div id="poiCountsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
           <div id="nearestPoisList" class="text-xs space-y-1.5 pt-2 border-t border-slate-100"></div>
         </div>
 
         <!-- INFRASTRUCTURE CATALYSTS -->
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2">
-          <h3 class="text-xs font-bold uppercase text-slate-500">Upcoming & Operational Infrastructure Catalysts</h3>
+          <h3 class="text-xs font-bold uppercase text-slate-500">Upcoming &amp; Operational Infrastructure Catalysts</h3>
           <div id="catalystsList" class="space-y-1.5 text-xs"></div>
         </div>
 
@@ -268,11 +344,11 @@
       </section>
 
       <!-- TAB 2: BYLAWS, FSI & DEVELOPMENT FEASIBILITY (NO VALUATION) -->
-      <section id="tab_bylaws" class="hidden space-y-3">
+      <section id="tab_bylaws" data-region="haryana" class="hidden space-y-3">
         <div class="bg-indigo-50 rounded-2xl p-3.5 border border-indigo-200 text-xs flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p class="font-bold text-indigo-950 uppercase">Technical & Regulatory Development Feasibility (Non-Valuation)</p>
-            <p class="text-[11px] text-indigo-800">Evaluated strictly against DTCP Haryana / Haryana Building Code (2026) & Haryana TOD Policy corridor norms.</p>
+            <p class="font-bold text-indigo-950 uppercase">Technical &amp; Regulatory Development Feasibility (Non-Valuation)</p>
+            <p class="text-[11px] text-indigo-800">Evaluated strictly against DTCP Haryana / Haryana Building Code (2026) &amp; Haryana TOD Policy corridor norms.</p>
           </div>
           <button onclick="downloadFeasibilityReport()" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-indigo-700 text-white font-bold text-[11px]">
             📄 Export Detailed DOCX Report
@@ -281,14 +357,14 @@
 
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
           <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
-            <h3 class="text-xs font-bold uppercase text-slate-600">Haryana 2026 Typology & Permissible Built-Up Matrix</h3>
+            <h3 class="text-xs font-bold uppercase text-slate-600">Haryana 2026 Typology &amp; Permissible Built-Up Matrix</h3>
             <span class="text-[10px] text-slate-500">Source: DTCP Haryana / HBC 2026</span>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
               <thead class="bg-slate-100 text-[10px] uppercase text-slate-600">
                 <tr>
-                  <th class="px-3 py-2">Typology & Regulatory Criteria</th>
+                  <th class="px-3 py-2">Typology &amp; Regulatory Criteria</th>
                   <th class="px-3 py-2">Status</th>
                   <th class="px-3 py-2">Max GC</th>
                   <th class="px-3 py-2">Base FAR</th>
@@ -303,7 +379,7 @@
       </section>
 
       <!-- TAB 3: LOCALITY-MATCHED HARERA COMPARABLE SUPPLY & LAPSED RISK -->
-      <section id="tab_harera" class="hidden space-y-3">
+      <section id="tab_harera" data-region="haryana" class="hidden space-y-3">
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
           <div class="bg-white p-3 rounded-xl border border-slate-200">
             <p class="text-[10px] font-bold uppercase text-slate-400">Total in Catchment</p>
@@ -324,7 +400,7 @@
         </div>
 
         <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 space-y-2 text-xs">
-          <p class="font-bold uppercase text-[11px] text-slate-500">Top Developers & Launch Years in Locality</p>
+          <p class="font-bold uppercase text-[11px] text-slate-500">Top Developers &amp; Launch Years in Locality</p>
           <div id="topBuildersWrap" class="flex flex-wrap gap-1.5"></div>
           <div id="launchTimelineWrap" class="flex flex-wrap gap-1.5 pt-1"></div>
         </div>
@@ -364,7 +440,7 @@
       </section>
 
       <!-- TAB 4: OFFICIAL 2026-27 DC COLLECTOR RATES -->
-      <section id="tab_collector" class="hidden space-y-3">
+      <section id="tab_collector" data-region="haryana" class="hidden space-y-3">
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
           <div>
             <h3 class="text-sm font-bold text-slate-900">Official District Gurugram Collector Rates (2026–27)</h3>
@@ -375,7 +451,7 @@
       </section>
 
       <!-- TAB 5: SMART ON-DEMAND KHASRA OWNERSHIP (JAMABANDI CACHE + GEMINI) -->
-      <section id="tab_ownership" class="hidden space-y-3">
+      <section id="tab_ownership" data-region="haryana" class="hidden space-y-3">
         <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 space-y-2 text-xs">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -414,14 +490,14 @@
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-[10px] text-indigo-800">Note: Haryana rewrites Jamabandi roughly every 5 years — verify pending mutations (intkal) before disbursement.</span>
-            <button type="button" id="ownParseBtn" onclick="uploadAndParseNakal()" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold shrink-0">✨ Parse & Save to Cache</button>
+            <button type="button" id="ownParseBtn" onclick="uploadAndParseNakal()" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold shrink-0">✨ Parse &amp; Save to Cache</button>
           </div>
           <div id="ownUploadStatus" class="hidden p-2 rounded-lg bg-white border border-indigo-200 text-[11px]"></div>
         </div>
 
         <details id="ownManualDetails" class="bg-white rounded-2xl shadow-sm border border-slate-200 text-xs">
           <summary class="px-4 py-2.5 font-bold text-slate-800 cursor-pointer select-none bg-slate-50 rounded-2xl">
-            Step 3 — Manual Entry / Verify & Edit Ownership Record
+            Step 3 — Manual Entry / Verify &amp; Edit Ownership Record
           </summary>
           <div class="p-4 space-y-2.5 border-t border-slate-200">
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -449,7 +525,7 @@
 
             <div class="space-y-1.5">
               <div class="flex items-center justify-between">
-                <label class="text-[10px] font-bold uppercase text-slate-600">Owners (Malik) & Share (Hissa)</label>
+                <label class="text-[10px] font-bold uppercase text-slate-600">Owners (Malik) &amp; Share (Hissa)</label>
                 <button type="button" onclick="addOwnerRow()" class="px-2 py-0.5 rounded bg-slate-200 hover:bg-slate-300 text-[10px] font-bold">+ Add Owner</button>
               </div>
               <div id="moOwnersWrap" class="space-y-1.5"></div>
@@ -481,7 +557,7 @@
               <thead class="bg-slate-100 text-[10px] uppercase text-slate-600 sticky top-0">
                 <tr>
                   <th class="px-3 py-2">Khasra / Village</th>
-                  <th class="px-3 py-2">Owner(s) & Khewat</th>
+                  <th class="px-3 py-2">Owner(s) &amp; Khewat</th>
                   <th class="px-3 py-2">Area (Doc)</th>
                   <th class="px-3 py-2">Flags</th>
                   <th class="px-3 py-2 text-right">Actions</th>
@@ -501,7 +577,7 @@
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
       <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
         <div>
-          <h3 class="text-sm font-bold">GIS Overlay Manager — Master Plan 2031 & Khasra Map</h3>
+          <h3 class="text-sm font-bold">GIS Overlay Manager — Master Plan 2031 &amp; Khasra Map</h3>
           <p class="text-[11px] text-slate-300">Load local GeoJSON / GeoParquet / DTCP PDF-PNG OR connect live GMDA / HARSAC / Jamabandi WMS/ArcGIS URLs</p>
         </div>
         <button onclick="closeOverlayModal()" class="text-slate-300 hover:text-white text-sm font-bold">✕</button>
@@ -520,7 +596,7 @@
           <p id="ovUploadHint" class="text-[11px] text-indigo-800"></p>
           <div class="flex items-center gap-2">
             <input id="ovFileInput" type="file" accept=".geojson,.json,.parquet,.png,.jpg,.jpeg,.pdf" class="flex-1 text-xs" />
-            <button id="ovUploadBtn" onclick="uploadOverlayFile()" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold">Upload & Activate</button>
+            <button id="ovUploadBtn" onclick="uploadOverlayFile()" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold">Upload &amp; Activate</button>
           </div>
         </div>
 
@@ -587,6 +663,147 @@
   let lastAnalysis = null;
   let khasraFetchTimer = null;
 
+  // Region state
+  let activeRegion = "none";
+  let haryanaStatsText = "Loading HARERA, DTCP Bylaws & GIS layers...";
+  let upTagScheduled = false;
+
+  // ==================== REGION SELECTOR & ISOLATION ====================
+  function isUpInjectedNode(el) {
+    if (!el || el.nodeType !== 1) return false;
+    if (["regionGate", "overlayModal", "upModeBanner", "regionSwitchBtn", "headerTitle", "headerStats", "headerBrandBadge"].includes(el.id)) return false;
+    if (el.closest && (el.closest("#regionGate") || el.closest("#overlayModal") || el.closest("#upModeBanner"))) return false;
+    if (el.getAttribute("data-region") === "haryana") return false;
+    if (el.getAttribute("data-region") === "up") return true;
+
+    const id = el.id || "";
+    if (/bhunaksha|uttar/i.test(id) || /(^|[_-])up([_-]|$)/i.test(id) || /^up[A-Z]/.test(id)) return true;
+
+    const tag = el.tagName;
+    if ((tag === "BUTTON" || tag === "A" || tag === "LABEL") && el.textContent) {
+      const txt = el.textContent.trim();
+      if (txt.length < 60 && (/bhunaksha|uttar\s*pradesh/i.test(txt) || /\bUP\b/.test(txt))) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function tagInjectedUpElements() {
+    document.querySelectorAll("body *").forEach(el => {
+      if (isUpInjectedNode(el) && el.getAttribute("data-region") !== "up") {
+        el.setAttribute("data-region", "up");
+      }
+    });
+  }
+
+  function scheduleUpTagging() {
+    if (upTagScheduled) return;
+    upTagScheduled = true;
+    requestAnimationFrame(() => {
+      upTagScheduled = false;
+      tagInjectedUpElements();
+    });
+  }
+
+  function openRegionGate() {
+    document.getElementById("regionGate").classList.remove("hidden");
+  }
+
+  function removeHaryanaMapLayers() {
+    if (!map) return;
+    [metroLayer, catalystLayer, hareraLayer, poiLayer, sitePinLayer, drawnItems, masterPlanLeafletLayer, khasraLeafletLayer].forEach(lyr => {
+      if (lyr && map.hasLayer(lyr)) map.removeLayer(lyr);
+    });
+    const hint = document.getElementById("khasraZoomHint");
+    if (hint) hint.classList.add("hidden");
+  }
+
+  function activateHaryanaMapLayers() {
+    if (!map) return;
+    if (document.getElementById("chkMetro").checked && metroLayer && !map.hasLayer(metroLayer)) metroLayer.addTo(map);
+    if (document.getElementById("chkCatalysts").checked && catalystLayer && !map.hasLayer(catalystLayer)) catalystLayer.addTo(map);
+    if (document.getElementById("chkHarera").checked && hareraLayer && !map.hasLayer(hareraLayer)) hareraLayer.addTo(map);
+    if (document.getElementById("chkPois").checked && poiLayer && !map.hasLayer(poiLayer)) poiLayer.addTo(map);
+    if (sitePinLayer && !map.hasLayer(sitePinLayer)) sitePinLayer.addTo(map);
+    if (drawnItems && !map.hasLayer(drawnItems)) drawnItems.addTo(map);
+    if (overlayConfig) {
+      updateOverlayBadges();
+      syncMasterPlanLayer();
+      syncKhasraLayer();
+    }
+  }
+
+  function selectRegion(region) {
+    if (region !== "haryana" && region !== "up") return;
+    activeRegion = region;
+    document.body.setAttribute("data-active-region", region);
+    document.getElementById("regionGate").classList.add("hidden");
+    try { sessionStorage.setItem("portal_region", region); } catch (_) {}
+
+    tagInjectedUpElements();
+
+    const badge = document.getElementById("headerBrandBadge");
+    const title = document.getElementById("headerTitle");
+    const stats = document.getElementById("headerStats");
+    const actionBtn = document.getElementById("latLonActionBtn");
+    const latInput = document.getElementById("latLonInput");
+    const hintPill = document.getElementById("mapHintPill");
+
+    if (region === "haryana") {
+      badge.textContent = "HR";
+      badge.className = "w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center font-black text-slate-950 text-sm shrink-0";
+      title.textContent = "Haryana Land & Development Feasibility";
+      stats.textContent = haryanaStatsText;
+      actionBtn.textContent = "Analyze";
+      latInput.placeholder = "Lat, Lon (e.g. 28.4507, 77.0738)";
+      if (!latInput.value) latInput.value = `${currentSite.lat.toFixed(4)}, ${currentSite.lon.toFixed(4)}`;
+      hintPill.innerHTML = 'Click map, draw <b>Polygon</b>, or <b>Click / Shift+Click Khasras</b> to assemble a parcel';
+
+      switchTab("overview");
+      activateHaryanaMapLayers();
+      map.setView([currentSite.lat, currentSite.lon], 13);
+      setTimeout(() => { map.invalidateSize(); }, 120);
+
+      if (bootstrapData && !lastAnalysis) {
+        runFeasibilityAnalysis(false);
+      }
+    } else {
+      badge.textContent = "UP";
+      badge.className = "w-9 h-9 rounded-xl bg-sky-500 flex items-center justify-center font-black text-slate-950 text-sm shrink-0";
+      title.textContent = "Uttar Pradesh Land Intelligence (BhuNaksha)";
+      stats.textContent = "Live UP BhuNaksha • District → Tehsil → Village → Plot Lookup";
+      actionBtn.textContent = "Go";
+      latInput.placeholder = "Lat, Lon (e.g. 28.5355, 77.3910)";
+      hintPill.innerHTML = 'UP BhuNaksha Mode — Select <b>District → Tehsil → Village</b> to load live cadastral parcels';
+
+      removeHaryanaMapLayers();
+      map.setView([28.5355, 77.3910], 10);
+      setTimeout(() => {
+        map.invalidateSize();
+        tagInjectedUpElements();
+        const upTabBtn = document.querySelector('#portalTabBar button[data-region="up"]');
+        if (upTabBtn) upTabBtn.click();
+      }, 120);
+    }
+  }
+
+  function initRegionGate() {
+    const observer = new MutationObserver(scheduleUpTagging);
+    observer.observe(document.body, { childList: true, subtree: true });
+    tagInjectedUpElements();
+
+    let saved = null;
+    try { saved = sessionStorage.getItem("portal_region"); } catch (_) {}
+    if (saved === "haryana" || saved === "up") {
+      selectRegion(saved);
+    } else {
+      document.body.setAttribute("data-active-region", "none");
+      document.getElementById("regionGate").classList.remove("hidden");
+    }
+  }
+
+  // ==================== MAP INITIALIZATION ====================
   function initMap() {
     map = L.map("map", { center: [28.4507, 77.0738], zoom: 13 });
 
@@ -601,12 +818,13 @@
     googleHybrid.addTo(map);
     L.control.layers({ "Google Satellite Hybrid": googleHybrid, "OpenStreetMap Street": osmStreet }).addTo(map);
 
-    metroLayer = L.layerGroup().addTo(map);
-    catalystLayer = L.layerGroup().addTo(map);
-    hareraLayer = L.layerGroup().addTo(map);
-    poiLayer = L.layerGroup().addTo(map);
-    sitePinLayer = L.layerGroup().addTo(map);
-    drawnItems = new L.FeatureGroup().addTo(map);
+    // Created detached; attached when Haryana region is active
+    metroLayer = L.layerGroup();
+    catalystLayer = L.layerGroup();
+    hareraLayer = L.layerGroup();
+    poiLayer = L.layerGroup();
+    sitePinLayer = L.layerGroup();
+    drawnItems = new L.FeatureGroup();
 
     const drawControl = new L.Control.Draw({
       draw: {
@@ -619,6 +837,7 @@
     map.addControl(drawControl);
 
     map.on(L.Draw.Event.CREATED, function (e) {
+      if (activeRegion !== "haryana") return;
       selectedKhasraFeatures = [];
       updateKhasraSelectionPill();
       drawnItems.clearLayers();
@@ -631,6 +850,7 @@
     });
 
     map.on("click", function (e) {
+      if (activeRegion !== "haryana") return;
       selectedKhasraFeatures = [];
       updateKhasraSelectionPill();
       drawnItems.clearLayers();
@@ -640,6 +860,7 @@
     });
 
     map.on("moveend zoomend", function () {
+      if (activeRegion !== "haryana") return;
       clearTimeout(khasraFetchTimer);
       khasraFetchTimer = setTimeout(() => {
         if (overlayConfig?.khasra && ["parquet", "geojson"].includes(overlayConfig.khasra.mode)) {
@@ -751,7 +972,7 @@
 
   function syncMasterPlanLayer() {
     if (masterPlanLeafletLayer) { map.removeLayer(masterPlanLeafletLayer); masterPlanLeafletLayer = null; }
-    if (!overlayConfig || !document.getElementById("chkMasterPlan").checked) return;
+    if (activeRegion !== "haryana" || !overlayConfig || !document.getElementById("chkMasterPlan").checked) return;
     const cfg = overlayConfig.master_plan;
     const op = parseFloat(document.getElementById("opMasterPlan").value) || 0.55;
     if (cfg.mode === "raster" && cfg.raster_file) {
@@ -764,13 +985,14 @@
   }
 
   async function refreshVectorMasterPlanInView() {
-    if (!overlayConfig || overlayConfig.master_plan.mode !== "vector" || !document.getElementById("chkMasterPlan").checked) return;
+    if (activeRegion !== "haryana" || !overlayConfig || overlayConfig.master_plan.mode !== "vector" || !document.getElementById("chkMasterPlan").checked) return;
     const b = map.getBounds();
     const bbox = `${b.getWest()},${b.getSouth()},${b.getEast()},${b.getNorth()}`;
     const op = parseFloat(document.getElementById("opMasterPlan").value) || 0.55;
     try {
       const r = await fetch(`/api/gis/master-plan?bbox=${encodeURIComponent(bbox)}`);
       const gj = await r.json();
+      if (activeRegion !== "haryana") return;
       if (masterPlanLeafletLayer) map.removeLayer(masterPlanLeafletLayer);
       masterPlanLeafletLayer = L.geoJSON(gj, {
         style: feat => ({ color: "#eab308", weight: 1.2, fillColor: getMasterPlanZoneColor(feat.properties?.landuse), fillOpacity: op * 0.55, opacity: op }),
@@ -783,7 +1005,7 @@
   function syncKhasraLayer() {
     if (khasraLeafletLayer) { map.removeLayer(khasraLeafletLayer); khasraLeafletLayer = null; }
     document.getElementById("khasraZoomHint").classList.add("hidden");
-    if (!overlayConfig || !document.getElementById("chkKhasra").checked) return;
+    if (activeRegion !== "haryana" || !overlayConfig || !document.getElementById("chkKhasra").checked) return;
     const cfg = overlayConfig.khasra;
     const op = parseFloat(document.getElementById("opKhasra").value) || 0.85;
     if (cfg.mode === "raster" && cfg.raster_file) {
@@ -796,7 +1018,7 @@
   }
 
   async function refreshVectorKhasrasInView() {
-    if (!overlayConfig || !["parquet", "geojson"].includes(overlayConfig.khasra.mode) || !document.getElementById("chkKhasra").checked) return;
+    if (activeRegion !== "haryana" || !overlayConfig || !["parquet", "geojson"].includes(overlayConfig.khasra.mode) || !document.getElementById("chkKhasra").checked) return;
     const hint = document.getElementById("khasraZoomHint");
     if (map.getZoom() < 14) {
       if (khasraLeafletLayer) { map.removeLayer(khasraLeafletLayer); khasraLeafletLayer = null; }
@@ -810,6 +1032,7 @@
     try {
       const r = await fetch(`/api/gis/khasras?bbox=${encodeURIComponent(bbox)}`);
       const gj = await r.json();
+      if (activeRegion !== "haryana") return;
       if (khasraLeafletLayer) map.removeLayer(khasraLeafletLayer);
       khasraLeafletLayer = L.geoJSON(gj, {
         style: () => ({ color: "#22d3ee", weight: 1.5, opacity: op, fillColor: "#06b6d4", fillOpacity: 0.08 }),
@@ -835,6 +1058,7 @@
   }
 
   async function handleKhasraClick(feat, isShift) {
+    if (activeRegion !== "haryana") return;
     if (!isShift) {
       selectedKhasraFeatures = [feat];
     } else {
@@ -973,6 +1197,7 @@
   }
 
   function toggleOverlay(name) {
+    if (activeRegion !== "haryana") return;
     const mapMap = {
       metro: [document.getElementById("chkMetro").checked, metroLayer],
       catalysts: [document.getElementById("chkCatalysts").checked, catalystLayer],
@@ -995,13 +1220,12 @@
     const r = await fetch("/api/bootstrap");
     bootstrapData = await r.json();
     overlayConfig = bootstrapData.overlay_config;
-    updateOverlayBadges();
-    syncMasterPlanLayer();
-    syncKhasraLayer();
 
     const st = bootstrapData.stats || {};
-    document.getElementById("headerStats").textContent =
-      `${st.total_harera} HARERA Projects (${st.active_harera} Active • ${st.lapsed_harera} Lapsed) • ${st.total_pois} POIs • ${st.cached_ownership || 0} Cached Ownership`;
+    haryanaStatsText = `${st.total_harera} HARERA Projects (${st.active_harera} Active • ${st.lapsed_harera} Lapsed) • ${st.total_pois} POIs • ${st.cached_ownership || 0} Cached Ownership`;
+    if (activeRegion === "haryana") {
+      document.getElementById("headerStats").textContent = haryanaStatsText;
+    }
 
     const sel = document.getElementById("sectorJump");
     const sectorKeys = Object.keys(bootstrapData.sectors || {}).sort((a, b) => {
@@ -1012,7 +1236,7 @@
     sel.innerHTML = `<option value="">Jump to Sector (${sectorKeys.length})...</option>` +
       sectorKeys.map(s => `<option value="${s}">${s}</option>`).join("");
 
-    // Render Operational & Approved Metro Corridors + Stations (for visual TOD verification)
+    // Render Operational & Approved Metro Corridors + Stations (kept in layerGroup)
     metroLayer.clearLayers();
     (bootstrapData.metro_corridors || []).forEach(cor => {
       const isOp = cor.status === "Operational";
@@ -1061,11 +1285,16 @@
         <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold">Open PDF ↗</span>
       </a>`).join("");
 
-    document.getElementById("latLonInput").value = "28.4507, 77.0738";
-    runFeasibilityAnalysis(false);
+    // Only activate Haryana layers & run default analysis if Haryana is selected
+    if (activeRegion === "haryana") {
+      document.getElementById("latLonInput").value = "28.4507, 77.0738";
+      activateHaryanaMapLayers();
+      runFeasibilityAnalysis(false);
+    }
   }
 
   function jumpToSector() {
+    if (activeRegion !== "haryana") return;
     const sec = document.getElementById("sectorJump").value;
     if (!sec || !bootstrapData?.sectors?.[sec]) return;
     const c = bootstrapData.sectors[sec];
@@ -1080,15 +1309,24 @@
     const raw = document.getElementById("latLonInput").value.trim();
     const parts = raw.split(/[,\s]+/).map(Number).filter(n => !isNaN(n));
     if (parts.length < 2) { alert("Enter valid coordinates like: 28.4507, 77.0738"); return; }
+    if (activeRegion === "up") {
+      map.setView([parts[0], parts[1]], 15);
+      return;
+    }
+    if (activeRegion !== "haryana") return;
     clearKhasraSelection();
     currentSite = { lat: parts[0], lon: parts[1], polygon: null };
     map.setView([parts[0], parts[1]], 15);
     runFeasibilityAnalysis(false);
   }
 
-  function rerunCurrentSite() { runFeasibilityAnalysis(false); }
+  function rerunCurrentSite() {
+    if (activeRegion !== "haryana") return;
+    runFeasibilityAnalysis(false);
+  }
 
   async function runFeasibilityAnalysis(fromPolygon) {
+    if (activeRegion !== "haryana") return;
     const r = await fetch("/api/feasibility/analyze", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -1096,6 +1334,7 @@
     });
     if (!r.ok) { alert("Analysis failed."); return; }
     lastAnalysis = await r.json();
+    if (activeRegion !== "haryana") return;
     if (fromPolygon && lastAnalysis.site?.area_acres) {
       document.getElementById("inAcres").value = lastAnalysis.site.area_acres;
     }
@@ -1145,13 +1384,13 @@
     const anySt = tod.nearest_any_station || {};
     document.getElementById("mpDetailOverlays").innerHTML = `
       <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
-        <p class="text-[10px] font-bold text-slate-400 uppercase">Haryana TOD & Metro Proximity</p>
+        <p class="text-[10px] font-bold text-slate-400 uppercase">Haryana TOD &amp; Metro Proximity</p>
         <p class="font-semibold text-slate-800 mt-0.5">${escHtml(rf.metro_tod_status || "—")}</p>
         <p class="text-[10px] text-slate-600 mt-0.5">Operational: <b>${escHtml(opSt.name || "—")}</b> (${opSt.distance_km ?? "—"} km)</p>
         ${anySt.name && anySt.name !== opSt.name ? `<p class="text-[10px] text-indigo-700">Nearest Approved/UC: <b>${escHtml(anySt.name)}</b> (${anySt.distance_km} km)</p>` : ""}
       </div>
       <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
-        <p class="text-[10px] font-bold text-slate-400 uppercase">Corridor & Special Policy Zones</p>
+        <p class="text-[10px] font-bold text-slate-400 uppercase">Corridor &amp; Special Policy Zones</p>
         <p class="font-semibold text-slate-800 mt-0.5">${escHtml(mp.corridor || s.corridor)} • ${escHtml(mp.nearest_sector || s.nearest_sector)}</p>
         <p class="text-[10px] text-slate-600 mt-0.5">${escHtml(rf.rrts_tod_status || "")}</p>
         <p class="text-[10px] text-slate-500">${mp.global_city_300_far ? "Inside Global City 300 FAR Zone" : "Standard Haryana Building Code 2026 / TOD Rules"}</p>
@@ -1500,7 +1739,7 @@
       activeOwnershipMap[saved.uq] = saved;
       if (lastAnalysis?.ownership) lastAnalysis.ownership.records = activeOwnershipMap;
       fInput.value = "";
-      st.innerHTML = `<span class="text-emerald-700 font-bold">✅ Extracted & cached for ${escHtml(saved.khasra_label || saved.uq)}</span>`;
+      st.innerHTML = `<span class="text-emerald-700 font-bold">✅ Extracted &amp; cached for ${escHtml(saved.khasra_label || saved.uq)}</span>`;
       renderOwnershipTab(lastAnalysis); refreshSavedOwnershipList();
     } catch (e) {
       st.innerHTML = `<span class="text-rose-700 font-bold">Network error: ${escHtml(e.message)}</span>`;
@@ -1586,6 +1825,7 @@
   }
 
   function jumpToSavedParcel(lat, lon) {
+    if (activeRegion !== "haryana") return;
     clearKhasraSelection();
     currentSite = { lat, lon, polygon: null };
     document.getElementById("latLonInput").value = `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
@@ -1595,6 +1835,7 @@
 
   initMap();
   loadBootstrap();
+  initRegionGate();
 </script>
 <script src="/static/up_layer.js?v=1797593029"></script>
 <script src="/static/ui_workspace.js?v=1797593029"></script>
