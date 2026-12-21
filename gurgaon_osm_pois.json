@@ -1,0 +1,1670 @@
+[
+  {
+    "name": "Paras Hospital, Gurgaon",
+    "category": "Hospital",
+    "lat": 28.4509689,
+    "lon": 77.0875533
+  },
+  {
+    "name": "Max Hospital",
+    "category": "Hospital",
+    "lat": 28.462841,
+    "lon": 77.0759312
+  },
+  {
+    "name": "DLF Galleria",
+    "category": "Mall / Retail",
+    "lat": 28.4673018,
+    "lon": 77.0820492
+  },
+  {
+    "name": "Sarvodaya Kanya Vidyalaya",
+    "category": "School",
+    "lat": 28.4896385,
+    "lon": 77.1384019
+  },
+  {
+    "name": "Delhi Public School, Primary Section",
+    "category": "School",
+    "lat": 28.4295352,
+    "lon": 77.0525305
+  },
+  {
+    "name": "CR Model Public School",
+    "category": "School",
+    "lat": 28.4463106,
+    "lon": 77.0458728
+  },
+  {
+    "name": "Salvan Public School",
+    "category": "School",
+    "lat": 28.4636101,
+    "lon": 77.0465147
+  },
+  {
+    "name": "Pushpanjali Hospital",
+    "category": "Hospital",
+    "lat": 28.4508125,
+    "lon": 77.0328448
+  },
+  {
+    "name": "Gurgaon Central Mall",
+    "category": "Mall / Retail",
+    "lat": 28.4795748,
+    "lon": 77.0757513
+  },
+  {
+    "name": "Government Secondary School, Damdama",
+    "category": "School",
+    "lat": 28.3022552,
+    "lon": 77.123813
+  },
+  {
+    "name": "Astha Hospital",
+    "category": "Hospital",
+    "lat": 28.3509265,
+    "lon": 77.0649209
+  },
+  {
+    "name": "Gobind Hospital",
+    "category": "Hospital",
+    "lat": 28.3905221,
+    "lon": 77.0491169
+  },
+  {
+    "name": "Sai Heart and Trauma Center",
+    "category": "Hospital",
+    "lat": 28.3978752,
+    "lon": 77.0455899
+  },
+  {
+    "name": "Stones2milestones",
+    "category": "School",
+    "lat": 28.4539934,
+    "lon": 77.0783203
+  },
+  {
+    "name": "Sikanderpur",
+    "category": "Metro/Rail Station",
+    "lat": 28.4812716,
+    "lon": 77.0930017
+  },
+  {
+    "name": "Delhi Aerocity",
+    "category": "Metro/Rail Station",
+    "lat": 28.5487786,
+    "lon": 77.1207949
+  },
+  {
+    "name": "IGI Airport",
+    "category": "Metro/Rail Station",
+    "lat": 28.5564626,
+    "lon": 77.0866995
+  },
+  {
+    "name": "Bijwasan",
+    "category": "Metro/Rail Station",
+    "lat": 28.5369587,
+    "lon": 77.0512889
+  },
+  {
+    "name": "Sitaram Bhartia",
+    "category": "Hospital",
+    "lat": 28.4675077,
+    "lon": 77.0824741
+  },
+  {
+    "name": "MGF Metropolitan",
+    "category": "Mall / Retail",
+    "lat": 28.4807272,
+    "lon": 77.0802453
+  },
+  {
+    "name": "American Montessori",
+    "category": "School",
+    "lat": 28.4850535,
+    "lon": 77.080977
+  },
+  {
+    "name": "Kamla International",
+    "category": "School",
+    "lat": 28.418088,
+    "lon": 77.0612
+  },
+  {
+    "name": "St. Angels (Jr)",
+    "category": "School",
+    "lat": 28.4469205,
+    "lon": 77.0651743
+  },
+  {
+    "name": "St. Angels (Sr)",
+    "category": "School",
+    "lat": 28.4419185,
+    "lon": 77.0695058
+  },
+  {
+    "name": "Civil Hospital",
+    "category": "Hospital",
+    "lat": 28.2485039,
+    "lon": 77.0714498
+  },
+  {
+    "name": "Govt. Primary Boys School, Sidhrawali",
+    "category": "School",
+    "lat": 28.2662766,
+    "lon": 76.8324001
+  },
+  {
+    "name": "Govt. Primary Girls School, Sidhrawali",
+    "category": "School",
+    "lat": 28.2669425,
+    "lon": 76.8338851
+  },
+  {
+    "name": "Govt. Senior Secondary School, Sidhrawali",
+    "category": "School",
+    "lat": 28.2687959,
+    "lon": 76.8328043
+  },
+  {
+    "name": "Suman Public School",
+    "category": "School",
+    "lat": 28.2665063,
+    "lon": 76.8335477
+  },
+  {
+    "name": "Gurgaon",
+    "category": "Metro/Rail Station",
+    "lat": 28.4890874,
+    "lon": 77.0111572
+  },
+  {
+    "name": "Govt Primary School Malik Pur",
+    "category": "School",
+    "lat": 28.551102,
+    "lon": 76.8999464
+  },
+  {
+    "name": "Govt Primary School DaryaPur",
+    "category": "School",
+    "lat": 28.552763,
+    "lon": 76.9075424
+  },
+  {
+    "name": "Belvedere Towers",
+    "category": "Metro/Rail Station",
+    "lat": 28.4917023,
+    "lon": 77.0881318
+  },
+  {
+    "name": "DLF Phase 2",
+    "category": "Metro/Rail Station",
+    "lat": 28.4875596,
+    "lon": 77.0929909
+  },
+  {
+    "name": "Sikanderpur RMRG Station",
+    "category": "Metro/Rail Station",
+    "lat": 28.4809969,
+    "lon": 77.0944367
+  },
+  {
+    "name": "Bharat Vasisht Vidya Mandir",
+    "category": "School",
+    "lat": 28.4717157,
+    "lon": 77.1285742
+  },
+  {
+    "name": "Garhi Harsaru Junction",
+    "category": "Metro/Rail Station",
+    "lat": 28.4382985,
+    "lon": 76.9307249
+  },
+  {
+    "name": "Moulsari Avenue Station",
+    "category": "Metro/Rail Station",
+    "lat": 28.5007775,
+    "lon": 77.0946306
+  },
+  {
+    "name": "Phase 3 Station",
+    "category": "Metro/Rail Station",
+    "lat": 28.4935677,
+    "lon": 77.093661
+  },
+  {
+    "name": "govt sec school",
+    "category": "School",
+    "lat": 28.4618627,
+    "lon": 77.0327425
+  },
+  {
+    "name": "Hong Kong Bazaar Mall",
+    "category": "Mall / Retail",
+    "lat": 28.4209556,
+    "lon": 77.0904573
+  },
+  {
+    "name": "the shopping mall",
+    "category": "Mall / Retail",
+    "lat": 28.466522,
+    "lon": 77.0992613
+  },
+  {
+    "name": "Sector 54 Chowk",
+    "category": "Metro/Rail Station",
+    "lat": 28.4329768,
+    "lon": 77.1048971
+  },
+  {
+    "name": "Sector 53-54",
+    "category": "Metro/Rail Station",
+    "lat": 28.4463829,
+    "lon": 77.1004632
+  },
+  {
+    "name": "Sector 42-43",
+    "category": "Metro/Rail Station",
+    "lat": 28.4574254,
+    "lon": 77.0969529
+  },
+  {
+    "name": "Sultanpur Kaliawas",
+    "category": "Metro/Rail Station",
+    "lat": 28.4604562,
+    "lon": 76.869675
+  },
+  {
+    "name": "Farrukhnagar",
+    "category": "Metro/Rail Station",
+    "lat": 28.467225,
+    "lon": 76.8253658
+  },
+  {
+    "name": "Palam Vihar",
+    "category": "Metro/Rail Station",
+    "lat": 28.5164657,
+    "lon": 77.0339696
+  },
+  {
+    "name": "DLF Phase 1",
+    "category": "Metro/Rail Station",
+    "lat": 28.4714258,
+    "lon": 77.0939606
+  },
+  {
+    "name": "Sector 55–56",
+    "category": "Metro/Rail Station",
+    "lat": 28.4233556,
+    "lon": 77.1051327
+  },
+  {
+    "name": "Delhi Public School",
+    "category": "School",
+    "lat": 28.5386253,
+    "lon": 77.1479893
+  },
+  {
+    "name": "Chiranjiv Bharati School",
+    "category": "School",
+    "lat": 28.5194596,
+    "lon": 77.037658
+  },
+  {
+    "name": "Metro Hospital and Heart Institute, Gurgaon",
+    "category": "Hospital",
+    "lat": 28.518174,
+    "lon": 77.0388234
+  },
+  {
+    "name": "Swiss Cottage school",
+    "category": "School",
+    "lat": 28.5157955,
+    "lon": 77.0502838
+  },
+  {
+    "name": "Government High School, Bilaspur",
+    "category": "School",
+    "lat": 28.2860264,
+    "lon": 76.8659642
+  },
+  {
+    "name": "السكن",
+    "category": "Hospital",
+    "lat": 28.4460767,
+    "lon": 77.0615689
+  },
+  {
+    "name": "Raheja Mall",
+    "category": "Mall / Retail",
+    "lat": 28.4235511,
+    "lon": 77.0395058
+  },
+  {
+    "name": "Basai Dhankot",
+    "category": "Metro/Rail Station",
+    "lat": 28.4645841,
+    "lon": 76.9828171
+  },
+  {
+    "name": "Anahat Hospital",
+    "category": "Hospital",
+    "lat": 28.4832404,
+    "lon": 77.1071305
+  },
+  {
+    "name": "Government Boys Senior Secondary School",
+    "category": "School",
+    "lat": 28.4899855,
+    "lon": 77.1389634
+  },
+  {
+    "name": "Lieutenant Atul Kataria School",
+    "category": "School",
+    "lat": 28.4783458,
+    "lon": 77.0337175
+  },
+  {
+    "name": "Patli",
+    "category": "Metro/Rail Station",
+    "lat": 28.4010774,
+    "lon": 76.857079
+  },
+  {
+    "name": "Tajnagar",
+    "category": "Metro/Rail Station",
+    "lat": 28.385564,
+    "lon": 76.8259249
+  },
+  {
+    "name": "Dwarka Sector 21",
+    "category": "Metro/Rail Station",
+    "lat": 28.5519218,
+    "lon": 77.0585605
+  },
+  {
+    "name": "Bhatnagar International School",
+    "category": "School",
+    "lat": 28.5295429,
+    "lon": 77.1540449
+  },
+  {
+    "name": "Sarvodya Hospital",
+    "category": "Hospital",
+    "lat": 28.4772418,
+    "lon": 77.0164105
+  },
+  {
+    "name": "Saraswati Hospital, Gurgaon",
+    "category": "Hospital",
+    "lat": 28.4686477,
+    "lon": 77.0382518
+  },
+  {
+    "name": "Shree Krishna Hospital, Gurgaon",
+    "category": "Hospital",
+    "lat": 28.4733303,
+    "lon": 77.003265
+  },
+  {
+    "name": "Sharma Hospital, Gurgaon",
+    "category": "Hospital",
+    "lat": 28.4618014,
+    "lon": 77.027472
+  },
+  {
+    "name": "Shri Balaji Hospital and Trauma Center",
+    "category": "Hospital",
+    "lat": 28.4409108,
+    "lon": 76.980076
+  },
+  {
+    "name": "Shri Balaji`S Multispeciality Hospital",
+    "category": "Hospital",
+    "lat": 28.4577278,
+    "lon": 76.9909818
+  },
+  {
+    "name": "Siyaram Hospital",
+    "category": "Hospital",
+    "lat": 28.3547767,
+    "lon": 76.9334283
+  },
+  {
+    "name": "Anand Hospital, Gurgaon",
+    "category": "Hospital",
+    "lat": 28.42578,
+    "lon": 77.09168
+  },
+  {
+    "name": "Navjeevan Hospital and Maternity Centre",
+    "category": "Hospital",
+    "lat": 28.4571607,
+    "lon": 77.0143104
+  },
+  {
+    "name": "Sethi Hospital",
+    "category": "Hospital",
+    "lat": 28.4565865,
+    "lon": 77.0207731
+  },
+  {
+    "name": "Surgicare Hospital, Gurgaon",
+    "category": "Hospital",
+    "lat": 28.4272365,
+    "lon": 77.0940806
+  },
+  {
+    "name": "Park Hospital Gurgaon",
+    "category": "Hospital",
+    "lat": 28.4201363,
+    "lon": 77.0487258
+  },
+  {
+    "name": "Pasricha Hospital and Maternity Home",
+    "category": "Hospital",
+    "lat": 28.4568812,
+    "lon": 77.0222792
+  },
+  {
+    "name": "Vardaan Hospital and Trauma Centre",
+    "category": "Hospital",
+    "lat": 28.2468537,
+    "lon": 77.0728482
+  },
+  {
+    "name": "Dayal Eye & Maternity Centre",
+    "category": "Hospital",
+    "lat": 28.4559386,
+    "lon": 77.0374082
+  },
+  {
+    "name": "Shubham Hospital",
+    "category": "Hospital",
+    "lat": 28.4567439,
+    "lon": 77.0210648
+  },
+  {
+    "name": "Kalyani Hospital, Gurgaon",
+    "category": "Hospital",
+    "lat": 28.4678366,
+    "lon": 77.0422697
+  },
+  {
+    "name": "Uma Sanjeevani Health Centre And Hospital",
+    "category": "Hospital",
+    "lat": 28.4814867,
+    "lon": 77.0863196
+  },
+  {
+    "name": "Privat Hospital",
+    "category": "Hospital",
+    "lat": 28.4797951,
+    "lon": 77.0746909
+  },
+  {
+    "name": "Sidhesh Hospital, Gurgaon",
+    "category": "Hospital",
+    "lat": 28.4752436,
+    "lon": 77.0824251
+  },
+  {
+    "name": "Chiranjiv Hospital",
+    "category": "Hospital",
+    "lat": 28.4644545,
+    "lon": 77.0187361
+  },
+  {
+    "name": "Kalyan Hospital, Gurgaon",
+    "category": "Hospital",
+    "lat": 28.5061017,
+    "lon": 77.0222524
+  },
+  {
+    "name": "Sangwan Hospital, Gurgaon",
+    "category": "Hospital",
+    "lat": 28.4749937,
+    "lon": 77.0561126
+  },
+  {
+    "name": "S.R.S. Hospital and Critical Care Unit",
+    "category": "Hospital",
+    "lat": 28.4033015,
+    "lon": 76.9881588
+  },
+  {
+    "name": "Umkal Hospital",
+    "category": "Hospital",
+    "lat": 28.4715295,
+    "lon": 77.0733096
+  },
+  {
+    "name": "Thukral Hospital",
+    "category": "Hospital",
+    "lat": 28.4814348,
+    "lon": 77.0653957
+  },
+  {
+    "name": "Triveni Hospital, Gurgaon",
+    "category": "Hospital",
+    "lat": 28.463775,
+    "lon": 77.022188
+  },
+  {
+    "name": "Taneja Hospital",
+    "category": "Hospital",
+    "lat": 28.4663216,
+    "lon": 77.0138611
+  },
+  {
+    "name": "Pushpanjali Hospital, Gurgaon",
+    "category": "Hospital",
+    "lat": 28.4500967,
+    "lon": 77.0327827
+  },
+  {
+    "name": "Yashroop Medical Centre",
+    "category": "Hospital",
+    "lat": 28.4822505,
+    "lon": 77.0214477
+  },
+  {
+    "name": "Chirag Hospital Pvt. Ltd",
+    "category": "Hospital",
+    "lat": 28.4953531,
+    "lon": 77.0114095
+  },
+  {
+    "name": "Fortis Memorial Research Institute / Fortis Vivekanand Hospital",
+    "category": "Hospital",
+    "lat": 28.4567857,
+    "lon": 77.0728657
+  },
+  {
+    "name": "Lotus Hospital, Gurgaon",
+    "category": "Hospital",
+    "lat": 28.4692855,
+    "lon": 77.034447
+  },
+  {
+    "name": "Sparsh Hospital, Gurgaon",
+    "category": "Hospital",
+    "lat": 28.4701296,
+    "lon": 77.0226856
+  },
+  {
+    "name": "Mangalam Hospital and Heart Centre",
+    "category": "Hospital",
+    "lat": 28.4539854,
+    "lon": 77.0139308
+  },
+  {
+    "name": "Shivam Hospital, Gurgaon",
+    "category": "Hospital",
+    "lat": 28.4574704,
+    "lon": 77.0536983
+  },
+  {
+    "name": "Rajiv Memorial Eye Infirmary, Jacobpura",
+    "category": "Hospital",
+    "lat": 28.4624763,
+    "lon": 77.0276631
+  },
+  {
+    "name": "Sneh Hospital, Gurgaon",
+    "category": "Hospital",
+    "lat": 28.4823666,
+    "lon": 77.0141546
+  },
+  {
+    "name": "Sona Devi Memorial Hospital and Trauma Centre",
+    "category": "Hospital",
+    "lat": 28.3966869,
+    "lon": 77.0464955
+  },
+  {
+    "name": "Ayushman Hospital And Trauma Centre",
+    "category": "Hospital",
+    "lat": 28.4379095,
+    "lon": 77.0110461
+  },
+  {
+    "name": "Aryan Hospital",
+    "category": "Hospital",
+    "lat": 28.469559,
+    "lon": 77.0195045
+  },
+  {
+    "name": "Sai Dharamraj Hospital",
+    "category": "Hospital",
+    "lat": 28.3970019,
+    "lon": 77.045605
+  },
+  {
+    "name": "Rama Hospital & Nursing Home",
+    "category": "Hospital",
+    "lat": 28.4567256,
+    "lon": 77.0230785
+  },
+  {
+    "name": "Ekta Hospital",
+    "category": "Hospital",
+    "lat": 28.3981002,
+    "lon": 77.0453744
+  },
+  {
+    "name": "Jain Sant Phool Chand Ji Charitable Hospital",
+    "category": "Hospital",
+    "lat": 28.4771569,
+    "lon": 77.0158929
+  },
+  {
+    "name": "Sanjeevani Hospital, Gurgaon",
+    "category": "Hospital",
+    "lat": 28.3969405,
+    "lon": 77.046572
+  },
+  {
+    "name": "Kathuria Hospital",
+    "category": "Hospital",
+    "lat": 28.4534132,
+    "lon": 77.0199907
+  },
+  {
+    "name": "Tirath Ram Hospitals Pvt Ltd",
+    "category": "Hospital",
+    "lat": 28.457085,
+    "lon": 77.0201597
+  },
+  {
+    "name": "Lall Nursing and Maternity Home",
+    "category": "Hospital",
+    "lat": 28.4667802,
+    "lon": 77.027307
+  },
+  {
+    "name": "Centre For Sight, Gurgaon, New Railway Road",
+    "category": "Hospital",
+    "lat": 28.4682869,
+    "lon": 77.0260289
+  },
+  {
+    "name": "Satyam Hospital, Gurgaon",
+    "category": "Hospital",
+    "lat": 28.4609572,
+    "lon": 77.0180051
+  },
+  {
+    "name": "Ahooja Eye and Dental Institute Hospital",
+    "category": "Hospital",
+    "lat": 28.4639141,
+    "lon": 77.0305404
+  },
+  {
+    "name": "Lall Eye Care Centre",
+    "category": "Hospital",
+    "lat": 28.4667015,
+    "lon": 77.0272123
+  },
+  {
+    "name": "Verma E.N.T. Hospital",
+    "category": "Hospital",
+    "lat": 28.4652069,
+    "lon": 77.0280714
+  },
+  {
+    "name": "Gupta Hospital, Gurgaon",
+    "category": "Hospital",
+    "lat": 28.4644246,
+    "lon": 77.0268832
+  },
+  {
+    "name": "Jackson Hospital",
+    "category": "Hospital",
+    "lat": 28.4691487,
+    "lon": 77.0286816
+  },
+  {
+    "name": "Apollo Cradle Hospital,Gurgaon",
+    "category": "Hospital",
+    "lat": 28.4786458,
+    "lon": 77.0474356
+  },
+  {
+    "name": "Sukhmani Hospital Pvt. Ltd",
+    "category": "Hospital",
+    "lat": 28.4342254,
+    "lon": 77.0481464
+  },
+  {
+    "name": "R K Hospital, Gurgaon",
+    "category": "Hospital",
+    "lat": 28.4930865,
+    "lon": 77.0088346
+  },
+  {
+    "name": "Kamla Hospital",
+    "category": "Hospital",
+    "lat": 28.446446,
+    "lon": 76.9915827
+  },
+  {
+    "name": "M Goel Hospital",
+    "category": "Hospital",
+    "lat": 28.4675082,
+    "lon": 77.027738
+  },
+  {
+    "name": "Sunrise Hospital",
+    "category": "Hospital",
+    "lat": 28.4428341,
+    "lon": 77.0106183
+  },
+  {
+    "name": "Rajendra Hospital",
+    "category": "Hospital",
+    "lat": 28.4495431,
+    "lon": 77.0211279
+  },
+  {
+    "name": "Kriti Hospital",
+    "category": "Hospital",
+    "lat": 28.4249603,
+    "lon": 77.093567
+  },
+  {
+    "name": "Jeevan Jyoti Hospital, Gurgaon",
+    "category": "Hospital",
+    "lat": 28.4763789,
+    "lon": 77.0350291
+  },
+  {
+    "name": "Samvit Health Care",
+    "category": "Hospital",
+    "lat": 28.4350285,
+    "lon": 77.0351672
+  },
+  {
+    "name": "Kamal Hospital and Maternity Centre",
+    "category": "Hospital",
+    "lat": 28.3887198,
+    "lon": 77.0501634
+  },
+  {
+    "name": "Yadav Hospital, Gurgoan",
+    "category": "Hospital",
+    "lat": 28.4432185,
+    "lon": 77.0031618
+  },
+  {
+    "name": "Nangia Hospital Ent and Maternity",
+    "category": "Hospital",
+    "lat": 28.4558195,
+    "lon": 77.0218735
+  },
+  {
+    "name": "Vinayak Hospital",
+    "category": "Hospital",
+    "lat": 28.4543386,
+    "lon": 77.0214859
+  },
+  {
+    "name": "Arunodaya Deseret Eye Hospital",
+    "category": "Hospital",
+    "lat": 28.4277743,
+    "lon": 77.1087643
+  },
+  {
+    "name": "Kalawati Hospital and Maternity Center",
+    "category": "Hospital",
+    "lat": 28.4467591,
+    "lon": 76.8304228
+  },
+  {
+    "name": "Lord Krishna Hospital",
+    "category": "Hospital",
+    "lat": 28.4785067,
+    "lon": 77.0854291
+  },
+  {
+    "name": "Arihant Hospital",
+    "category": "Hospital",
+    "lat": 28.4486051,
+    "lon": 77.0824411
+  },
+  {
+    "name": "Ahmed Hospital Multi Speciality",
+    "category": "Hospital",
+    "lat": 28.4580332,
+    "lon": 77.0412478
+  },
+  {
+    "name": "Aarvy Hospital",
+    "category": "Hospital",
+    "lat": 28.457393,
+    "lon": 77.0300911
+  },
+  {
+    "name": "Shri Ram Memorial Hospital",
+    "category": "Hospital",
+    "lat": 28.4936346,
+    "lon": 77.099508
+  },
+  {
+    "name": "Sikka Maternity And Surgical Center",
+    "category": "Hospital",
+    "lat": 28.4784222,
+    "lon": 77.0991004
+  },
+  {
+    "name": "Vaishnavi Nursing Home",
+    "category": "Hospital",
+    "lat": 28.4385723,
+    "lon": 77.0131141
+  },
+  {
+    "name": "Mamta Hospital, Gurgaon",
+    "category": "Hospital",
+    "lat": 28.469724,
+    "lon": 77.0338102
+  },
+  {
+    "name": "M.S Hospital",
+    "category": "Hospital",
+    "lat": 28.4640593,
+    "lon": 77.0218559
+  },
+  {
+    "name": "Bhardwaj Hospital",
+    "category": "Hospital",
+    "lat": 28.4901894,
+    "lon": 77.0068324
+  },
+  {
+    "name": "Rathore Imt Hospital",
+    "category": "Hospital",
+    "lat": 28.3743344,
+    "lon": 76.9053349
+  },
+  {
+    "name": "Parashar Hospital",
+    "category": "Hospital",
+    "lat": 28.4539324,
+    "lon": 77.0204298
+  },
+  {
+    "name": "Guru Dronacharya",
+    "category": "Metro/Rail Station",
+    "lat": 28.4820212,
+    "lon": 77.1022685
+  },
+  {
+    "name": "M G Road",
+    "category": "Metro/Rail Station",
+    "lat": 28.4795543,
+    "lon": 77.0798926
+  },
+  {
+    "name": "IFFCO Chowk",
+    "category": "Metro/Rail Station",
+    "lat": 28.4723277,
+    "lon": 77.0724222
+  },
+  {
+    "name": "Millennium City Centre Gurugram",
+    "category": "Metro/Rail Station",
+    "lat": 28.4593429,
+    "lon": 77.0726571
+  },
+  {
+    "name": "Ghitorni",
+    "category": "Metro/Rail Station",
+    "lat": 28.493751,
+    "lon": 77.1491866
+  },
+  {
+    "name": "Arjan Garh",
+    "category": "Metro/Rail Station",
+    "lat": 28.4807352,
+    "lon": 77.1257622
+  },
+  {
+    "name": "Airforce Hospital",
+    "category": "Hospital",
+    "lat": 28.4353706,
+    "lon": 77.0234423
+  },
+  {
+    "name": "GH Gurgaon",
+    "category": "Hospital",
+    "lat": 28.474246,
+    "lon": 77.027117
+  },
+  {
+    "name": "Civil Hospital Sohna",
+    "category": "Hospital",
+    "lat": 28.249546,
+    "lon": 77.068584
+  },
+  {
+    "name": "Esic Hospital, Gurugram",
+    "category": "Hospital",
+    "lat": 28.4681022,
+    "lon": 77.0013592
+  },
+  {
+    "name": "Deepan Hospital",
+    "category": "Hospital",
+    "lat": 28.5300327,
+    "lon": 77.0848898
+  },
+  {
+    "name": "St Stephen's Hospital Health Care Facility",
+    "category": "Hospital",
+    "lat": 28.485499,
+    "lon": 77.104817
+  },
+  {
+    "name": "Children Hospital",
+    "category": "Hospital",
+    "lat": 28.4750562,
+    "lon": 77.0348668
+  },
+  {
+    "name": "Gautam Hospital",
+    "category": "Hospital",
+    "lat": 28.442666,
+    "lon": 77.008965
+  },
+  {
+    "name": "Nidan Hospital and Trauma Centre",
+    "category": "Hospital",
+    "lat": 28.3728929,
+    "lon": 76.8956487
+  },
+  {
+    "name": "Lal Superspeciality Hospital",
+    "category": "Hospital",
+    "lat": 28.4577794,
+    "lon": 77.016731
+  },
+  {
+    "name": "Shri Gobind Hospital",
+    "category": "Hospital",
+    "lat": 28.4580095,
+    "lon": 77.0164047
+  },
+  {
+    "name": "Prakash Hospital",
+    "category": "Hospital",
+    "lat": 28.3561342,
+    "lon": 76.9377939
+  },
+  {
+    "name": "Kendriya Vidyalaya No.2 Sohna Road",
+    "category": "School",
+    "lat": 28.43885,
+    "lon": 77.0291583
+  },
+  {
+    "name": "Radha Kishan Hospital",
+    "category": "Hospital",
+    "lat": 28.4471211,
+    "lon": 76.8288722
+  },
+  {
+    "name": "Shri Bala G Hospital and Trauma Centre",
+    "category": "Hospital",
+    "lat": 28.447096,
+    "lon": 76.825264
+  },
+  {
+    "name": "Lord Krishna Hospital",
+    "category": "Hospital",
+    "lat": 28.446282,
+    "lon": 76.8310601
+  },
+  {
+    "name": "Sai Ram Hospital",
+    "category": "Hospital",
+    "lat": 28.4494522,
+    "lon": 76.8365867
+  },
+  {
+    "name": "Eye Q Hospital",
+    "category": "Hospital",
+    "lat": 28.445697,
+    "lon": 76.832133
+  },
+  {
+    "name": "Kailash Hospital",
+    "category": "Hospital",
+    "lat": 28.4461763,
+    "lon": 76.8314828
+  },
+  {
+    "name": "DR KAPOOR'S Dental Care and Implant Centre",
+    "category": "Hospital",
+    "lat": 28.5095465,
+    "lon": 77.0450085
+  },
+  {
+    "name": "GOVERNMENT SCHOOL",
+    "category": "School",
+    "lat": 28.4244248,
+    "lon": 77.1444826
+  },
+  {
+    "name": "KIIT school",
+    "category": "School",
+    "lat": 28.3623974,
+    "lon": 77.0660201
+  },
+  {
+    "name": "Shopping Complex",
+    "category": "Mall / Retail",
+    "lat": 28.513664,
+    "lon": 77.0268538
+  },
+  {
+    "name": "S B Public School",
+    "category": "School",
+    "lat": 28.473313,
+    "lon": 77.0875482
+  },
+  {
+    "name": "Royal Convent School",
+    "category": "School",
+    "lat": 28.4727485,
+    "lon": 77.0896041
+  },
+  {
+    "name": "ESI hospital",
+    "category": "Hospital",
+    "lat": 28.4682563,
+    "lon": 77.0013092
+  },
+  {
+    "name": "Government Primary School",
+    "category": "School",
+    "lat": 28.4792729,
+    "lon": 77.0842019
+  },
+  {
+    "name": "Aadyant",
+    "category": "School",
+    "lat": 28.5324614,
+    "lon": 77.1498449
+  },
+  {
+    "name": "Pathways",
+    "category": "School",
+    "lat": 28.4295661,
+    "lon": 77.1059569
+  },
+  {
+    "name": "GMSSSS Sohna",
+    "category": "School",
+    "lat": 28.2487805,
+    "lon": 77.0699728
+  },
+  {
+    "name": "Yashobhoomi Dwarka Sector 25",
+    "category": "Metro/Rail Station",
+    "lat": 28.5508323,
+    "lon": 77.0453073
+  },
+  {
+    "name": "Pacific D21 Mall",
+    "category": "Mall / Retail",
+    "lat": 28.5526381,
+    "lon": 77.0583823
+  },
+  {
+    "name": "Ambience Mall, Gurugram",
+    "category": "Mall / Retail",
+    "lat": 28.5042019,
+    "lon": 77.0969541
+  },
+  {
+    "name": "Jain Hospital",
+    "category": "Hospital",
+    "lat": 28.4284279,
+    "lon": 77.058622
+  },
+  {
+    "name": "Deshraj public school",
+    "category": "School",
+    "lat": 28.5116999,
+    "lon": 77.1076037
+  },
+  {
+    "name": "VK Bachat Bazaar",
+    "category": "Mall / Retail",
+    "lat": 28.5141181,
+    "lon": 77.1065363
+  },
+  {
+    "name": "Laxmi Mini Mart",
+    "category": "Mall / Retail",
+    "lat": 28.5145411,
+    "lon": 77.1103078
+  },
+  {
+    "name": "Verizon Hospital",
+    "category": "Hospital",
+    "lat": 28.4399865,
+    "lon": 77.0705
+  },
+  {
+    "name": "Airport Health Organization",
+    "category": "Hospital",
+    "lat": 28.5445057,
+    "lon": 77.115956
+  },
+  {
+    "name": "M3M Corner Walk",
+    "category": "Mall / Retail",
+    "lat": 28.4014886,
+    "lon": 77.0076431
+  },
+  {
+    "name": "Satya The Hive",
+    "category": "Mall / Retail",
+    "lat": 28.4714823,
+    "lon": 76.9631989
+  },
+  {
+    "name": "Dr. Himani Yadav",
+    "category": "Hospital",
+    "lat": 28.4299657,
+    "lon": 77.0777145
+  },
+  {
+    "name": "Government Girl Middle School",
+    "category": "School",
+    "lat": 28.4277612,
+    "lon": 77.0664505
+  },
+  {
+    "name": "Government Model Sanskriti Primary School",
+    "category": "School",
+    "lat": 28.4277435,
+    "lon": 77.0664871
+  },
+  {
+    "name": "Government Model Senior Secondary School, Wazirabad",
+    "category": "School",
+    "lat": 28.4345697,
+    "lon": 77.0798032
+  },
+  {
+    "name": "Government Boys Model Sanskriti Primary School, Wazirabad",
+    "category": "School",
+    "lat": 28.4343321,
+    "lon": 77.0803974
+  },
+  {
+    "name": "Medanta",
+    "category": "Hospital",
+    "lat": 28.4635254,
+    "lon": 77.09453
+  },
+  {
+    "name": "Cyber City",
+    "category": "Metro/Rail Station",
+    "lat": 28.4980703,
+    "lon": 77.0892567
+  },
+  {
+    "name": "Dr Vipin Maheshwari",
+    "category": "Hospital",
+    "lat": 28.4317572,
+    "lon": 77.0723439
+  },
+  {
+    "name": "Queen’s Multispeciality Hospital",
+    "category": "Hospital",
+    "lat": 28.3884907,
+    "lon": 76.9790268
+  },
+  {
+    "name": "RV Public School",
+    "category": "School",
+    "lat": 28.3681532,
+    "lon": 77.0780641
+  },
+  {
+    "name": "Bright Future World School",
+    "category": "School",
+    "lat": 28.3663142,
+    "lon": 77.0763837
+  },
+  {
+    "name": "Shivam Hospital",
+    "category": "Hospital",
+    "lat": 28.3697148,
+    "lon": 77.0808478
+  },
+  {
+    "name": "SD International School",
+    "category": "School",
+    "lat": 28.3638557,
+    "lon": 77.0777683
+  },
+  {
+    "name": "Aarogya Hospital",
+    "category": "Hospital",
+    "lat": 28.3612087,
+    "lon": 77.0755517
+  },
+  {
+    "name": "Modern Era Public School",
+    "category": "School",
+    "lat": 28.3677472,
+    "lon": 77.0780673
+  },
+  {
+    "name": "Jeeven Hospital and Surgical Centre",
+    "category": "Hospital",
+    "lat": 28.3611958,
+    "lon": 77.0750233
+  },
+  {
+    "name": "Shyam Kunj Hospital",
+    "category": "Hospital",
+    "lat": 28.3610143,
+    "lon": 77.075964
+  },
+  {
+    "name": "Doon Valley International School",
+    "category": "School",
+    "lat": 28.3642927,
+    "lon": 77.0738463
+  },
+  {
+    "name": "Kota Kidz Public School",
+    "category": "School",
+    "lat": 28.3645426,
+    "lon": 77.0740609
+  },
+  {
+    "name": "AJP Group of International Education",
+    "category": "School",
+    "lat": 28.3637521,
+    "lon": 77.0813597
+  },
+  {
+    "name": "Sunrise Play School",
+    "category": "School",
+    "lat": 28.3631065,
+    "lon": 77.0825842
+  },
+  {
+    "name": "Ranil Early Birds",
+    "category": "School",
+    "lat": 28.3632036,
+    "lon": 77.0822382
+  },
+  {
+    "name": "Marudyan School",
+    "category": "School",
+    "lat": 28.4619392,
+    "lon": 77.0047494
+  },
+  {
+    "name": "The Dental Solace",
+    "category": "Hospital",
+    "lat": 28.4287361,
+    "lon": 77.0863225
+  },
+  {
+    "name": "Center For Sight",
+    "category": "Hospital",
+    "lat": 28.4262389,
+    "lon": 77.0592261
+  },
+  {
+    "name": "T.R.U.E Hospitals",
+    "category": "Hospital",
+    "lat": 28.4353786,
+    "lon": 77.0716733
+  },
+  {
+    "name": "Shyam Hospital",
+    "category": "Hospital",
+    "lat": 28.3997727,
+    "lon": 76.8753079
+  },
+  {
+    "name": "Tulasi Healthcare",
+    "category": "Hospital",
+    "lat": 28.3895068,
+    "lon": 77.0707169
+  },
+  {
+    "name": "Dr. Subhash Jangid | Orthopedic Doctor | Gurugram",
+    "category": "Hospital",
+    "lat": 28.4179754,
+    "lon": 77.0521678
+  },
+  {
+    "name": "SCI Hospital",
+    "category": "Hospital",
+    "lat": 28.4617815,
+    "lon": 77.0948006
+  },
+  {
+    "name": "Neelkanth Hospital Pvt. Ltd",
+    "category": "Hospital",
+    "lat": 28.483357,
+    "lon": 77.107626
+  },
+  {
+    "name": "Fortis Hospital",
+    "category": "Hospital",
+    "lat": 28.5192884,
+    "lon": 77.160342
+  },
+  {
+    "name": "DLF Mega Mall",
+    "category": "Mall / Retail",
+    "lat": 28.4759236,
+    "lon": 77.09313
+  },
+  {
+    "name": "JMD Regent Plaza",
+    "category": "Mall / Retail",
+    "lat": 28.47972,
+    "lon": 77.0885535
+  },
+  {
+    "name": "Star Mall",
+    "category": "Mall / Retail",
+    "lat": 28.461382,
+    "lon": 77.0526784
+  },
+  {
+    "name": "Sheetla Hospital And Eye Institute Private Ltd",
+    "category": "Hospital",
+    "lat": 28.4680581,
+    "lon": 77.0255218
+  },
+  {
+    "name": "World Laparoscopy Hospital",
+    "category": "Hospital",
+    "lat": 28.4945604,
+    "lon": 77.0916752
+  },
+  {
+    "name": "Grand Mall",
+    "category": "Mall / Retail",
+    "lat": 28.479856,
+    "lon": 77.0900827
+  },
+  {
+    "name": "MGF Mega City",
+    "category": "Mall / Retail",
+    "lat": 28.4796837,
+    "lon": 77.0894134
+  },
+  {
+    "name": "JMD Empire Square",
+    "category": "Mall / Retail",
+    "lat": 28.4793308,
+    "lon": 77.09073
+  },
+  {
+    "name": "Sahara Mall",
+    "category": "Mall / Retail",
+    "lat": 28.4795997,
+    "lon": 77.0865994
+  },
+  {
+    "name": "DT City Center",
+    "category": "Mall / Retail",
+    "lat": 28.4788004,
+    "lon": 77.0805481
+  },
+  {
+    "name": "MGF Megapolis Mall",
+    "category": "Mall / Retail",
+    "lat": 28.4786609,
+    "lon": 77.0822958
+  },
+  {
+    "name": "Gurgaon Central",
+    "category": "Mall / Retail",
+    "lat": 28.4795661,
+    "lon": 77.0756468
+  },
+  {
+    "name": "Columbia Asia Hospital",
+    "category": "Hospital",
+    "lat": 28.5091843,
+    "lon": 77.0413917
+  },
+  {
+    "name": "Civil Hospital, Sector 10, Gurugram",
+    "category": "Hospital",
+    "lat": 28.456161,
+    "lon": 76.9966194
+  },
+  {
+    "name": "Indian Spinal Injuries Centre",
+    "category": "Hospital",
+    "lat": 28.5324002,
+    "lon": 77.1420645
+  },
+  {
+    "name": "DLF Emporio",
+    "category": "Mall / Retail",
+    "lat": 28.5435328,
+    "lon": 77.1567003
+  },
+  {
+    "name": "DLF Promenade",
+    "category": "Mall / Retail",
+    "lat": 28.5424742,
+    "lon": 77.1560024
+  },
+  {
+    "name": "Apollo Hospitals",
+    "category": "Hospital",
+    "lat": 28.4695356,
+    "lon": 77.0928129
+  },
+  {
+    "name": "Gold Souk",
+    "category": "Mall / Retail",
+    "lat": 28.4507445,
+    "lon": 77.0787181
+  },
+  {
+    "name": "Ambience Mall",
+    "category": "Mall / Retail",
+    "lat": 28.5041797,
+    "lon": 77.0967881
+  },
+  {
+    "name": "Mayom Hospital",
+    "category": "Hospital",
+    "lat": 28.4579775,
+    "lon": 77.0636217
+  },
+  {
+    "name": "Shalby International Hospital",
+    "category": "Hospital",
+    "lat": 28.439411,
+    "lon": 77.1020584
+  },
+  {
+    "name": "Ardee Mall",
+    "category": "Mall / Retail",
+    "lat": 28.4451642,
+    "lon": 77.0808033
+  },
+  {
+    "name": "AIPL Joy Street",
+    "category": "Mall / Retail",
+    "lat": 28.3920893,
+    "lon": 77.0593765
+  },
+  {
+    "name": "Spaze Corporate Park",
+    "category": "Mall / Retail",
+    "lat": 28.3951028,
+    "lon": 77.0318702
+  },
+  {
+    "name": "Max Hospital",
+    "category": "Hospital",
+    "lat": 28.4613357,
+    "lon": 77.0747048
+  },
+  {
+    "name": "Artemis Health Institute",
+    "category": "Hospital",
+    "lat": 28.4311541,
+    "lon": 77.0721527
+  },
+  {
+    "name": "Mall Fifty One",
+    "category": "Mall / Retail",
+    "lat": 28.4351004,
+    "lon": 77.0682894
+  },
+  {
+    "name": "Cloudnine Fertility Hospital",
+    "category": "Hospital",
+    "lat": 28.427426,
+    "lon": 77.0573543
+  },
+  {
+    "name": "Saphhire Mall",
+    "category": "Mall / Retail",
+    "lat": 28.4117752,
+    "lon": 77.0487327
+  },
+  {
+    "name": "ILD Mall",
+    "category": "Mall / Retail",
+    "lat": 28.4249152,
+    "lon": 77.0391127
+  },
+  {
+    "name": "Easyday Club",
+    "category": "Mall / Retail",
+    "lat": 28.4414581,
+    "lon": 77.0760783
+  },
+  {
+    "name": "AB Hospitals",
+    "category": "Hospital",
+    "lat": 28.4685263,
+    "lon": 77.0518756
+  },
+  {
+    "name": "RBS Hospital",
+    "category": "Hospital",
+    "lat": 28.4929015,
+    "lon": 77.0973756
+  },
+  {
+    "name": "South Point Mall",
+    "category": "Mall / Retail",
+    "lat": 28.4479502,
+    "lon": 77.0991744
+  },
+  {
+    "name": "Ocus Quantum",
+    "category": "Mall / Retail",
+    "lat": 28.425131,
+    "lon": 77.0684556
+  },
+  {
+    "name": "Nirvana Courtyard",
+    "category": "Mall / Retail",
+    "lat": 28.4141563,
+    "lon": 77.0658248
+  },
+  {
+    "name": "Metro Hospital & Heart Institute",
+    "category": "Hospital",
+    "lat": 28.518172,
+    "lon": 77.0389853
+  },
+  {
+    "name": "SGT Medical College Hospital & Research Institute",
+    "category": "Hospital",
+    "lat": 28.4778041,
+    "lon": 76.9034748
+  },
+  {
+    "name": "The Esplanade Mall",
+    "category": "Mall / Retail",
+    "lat": 28.453487,
+    "lon": 76.9923366
+  },
+  {
+    "name": "Sector 53/54 Metro Station",
+    "category": "Metro/Rail Station",
+    "lat": 28.4464192,
+    "lon": 77.1003835
+  },
+  {
+    "name": "Paradise Mall",
+    "category": "Mall / Retail",
+    "lat": 28.411953,
+    "lon": 77.0507204
+  },
+  {
+    "name": "CK Birla Hospital Gurgaon",
+    "category": "Hospital",
+    "lat": 28.4236654,
+    "lon": 77.0615586
+  },
+  {
+    "name": "HighStreet 52",
+    "category": "Mall / Retail",
+    "lat": 28.4345515,
+    "lon": 77.0718415
+  },
+  {
+    "name": "AIPL Joy Central",
+    "category": "Mall / Retail",
+    "lat": 28.4050054,
+    "lon": 77.0606768
+  },
+  {
+    "name": "ROF Portico",
+    "category": "Mall / Retail",
+    "lat": 28.4531037,
+    "lon": 77.0822089
+  },
+  {
+    "name": "Mahipalpur",
+    "category": "Metro/Rail Station",
+    "lat": 28.5379323,
+    "lon": 77.1342226
+  },
+  {
+    "name": "Vasant Kunj",
+    "category": "Metro/Rail Station",
+    "lat": 28.5291286,
+    "lon": 77.1480774
+  },
+  {
+    "name": "Rockland Hospital",
+    "category": "Hospital",
+    "lat": 28.3667558,
+    "lon": 76.9328488
+  },
+  {
+    "name": "Ambience Mall",
+    "category": "Mall / Retail",
+    "lat": 28.5411727,
+    "lon": 77.1549079
+  }
+]

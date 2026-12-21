@@ -1,0 +1,767 @@
+{
+  "Sohna": {
+    "lat": 28.2485,
+    "lon": 77.0665,
+    "name": "Sohna",
+    "source": "Corridor Anchor"
+  },
+  "Manesar": {
+    "lat": 28.3595,
+    "lon": 76.9345,
+    "name": "IMT Manesar",
+    "source": "Corridor Anchor"
+  },
+  "DLF Phase": {
+    "lat": 28.481,
+    "lon": 77.093,
+    "name": "DLF Phase 1-5",
+    "source": "Corridor Anchor"
+  },
+  "Pataudi": {
+    "lat": 28.3255,
+    "lon": 76.7785,
+    "name": "Pataudi",
+    "source": "Corridor Anchor"
+  },
+  "Farukhnagar": {
+    "lat": 28.448,
+    "lon": 76.824,
+    "name": "Farukhnagar",
+    "source": "Corridor Anchor"
+  },
+  "Sector 1": {
+    "lat": 28.517525,
+    "lon": 77.042569,
+    "name": "Sector 1",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 10": {
+    "lat": 28.444581,
+    "lon": 77.006023,
+    "name": "Sector 10",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 102": {
+    "lat": 28.475487,
+    "lon": 76.971175,
+    "name": "Sector 102",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 102A": {
+    "lat": 28.483083,
+    "lon": 76.977906,
+    "name": "Sector 102A",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 103": {
+    "lat": 28.493087,
+    "lon": 76.986645,
+    "name": "Sector 103",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 104": {
+    "lat": 28.479532,
+    "lon": 76.99372,
+    "name": "Sector 104",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 105": {
+    "lat": 28.494313,
+    "lon": 77.008138,
+    "name": "Sector 105",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 106": {
+    "lat": 28.506081,
+    "lon": 76.99678,
+    "name": "Sector 106",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 108": {
+    "lat": 28.512899,
+    "lon": 76.982361,
+    "name": "Sector 108",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 109": {
+    "lat": 28.510921,
+    "lon": 77.006596,
+    "name": "Sector 109",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 11": {
+    "lat": 28.452233,
+    "lon": 77.026716,
+    "name": "Sector 11",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 110": {
+    "lat": 28.506963,
+    "lon": 77.018321,
+    "name": "Sector 110",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 110A": {
+    "lat": 28.515911,
+    "lon": 77.027648,
+    "name": "Sector 110A",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 111": {
+    "lat": 28.522277,
+    "lon": 77.03362,
+    "name": "Sector 111",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 112": {
+    "lat": 28.52034,
+    "lon": 77.018861,
+    "name": "Sector 112",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 113": {
+    "lat": 28.528665,
+    "lon": 77.025028,
+    "name": "Sector 113",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 114": {
+    "lat": 28.531878,
+    "lon": 77.011779,
+    "name": "Sector 114",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 14": {
+    "lat": 28.473784,
+    "lon": 77.047183,
+    "name": "Sector 14",
+    "osm_type": "None/suburb",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 16": {
+    "lat": 28.467613,
+    "lon": 77.05108,
+    "name": "Sector 16",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 18": {
+    "lat": 28.491345,
+    "lon": 77.071026,
+    "name": "Sector 18",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 2": {
+    "lat": 28.50905,
+    "lon": 77.034283,
+    "name": "Sector 2",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 22": {
+    "lat": 28.506318,
+    "lon": 77.065518,
+    "name": "Sector 22",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 23": {
+    "lat": 28.510319,
+    "lon": 77.053009,
+    "name": "Sector 23",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 24": {
+    "lat": 28.494481,
+    "lon": 77.101304,
+    "name": "Sector 24",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 25": {
+    "lat": 28.486089,
+    "lon": 77.084224,
+    "name": "Sector 25",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 27": {
+    "lat": 28.464657,
+    "lon": 77.083951,
+    "name": "Sector 27",
+    "osm_type": "None/suburb",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 28": {
+    "lat": 28.47413,
+    "lon": 77.082572,
+    "name": "Sector 28",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 29": {
+    "lat": 28.46692,
+    "lon": 77.067131,
+    "name": "Sector 29",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 3": {
+    "lat": 28.497391,
+    "lon": 77.020526,
+    "name": "Sector 3",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 30": {
+    "lat": 28.461624,
+    "lon": 77.056682,
+    "name": "Sector 30",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 31": {
+    "lat": 28.454004,
+    "lon": 77.049718,
+    "name": "Sector 31",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 32": {
+    "lat": 28.445804,
+    "lon": 77.041317,
+    "name": "Sector 32",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 33": {
+    "lat": 28.438478,
+    "lon": 77.025165,
+    "name": "Sector 33",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 35": {
+    "lat": 28.414567,
+    "lon": 77.001869,
+    "name": "Sector 35",
+    "osm_type": "None/suburb",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 36": {
+    "lat": 28.419334,
+    "lon": 76.988926,
+    "name": "Sector 36",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 36A": {
+    "lat": 28.420229,
+    "lon": 76.972,
+    "name": "Sector 36A",
+    "osm_type": "None/suburb",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 37": {
+    "lat": 28.434268,
+    "lon": 76.999294,
+    "name": "Sector 37",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 37C": {
+    "lat": 28.448909,
+    "lon": 76.98805,
+    "name": "Sector 37C",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 37D": {
+    "lat": 28.448004,
+    "lon": 76.969768,
+    "name": "Sector 37D",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 39": {
+    "lat": 28.442367,
+    "lon": 77.050472,
+    "name": "Sector 39",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 4": {
+    "lat": 28.475006,
+    "lon": 77.010353,
+    "name": "Sector 4",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 42": {
+    "lat": 28.455897,
+    "lon": 77.108476,
+    "name": "Sector 42",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 43": {
+    "lat": 28.454874,
+    "lon": 77.085886,
+    "name": "Sector 43",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 44": {
+    "lat": 28.450706,
+    "lon": 77.073828,
+    "name": "Sector 44",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 45": {
+    "lat": 28.4449,
+    "lon": 77.066355,
+    "name": "Sector 45",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 46": {
+    "lat": 28.435913,
+    "lon": 77.058404,
+    "name": "Sector 46",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 47": {
+    "lat": 28.425157,
+    "lon": 77.047513,
+    "name": "Sector 47",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 48": {
+    "lat": 28.41049,
+    "lon": 77.039463,
+    "name": "Sector 48",
+    "osm_type": "None/suburb",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 49": {
+    "lat": 28.412885,
+    "lon": 77.049836,
+    "name": "Sector 49",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 5": {
+    "lat": 28.480392,
+    "lon": 77.019095,
+    "name": "Sector 5",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 50": {
+    "lat": 28.416654,
+    "lon": 77.061175,
+    "name": "Sector 50",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 51": {
+    "lat": 28.428701,
+    "lon": 77.066688,
+    "name": "Sector 51",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 53": {
+    "lat": 28.441519,
+    "lon": 77.096805,
+    "name": "Sector 53",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 54": {
+    "lat": 28.442106,
+    "lon": 77.111265,
+    "name": "Sector 54",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 55": {
+    "lat": 28.427417,
+    "lon": 77.109754,
+    "name": "Sector 55",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 56": {
+    "lat": 28.425323,
+    "lon": 77.098516,
+    "name": "Sector 56",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 57": {
+    "lat": 28.423248,
+    "lon": 77.080449,
+    "name": "Sector 57",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 58": {
+    "lat": 28.416001,
+    "lon": 77.108556,
+    "name": "Sector 58",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 59": {
+    "lat": 28.403016,
+    "lon": 77.106668,
+    "name": "Sector 59",
+    "osm_type": "None/suburb",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 6": {
+    "lat": 28.475326,
+    "lon": 77.025828,
+    "name": "Sector 6",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 60": {
+    "lat": 28.398562,
+    "lon": 77.097828,
+    "name": "Sector 60",
+    "osm_type": "None/suburb",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 61": {
+    "lat": 28.411019,
+    "lon": 77.096368,
+    "name": "Sector 61",
+    "osm_type": "None/suburb",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 62": {
+    "lat": 28.407697,
+    "lon": 77.082378,
+    "name": "Sector 62",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 63": {
+    "lat": 28.396448,
+    "lon": 77.086498,
+    "name": "Sector 63",
+    "osm_type": "None/suburb",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 65": {
+    "lat": 28.403016,
+    "lon": 77.069589,
+    "name": "Sector 65",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 66": {
+    "lat": 28.397429,
+    "lon": 77.053882,
+    "name": "Sector 66",
+    "osm_type": "None/suburb",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 67": {
+    "lat": 28.386405,
+    "lon": 77.059805,
+    "name": "Sector 67",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 68": {
+    "lat": 28.388897,
+    "lon": 77.045986,
+    "name": "Sector 68",
+    "osm_type": "None/suburb",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 69": {
+    "lat": 28.39607,
+    "lon": 77.037231,
+    "name": "Sector 69",
+    "osm_type": "None/suburb",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 7": {
+    "lat": 28.466257,
+    "lon": 77.014265,
+    "name": "Sector 7",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 70": {
+    "lat": 28.394726,
+    "lon": 77.022314,
+    "name": "Sector 70",
+    "osm_type": "None/suburb",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 70A": {
+    "lat": 28.384668,
+    "lon": 77.022039,
+    "name": "Sector 70A",
+    "osm_type": "None/suburb",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 71": {
+    "lat": 28.406456,
+    "lon": 77.023313,
+    "name": "Sector 71",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 72": {
+    "lat": 28.415926,
+    "lon": 77.029077,
+    "name": "Sector 72",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 73": {
+    "lat": 28.408808,
+    "lon": 77.016169,
+    "name": "Sector 73",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 74": {
+    "lat": 28.411008,
+    "lon": 77.010121,
+    "name": "Sector 74",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 74A": {
+    "lat": 28.410851,
+    "lon": 76.999119,
+    "name": "Sector 74A",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 75A": {
+    "lat": 28.400454,
+    "lon": 76.994454,
+    "name": "Sector 75A",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 76": {
+    "lat": 28.391011,
+    "lon": 76.990024,
+    "name": "Sector 76",
+    "osm_type": "None/suburb",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 83": {
+    "lat": 28.398109,
+    "lon": 76.973287,
+    "name": "Sector 83",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 88": {
+    "lat": 28.421965,
+    "lon": 76.956808,
+    "name": "Sector 88",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 88A": {
+    "lat": 28.43379,
+    "lon": 76.953943,
+    "name": "Sector 88A",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 88B": {
+    "lat": 28.442022,
+    "lon": 76.95385,
+    "name": "Sector 88B",
+    "osm_type": "None/suburb",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 89": {
+    "lat": 28.418446,
+    "lon": 76.945757,
+    "name": "Sector 89",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 90": {
+    "lat": 28.406997,
+    "lon": 76.936556,
+    "name": "Sector 90",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 91": {
+    "lat": 28.400759,
+    "lon": 76.92108,
+    "name": "Sector 91",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 92": {
+    "lat": 28.408905,
+    "lon": 76.915523,
+    "name": "Sector 92",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 93": {
+    "lat": 28.415605,
+    "lon": 76.931638,
+    "name": "Sector 93",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 95": {
+    "lat": 28.414944,
+    "lon": 76.911489,
+    "name": "Sector 95",
+    "osm_type": "None/place_of_worship",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 99": {
+    "lat": 28.464555,
+    "lon": 76.962858,
+    "name": "Sector 99",
+    "osm_type": "None/suburb",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 99A": {
+    "lat": 28.455406,
+    "lon": 76.951028,
+    "name": "Sector 99A",
+    "osm_type": "None/suburb",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 63A": {
+    "lat": 28.396448,
+    "lon": 77.086498,
+    "name": "Sector 63A (via Sector 63)",
+    "osm_type": "None/suburb",
+    "source": "Parent Sector Fallback (Sector 63)"
+  },
+  "Sector 67A": {
+    "lat": 28.386405,
+    "lon": 77.059805,
+    "name": "Sector 67A (via Sector 67)",
+    "osm_type": "None/administrative",
+    "source": "Parent Sector Fallback (Sector 67)"
+  },
+  "Sector 89A": {
+    "lat": 28.418446,
+    "lon": 76.945757,
+    "name": "Sector 89A (via Sector 89)",
+    "osm_type": "None/administrative",
+    "source": "Parent Sector Fallback (Sector 89)"
+  },
+  "Sector 95A": {
+    "lat": 28.414944,
+    "lon": 76.911489,
+    "name": "Sector 95A (via Sector 95)",
+    "osm_type": "None/place_of_worship",
+    "source": "Parent Sector Fallback (Sector 95)"
+  },
+  "Sector 95B": {
+    "lat": 28.414944,
+    "lon": 76.911489,
+    "name": "Sector 95B (via Sector 95)",
+    "osm_type": "None/place_of_worship",
+    "source": "Parent Sector Fallback (Sector 95)"
+  },
+  "Sector 15": {
+    "lat": 28.38432,
+    "lon": 76.912233,
+    "name": "Sector 15",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 77": {
+    "lat": 28.383234,
+    "lon": 76.982557,
+    "name": "Sector 77",
+    "osm_type": "None/suburb",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 78": {
+    "lat": 28.372528,
+    "lon": 76.970296,
+    "name": "Sector 78",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 80": {
+    "lat": 28.370217,
+    "lon": 76.961116,
+    "name": "Sector 80",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 81": {
+    "lat": 28.387365,
+    "lon": 76.947583,
+    "name": "Sector 81",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 82": {
+    "lat": 28.393108,
+    "lon": 76.958876,
+    "name": "Sector 82",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 82A": {
+    "lat": 28.385877,
+    "lon": 76.963932,
+    "name": "Sector 82A",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 85": {
+    "lat": 28.403652,
+    "lon": 76.953143,
+    "name": "Sector 85",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  },
+  "Sector 86": {
+    "lat": 28.398121,
+    "lon": 76.941126,
+    "name": "Sector 86",
+    "osm_type": "None/administrative",
+    "source": "OSM Nominatim (Verified)"
+  }
+}

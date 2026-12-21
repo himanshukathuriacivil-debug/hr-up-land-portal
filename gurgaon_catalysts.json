@@ -1,0 +1,101 @@
+[
+  {
+    "name": "Global City Gurugram (Sectors 36-37B)",
+    "type": "Mega Mixed-Use Township",
+    "lat": 28.4265,
+    "lon": 76.9895,
+    "stage": "Under Construction",
+    "influence_km": 3.0,
+    "source": "HSIIDC / DTCP Notification 30 Nov 2026"
+  },
+  {
+    "name": "Millennium City Centre Metro (Existing + GMRL Start)",
+    "type": "Metro Interchange",
+    "lat": 28.4593,
+    "lon": 77.0724,
+    "stage": "Operational / Expansion Under Construction",
+    "influence_km": 0.8,
+    "source": "DMRC / GMRL"
+  },
+  {
+    "name": "Subhash Chowk Proposed GMRL Station",
+    "type": "GMRL Metro Phase 1",
+    "lat": 28.4287,
+    "lon": 77.0368,
+    "stage": "Under Construction",
+    "influence_km": 0.8,
+    "source": "GMRL Corridor"
+  },
+  {
+    "name": "Hero Honda Chowk Interchange (GMRL + RRTS)",
+    "type": "Transit Interchange",
+    "lat": 28.4357,
+    "lon": 77.0074,
+    "stage": "Notified / Under Construction",
+    "influence_km": 1.5,
+    "source": "GMRL / NCRTC Sept 2026 TOD Notice"
+  },
+  {
+    "name": "Sector 9 / Basai GMRL Station",
+    "type": "GMRL Metro Phase 1",
+    "lat": 28.4628,
+    "lon": 76.9962,
+    "stage": "Under Construction",
+    "influence_km": 0.8,
+    "source": "GMRL Corridor"
+  },
+  {
+    "name": "Sector 101 Dwarka Expressway Spur Station",
+    "type": "GMRL Metro Spur",
+    "lat": 28.4775,
+    "lon": 76.9822,
+    "stage": "Under Construction",
+    "influence_km": 0.8,
+    "source": "GMRL Corridor"
+  },
+  {
+    "name": "Cyber City / DLF Phase 2 Interchange",
+    "type": "Employment & Transit Hub",
+    "lat": 28.495,
+    "lon": 77.0895,
+    "stage": "Operational / RRTS Notified",
+    "influence_km": 1.5,
+    "source": "Rapid Metro / NCRTC Sept 2026 TOD Notice"
+  },
+  {
+    "name": "IFFCO Chowk (Yellow Line + RRTS)",
+    "type": "Transit Interchange",
+    "lat": 28.4753,
+    "lon": 77.0718,
+    "stage": "Operational / RRTS Notified",
+    "influence_km": 1.5,
+    "source": "DMRC / NCRTC Sept 2026 TOD Notice"
+  },
+  {
+    "name": "Rajiv Chowk NH-48 (RRTS)",
+    "type": "RRTS Station",
+    "lat": 28.4452,
+    "lon": 77.0329,
+    "stage": "Notified (1.5 km TOD Zone)",
+    "influence_km": 1.5,
+    "source": "DTCP / NCRTC Sept 2026 TOD Notice"
+  },
+  {
+    "name": "Kherki Daula / SPR-NH48 Junction (RRTS)",
+    "type": "RRTS Station",
+    "lat": 28.3976,
+    "lon": 76.9802,
+    "stage": "Notified (1.5 km TOD Zone)",
+    "influence_km": 1.5,
+    "source": "DTCP / NCRTC Sept 2026 TOD Notice"
+  },
+  {
+    "name": "IMT Manesar (RRTS)",
+    "type": "Industrial & RRTS Hub",
+    "lat": 28.3612,
+    "lon": 76.9355,
+    "stage": "Notified (1.5 km TOD Zone)",
+    "influence_km": 1.5,
+    "source": "DTCP / NCRTC Sept 2026 TOD Notice"
+  }
+]

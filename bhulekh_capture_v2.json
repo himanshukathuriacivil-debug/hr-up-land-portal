@@ -1,0 +1,43 @@
+{
+  "click_info": {
+    "clicked": null,
+    "total_matches": 0,
+    "sample_links": []
+  },
+  "dom_info": {
+    "url": "https://upbhulekh.gov.in/#/home",
+    "sessionKeys": [],
+    "jwtPresent": false,
+    "hasCaptcha": true,
+    "selects": [],
+    "listSample": [
+      "उत्तर प्रदेश सरकार",
+      "GOVERNMENT OF UTTAR PRADESH",
+      "भूलेख सेवाएं",
+      "खतौनी (अधिकार अभिलेख) की नक़ल देखें",
+      "ऑनलाइन पेमेन्ट द्वारा खतौनी की प्रमाणित प्रति प्राप्त करें",
+      "भूखण्ड/गाटे के विक्रय की स्थिति जानें",
+      "भूखण्ड/गाटे के वाद ग्रस्त होने की स्थिति जानें",
+      "Login",
+      "खतौनी लॉगिन",
+      "रियल टाइम खतौनी लॉगिन",
+      "खसरा पोर्टल",
+      "प्रतिलिपि की पॉलिसी"
+    ],
+    "inputs": [
+      {
+        "type": "text",
+        "id": "captcha",
+        "name": "captcha",
+        "placeholder": "कृपया दर्शायी गयी संख्या भरें"
+      }
+    ],
+    "payloads": [],
+    "storageLog": []
+  },
+  "picked_dist": "not_found",
+  "payloads_after": [
+    "{\"url\":\"https://upbhulekh.gov.in/#/home\",\"sessionKeys\":[],\"jwtPresent\":false,\"hasCaptcha\":true,\"selects\":[],\"listSample\":[\"उत्तर प्रदेश सरकार\",\"GOVERNMENT OF UTTAR PRADESH\",\"भूलेख सेवाएं\",\"खतौनी (अधिकार अभिलेख) की नक़ल देखें\",\"ऑनलाइन पेमेन्ट द्वारा खतौनी की प्रमाणित प्रति प्राप्त करें\",\"भूखण्ड/गाटे के विक्रय की स्थिति जानें\",\"भूखण्ड/गाटे के वाद ग्रस्त होने की स्थिति जानें\",\"Login\",\"खतौनी लॉगिन\",\"रियल टाइम खतौनी लॉगिन\",\"खसरा पोर्टल\",\"प्रतिलिपि की पॉलिसी\"],\"inputs\":[{\"type\":\"text\",\"id\":\"captcha\",\"name\":\"captcha\",\"placeholder\":\"कृपया दर्शायी गयी संख्या भरें\"}],\"payloads\":[],\"storageLog\":[]}"
+  ],
+  "api_calls": []
+}

@@ -1,0 +1,42 @@
+{
+  "master_plan": {
+    "mode": "raster",
+    "vector_file": null,
+    "raster_file": "master_plan_raster.png",
+    "raster_bounds": [
+      [
+        28.28784,
+        76.82657
+      ],
+      [
+        28.55523,
+        77.13585
+      ]
+    ],
+    "service_url": "",
+    "wms_layers": "",
+    "referer": "https://onemapggm.gmda.gov.in/",
+    "opacity": 0.55,
+    "source_label": "DTCP Haryana Final Development Plan 2031"
+  },
+  "khasra": {
+    "mode": "parquet",
+    "vector_file": "C:\\Users\\HIMANSHU\\OneDrive\\Desktop\\gurgaon_feasibility\\data\\overlays\\haryana_khasras.parquet",
+    "raster_file": null,
+    "raster_bounds": [
+      [
+        28.455,
+        76.955
+      ],
+      [
+        28.495,
+        76.995
+      ]
+    ],
+    "service_url": "[https://bhuvan-vec1.nrsc.gov.in/bhuvan/wms](https://bhuvan-vec1.nrsc.gov.in/bhuvan/wms)",
+    "wms_layers": "cadastral:Haryana__Cad_sisdp_p2",
+    "referer": "[https://bhuvan-app1.nrsc.gov.in/](https://bhuvan-app1.nrsc.gov.in/)",
+    "opacity": 0.85,
+    "source_label": "HARSAC All-Haryana Cadastrals (GeoParquet Archive)"
+  }
+}

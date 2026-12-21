@@ -1,0 +1,35 @@
+{
+  "14100743120337": {
+    "crs": "EPSG:32644",
+    "dx_m": 0.0,
+    "dy_m": 0.0,
+    "preferred_mode": "tile_111_4326_s0",
+    "georeferenced": true,
+    "plot_center_native": [
+      163501.5,
+      3137394.47
+    ]
+  },
+  "14000739119757": {
+    "crs": "EPSG:32644",
+    "dx_m": 0.0,
+    "dy_m": 0.0,
+    "preferred_mode": "tile_111_4326_s0",
+    "georeferenced": true,
+    "plot_center_native": [
+      162238.68,
+      3173343.81
+    ]
+  },
+  "14000739119756": {
+    "crs": "EPSG:32644",
+    "dx_m": 0.0,
+    "dy_m": 0.0,
+    "preferred_mode": "tile_111_4326_s0",
+    "georeferenced": true,
+    "plot_center_native": [
+      161809.76,
+      3173869.91
+    ]
+  }
+}

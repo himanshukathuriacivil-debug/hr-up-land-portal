@@ -1,0 +1,83 @@
+{
+  "GMDA OneMap Portal": {
+    "url": "https://onemapggm.gmda.gov.in/",
+    "status": null,
+    "gis_urls": [],
+    "iframes": [],
+    "gis_links": [],
+    "js_scanned": 0,
+    "error": "<urlopen error timed out>"
+  },
+  "GMDA OneMap Depts": {
+    "url": "https://onemapdepts.gmda.gov.in/",
+    "status": 200,
+    "gis_urls": [],
+    "iframes": [],
+    "gis_links": [],
+    "js_scanned": 3,
+    "final_url": "https://onemapdepts.gmda.gov.in/"
+  },
+  "Jamabandi Haryana": {
+    "url": "https://jamabandi.nic.in/",
+    "status": null,
+    "gis_urls": [],
+    "iframes": [],
+    "gis_links": [],
+    "js_scanned": 0,
+    "error": "The read operation timed out"
+  },
+  "Jamabandi Cadastral": {
+    "url": "https://jamabandi.nic.in/land%20records/CadastralMap",
+    "status": null,
+    "gis_urls": [],
+    "iframes": [],
+    "gis_links": [],
+    "js_scanned": 0,
+    "error": "The read operation timed out"
+  },
+  "HARSAC Main": {
+    "url": "https://hsac.org.in/",
+    "status": 200,
+    "gis_urls": [],
+    "iframes": [],
+    "gis_links": [
+      "https://hsac.org.in/eodb",
+      "https://hsac.org.in/eodb/",
+      "https://onemapggm.gmda.gov.in/GIS/Auth/CLU",
+      "https://onemapggm.gmda.gov.in/GIS/Auth/SmartCity",
+      "https://onemapggm.gmda.gov.in/GIS/Download/Public",
+      "https://onemapggm.gmda.gov.in/GIS/Download/Public/OneMapGGM.apk",
+      "https://onemapggm.gmda.gov.in/GIS/Download/Public/RoadSurvey/RoadSurvey.apk",
+      "https://onemapggm.gmda.gov.in/GIS/Download/Public/VehicleTow/VehicleTow.apk",
+      "https://onemapggm.gmda.gov.in/GIS/Download/Public/colonizer/colonizer.apk",
+      "https://onemapggm.gmda.gov.in/GIS/Download/Public/docs/gmda_act.pdf",
+      "https://onemapggm.gmda.gov.in/Survey",
+      "https://onemapggm.gmda.gov.in/gis/download/public/MCGChallan/MCGChallan.apk",
+      "https://onemapggm.gmda.gov.in/gis/download/public/MCGViolator/MCGViolator.apk",
+      "https://onemapggm.gmda.gov.in/gmcbl/new",
+      "https://onemapggm.gmda.gov.in/portal/apps/webappviewer/index.html?id=5865387495724a538ac88d23bb6d99b6"
+    ],
+    "js_scanned": 8,
+    "final_url": "https://hsac.org.in/"
+  },
+  "HARSAC EODB": {
+    "url": "https://hsac.org.in/eodb/",
+    "status": 200,
+    "gis_urls": [
+      "https://geocode-api.arcgis.com/arcgis/rest/services/World/GeocodeServer`,VITE_ARCGIS_REFERENCE_URL:`https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer`,VITE_HARYANA_BOUNDARY_URL:`https://services1.arcgis.com/qN3V93cYGMKQCOxL/arcgis/rest/services/HARYANA_BOUNDARY/FeatureServer/0`,VITE_GA_MEASUREMENT_ID:`G-9FFKJ7J9CL`},ht=`eodb:runtimeConfig:v2`,P={...mt},gt=null,_t=null}));function",
+      "https://geocode-api.arcgis.com/arcgis/rest/services/World/GeocodeServer`,VITE_BASENAME:`/eodb`,VITE_CRYPTO_KEY:`change-this-secret-key-keep-it-same-on-backend`,VITE_DEVELOPER_MODE:`false`,VITE_DEV_PORT:`5173`,VITE_DISABLE_DEVTOOLS:`false`,VITE_ENABLE_CHATBOT:`true`,VITE_ENABLE_VOICE:`true`,VITE_FRONTEND_BACKEND_BASE_PATH:`/eodb_backend`,VITE_GA_MEASUREMENT_ID:`G-9FFKJ7J9CL`,VITE_GOOGLE_CLIENT_ID:`163815265331-amk3j47ifjajiv4stodrrlpvrftjeho6.apps.googleusercontent.com`,VITE_HARYANA_BOUNDARY_URL:`https://services1.arcgis.com/qN3V93cYGMKQCOxL/arcgis/rest/services/HARYANA_BOUNDARY/FeatureServer/0`,VITE_HSAC_DEV_PROXY:`/hsac`,VITE_HSAC_ORIGIN:`https://hsac.in`,VITE_IDLE_LOGOUT_MINUTES:`15`,VITE_INSIGHTS_REFRESH_MS:`120000`,VITE_PREFETCH_BASEMAP_ON_AUTH:`false`,VITE_PREFETCH_MAP_ON_LOGIN:`false`,VITE_RUNTIME_CONFIG_CACHE_MS:`3600000`,VITE_SERVER_BASE_URL:`/eodb_backend`}[e];if(n==null||n===``)return",
+      "https://geocode-api.arcgis.com/arcgis/rest/services/World/GeocodeServer`,VITE_BASENAME:`/eodb`,VITE_CRYPTO_KEY:`change-this-secret-key-keep-it-same-on-backend`,VITE_DEVELOPER_MODE:`false`,VITE_DEV_PORT:`5173`,VITE_DISABLE_DEVTOOLS:`false`,VITE_ENABLE_CHATBOT:`true`,VITE_ENABLE_VOICE:`true`,VITE_FRONTEND_BACKEND_BASE_PATH:`/eodb_backend`,VITE_GA_MEASUREMENT_ID:`G-9FFKJ7J9CL`,VITE_GOOGLE_CLIENT_ID:`163815265331-amk3j47ifjajiv4stodrrlpvrftjeho6.apps.googleusercontent.com`,VITE_HARYANA_BOUNDARY_URL:`https://services1.arcgis.com/qN3V93cYGMKQCOxL/arcgis/rest/services/HARYANA_BOUNDARY/FeatureServer/0`,VITE_HSAC_DEV_PROXY:`/hsac`,VITE_HSAC_ORIGIN:`https://hsac.in`,VITE_IDLE_LOGOUT_MINUTES:`15`,VITE_INSIGHTS_REFRESH_MS:`120000`,VITE_PREFETCH_BASEMAP_ON_AUTH:`false`,VITE_PREFETCH_MAP_ON_LOGIN:`false`,VITE_RUNTIME_CONFIG_CACHE_MS:`3600000`,VITE_SERVER_BASE_URL:`/eodb_backend`}[e];return"
+    ],
+    "iframes": [],
+    "gis_links": [
+      "https://hsac.in/eodb/assets/index-DAmQVI_P.css",
+      "https://hsac.in/eodb/assets/rolldown-runtime-sJBDdmOt.js",
+      "https://hsac.in/eodb/assets/vendor-axios-DXvGcCmE.js",
+      "https://hsac.in/eodb/assets/vendor-react-BB6W18mJ.js",
+      "https://hsac.in/eodb/assets/vendor-react-dom-BV4moUVC.js",
+      "https://hsac.in/eodb/assets/vite-preload-helper-DhBTJHks.js"
+    ],
+    "js_scanned": 2,
+    "final_url": "https://hsac.in/eodb/"
+  }
+}

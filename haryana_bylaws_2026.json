@@ -1,0 +1,60 @@
+{
+  "authority": "DTCP Haryana / Haryana Building Code (2026 Amendments)",
+  "source_url": "https://tcpharyana.gov.in/",
+  "typologies": [
+    {
+      "name": "Group Housing (Base)",
+      "min_area_acres": 5.0,
+      "max_ground_coverage_pct": 35,
+      "base_far": 175,
+      "max_far_with_tdr": 300,
+      "parking_norm": "1.5 ECS per dwelling unit",
+      "notes": "Standard DTCP residential zone licensing; purchasable FAR/TDR subject to sector density & road width."
+    },
+    {
+      "name": "Transit Oriented Development (TOD - Intense 0-500m)",
+      "min_area_acres": 2.0,
+      "max_ground_coverage_pct": 40,
+      "base_far": 350,
+      "max_far_with_tdr": 500,
+      "parking_norm": "Reduced TOD parking norms",
+      "notes": "Applicable within 500m of notified Metro/MRTS stations subject to minimum approach road width."
+    },
+    {
+      "name": "Transit Oriented Development (TOD - Transition 500-800m)",
+      "min_area_acres": 2.0,
+      "max_ground_coverage_pct": 40,
+      "base_far": 250,
+      "max_far_with_tdr": 400,
+      "parking_norm": "Standard TOD norms",
+      "notes": "Applicable 500m-800m from notified Metro stations."
+    },
+    {
+      "name": "Global City Mixed-Use Zone (Sectors 36-37B)",
+      "min_area_acres": 1.0,
+      "max_ground_coverage_pct": 40,
+      "base_far": 300,
+      "max_far_with_tdr": 300,
+      "parking_norm": "As per HSIIDC Global City norms",
+      "notes": "Notified 30 Nov 2026 (406 ha Mixed Land Use Zone)."
+    },
+    {
+      "name": "DDJAY Plotted Colony (Low-Rise Stilt+4)",
+      "min_area_acres": 5.0,
+      "max_ground_coverage_pct": 66,
+      "base_far": 200,
+      "max_far_with_tdr": 264,
+      "parking_norm": "Stilt parking mandatory for 4 floors",
+      "notes": "Max plot size 150 sqm; popular across New Gurgaon, SPR & Sohna."
+    },
+    {
+      "name": "Commercial / SCO Plots",
+      "min_area_acres": 2.0,
+      "max_ground_coverage_pct": 40,
+      "base_far": 175,
+      "max_far_with_tdr": 350,
+      "parking_norm": "2.0 ECS per 100 sqm covered area",
+      "notes": "Commercial zone or notified sector road frontage required."
+    }
+  ]
+}

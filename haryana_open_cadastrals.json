@@ -1,0 +1,29 @@
+[
+  {
+    "tag": "haryana",
+    "name": "Haryana Cadastrals",
+    "body": "### [HRSAC_HR_Cadastrals.geojsonl.7z](https://github.com/ramSeraph/indian_cadastrals/releases/download/haryana/HRSAC_HR_Cadastrals.geojsonl.7z)\r\nDescription: HARSAC Haryana Cadastrals\r\nSource: Haryana Space Applications Center - https://hsac.org.in/\r\nLicense: [CC0 1.0 but attribute datameet and the original government source where possible](https://github.com/ramSeraph/indianopenmaps/blob/main/DAT",
+    "assets": [
+      {
+        "name": "HRSAC_HR_Cadastrals.coverage.png",
+        "size_mb": 0.0,
+        "url": "https://github.com/ramSeraph/indian_cadastrals/releases/download/haryana/HRSAC_HR_Cadastrals.coverage.png"
+      },
+      {
+        "name": "HRSAC_HR_Cadastrals.geojsonl.7z",
+        "size_mb": 677.5,
+        "url": "https://github.com/ramSeraph/indian_cadastrals/releases/download/haryana/HRSAC_HR_Cadastrals.geojsonl.7z"
+      },
+      {
+        "name": "HRSAC_HR_Cadastrals.parquet",
+        "size_mb": 1113.6,
+        "url": "https://github.com/ramSeraph/indian_cadastrals/releases/download/haryana/HRSAC_HR_Cadastrals.parquet"
+      },
+      {
+        "name": "HRSAC_HR_Cadastrals.pmtiles",
+        "size_mb": 1429.8,
+        "url": "https://github.com/ramSeraph/indian_cadastrals/releases/download/haryana/HRSAC_HR_Cadastrals.pmtiles"
+      }
+    ]
+  }
+]
