@@ -578,7 +578,7 @@ def load_overlay_config() -> dict:
                     break
 
     if cfg["khasra"]["mode"] == "none" or not os.path.isfile(str(cfg["khasra"].get("vector_file") or "")):
-    cfg["khasra"]["mode"] = "none"
+        cfg["khasra"]["mode"] = "none"
         for folder in (OVERLAYS_DIR, DATA_DIR):
             for fname in ("gurgaon_khasras.parquet", "khasras.parquet"):
                 if os.path.isfile(os.path.join(folder, fname)):
