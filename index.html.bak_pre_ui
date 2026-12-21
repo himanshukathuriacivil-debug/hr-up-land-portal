@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gurgaon Land & Development Feasibility Engine</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    #map { height: calc(100vh - 64px); width: 100%; z-index: 1; }
+    .dossier-scroll { height: calc(100vh - 64px); overflow-y: auto; }
+    .tab-btn.active { background-color: #0f172a; color: #ffffff; border-color: #0f172a; }
+    .khasra-tooltip {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(34, 211, 238, 0.8);
+      color: #f8fafc;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 0px 3px;
+      border-radius: 3px;
+      box-shadow: none;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 overflow-hidden">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="h-16 bg-slate-900 text-white px-4 flex items-center justify-between shadow-md gap-2">
+    <div class="flex items-center gap-3 shrink-0">
+      <div class="w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center font-black text-slate-950 text-sm">GF</div>
+      <div>
+        <h1 class="text-sm sm:text-base font-bold leading-tight">Gurgaon Development Feasibility Engine</h1>
+        <p id="headerStats" class="text-[11px] text-slate-300">Loading HARERA, DTCP Bylaws & GIS layers...</p>
+      </div>
+    </div>
+
+    <!-- CONTROLS: REPORT EXPORT, OVERLAYS, SECTOR JUMP, LAT/LON -->
+    <div class="flex items-center gap-2 flex-wrap justify-end">
+      <button id="exportDocxBtn" onclick="downloadFeasibilityReport()" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow">
+        📄 Download Report (.docx)
+      </button>
+      <button onclick="openOverlayModal()" class="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs">
+        🗺️ Overlays
+      </button>
+      <select id="sectorJump" onchange="jumpToSector()" class="rounded-lg bg-slate-800 border border-slate-700 text-xs px-2 py-1.5 text-slate-100">
+        <option value="">Jump to Sector...</option>
+      </select>
+      <input id="latLonInput" type="text" placeholder="Lat, Lon (e.g. 28.4507, 77.0738)" class="rounded-lg bg-slate-800 border border-slate-700 text-xs px-2.5 py-1.5 w-44 text-white placeholder-slate-400" />
+      <button onclick="analyzeFromLatLonInput()" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">
+        Analyze
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN SPLIT WORKSPACE -->
+  <div class="grid grid-cols-1 lg:grid-cols-12">
+
+    <!-- LEFT: INTERACTIVE MAP -->
+    <div class="lg:col-span-6 relative">
+      <div id="map"></div>
+
+      <!-- FLOATING OVERLAY CONTROLS -->
+      <div class="absolute bottom-4 left-4 z-[500] bg-white/95 backdrop-blur rounded-xl shadow-lg border border-slate-200 p-3 text-xs space-y-2 w-72">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-1.5">
+          <p class="font-bold text-[10px] uppercase tracking-wider text-slate-500">GIS Map Overlays</p>
+          <button onclick="openOverlayModal()" class="text-[11px] font-bold text-sky-700 hover:underline">⚙️ Setup / Upload</button>
+        </div>
+
+        <!-- MASTER PLAN TOGGLE + OPACITY -->
+        <div class="space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <label class="flex items-center gap-2 cursor-pointer font-semibold text-slate-800">
+              <input id="chkMasterPlan" type="checkbox" checked onchange="syncMasterPlanLayer()" />
+              <span>Master Plan 2031</span>
+            </label>
+            <span id="badgeMasterPlan" class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-slate-200 text-slate-600">Not Loaded</span>
+          </div>
+          <div class="flex items-center gap-2 pl-5">
+            <span class="text-[10px] text-slate-400">Opacity</span>
+            <input id="opMasterPlan" type="range" min="0.1" max="1" step="0.05" value="0.55" oninput="updateLayerOpacity('master_plan', this.value)" class="w-full h-1.5 accent-amber-500" />
+          </div>
+        </div>
+
+        <!-- KHASRA TOGGLE + OPACITY -->
+        <div class="space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <label class="flex items-center gap-2 cursor-pointer font-semibold text-slate-800">
+              <input id="chkKhasra" type="checkbox" checked onchange="syncKhasraLayer()" />
+              <span>Khasra / Cadastral</span>
+            </label>
+            <span id="badgeKhasra" class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-slate-200 text-slate-600">Not Loaded</span>
+          </div>
+          <div class="flex items-center gap-2 pl-5">
+            <span class="text-[10px] text-slate-400">Opacity</span>
+            <input id="opKhasra" type="range" min="0.1" max="1" step="0.05" value="0.85" oninput="updateLayerOpacity('khasra', this.value)" class="w-full h-1.5 accent-cyan-500" />
+          </div>
+          <p id="khasraZoomHint" class="hidden pl-5 text-[10px] text-cyan-700 font-semibold">Zoom in (≥14) to view & click Khasras</p>
+        </div>
+
+        <div class="pt-1.5 border-t border-slate-100 space-y-1">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input id="chkMetro" type="checkbox" checked onchange="toggleOverlay('metro')" />
+            <span>Metro Lines & Stations (TOD)</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input id="chkCatalysts" type="checkbox" checked onchange="toggleOverlay('catalysts')" />
+            <span>Growth Catalysts & Buffers</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input id="chkHarera" type="checkbox" checked onchange="toggleOverlay('harera')" />
+            <span>HARERA Sector Supply Pins</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input id="chkPois" type="checkbox" checked onchange="toggleOverlay('pois')" />
+            <span>Nearby Social Infra POIs</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- MULTI-KHASRA SELECTION PILL -->
+      <div id="khasraSelectionBar" class="hidden absolute bottom-4 right-4 z-[500] bg-slate-900 text-white text-xs px-3 py-2 rounded-xl shadow-lg border border-cyan-400 flex items-center gap-2.5">
+        <span id="khasraSelectionText" class="font-semibold"></span>
+        <button onclick="clearKhasraSelection()" class="px-2 py-0.5 rounded bg-rose-600 hover:bg-rose-500 text-[10px] font-bold">Clear</button>
+      </div>
+
+      <!-- MAP HINT PILL -->
+      <div class="absolute top-3 left-14 z-[500] bg-slate-900/90 text-white text-[11px] px-3 py-1.5 rounded-full shadow pointer-events-none">
+        Click map, draw <b>Polygon</b>, or <b>Click / Shift+Click Khasras</b> to assemble a parcel
+      </div>
+    </div>
+
+    <!-- RIGHT: INSTITUTIONAL FEASIBILITY DOSSIER (NO VALUATION) -->
+    <div class="lg:col-span-6 dossier-scroll bg-slate-50 border-l border-slate-200 p-4 space-y-4">
+
+      <!-- SITE PARAMETERS BAR -->
+      <section class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span id="corridorBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-indigo-100 text-indigo-800">Select a Location</span>
+            <h2 id="siteTitle" class="text-base font-extrabold text-slate-900 mt-1">Click map, draw polygon, or enter Lat/Lon</h2>
+            <p id="siteSub" class="text-[11px] text-slate-500">Technical & Regulatory Feasibility: HARERA • DTCP Haryana 2026 Bylaws • Metro TOD • OSM POIs</p>
+          </div>
+          <div class="text-right">
+            <p class="text-[10px] uppercase font-bold text-slate-400">Marketability</p>
+            <p id="marketScore" class="text-2xl font-black text-emerald-600">--/100</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-100 text-xs">
+          <div>
+            <label class="text-[10px] font-bold uppercase text-slate-500">Parcel Area (Acres)</label>
+            <input id="inAcres" type="number" step="0.1" value="5.0" onchange="rerunCurrentSite()" class="mt-0.5 w-full rounded-lg border border-slate-300 px-2 py-1 font-bold" />
+          </div>
+          <div>
+            <label class="text-[10px] font-bold uppercase text-slate-500">Approach Road (m)</label>
+            <select id="inRoad" onchange="rerunCurrentSite()" class="mt-0.5 w-full rounded-lg border border-slate-300 px-2 py-1 bg-white font-semibold">
+              <option value="12">12 m</option>
+              <option value="18">18 m</option>
+              <option value="24" selected>24 m (Sector Road)</option>
+              <option value="30">30 m</option>
+              <option value="60">60 m (Master Road)</option>
+              <option value="75">75 m / Expressway</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[10px] font-bold uppercase text-slate-500">Comp Radius (km)</label>
+            <select id="inRadius" onchange="rerunCurrentSite()" class="mt-0.5 w-full rounded-lg border border-slate-300 px-2 py-1 bg-white font-semibold">
+              <option value="3">3 km</option>
+              <option value="5" selected>5 km</option>
+              <option value="8">8 km</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <button onclick="rerunCurrentSite()" class="w-full py-1.5 rounded-lg bg-slate-900 hover:bg-indigo-700 text-white font-bold text-xs">↻ Re-Run Study</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB BAR -->
+      <div class="flex flex-wrap gap-2 text-xs">
+        <button id="tabBtn_overview" onclick="switchTab('overview')" class="tab-btn active px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white font-bold">1. Overview & Master Plan</button>
+        <button id="tabBtn_bylaws" onclick="switchTab('bylaws')" class="tab-btn px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white font-bold">2. Bylaws & Feasibility</button>
+        <button id="tabBtn_harera" onclick="switchTab('harera')" class="tab-btn px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white font-bold">3. Locality Comps (HARERA)</button>
+        <button id="tabBtn_collector" onclick="switchTab('collector')" class="tab-btn px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white font-bold">4. Collector Rates (2026-27)</button>
+        <button id="tabBtn_ownership" onclick="switchTab('ownership')" class="tab-btn px-3.5 py-1.5 rounded-xl border border-slate-300 bg-white font-bold">5. Ownership <span id="ownTabBadge" class="ml-1 px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[9px]">0</span></button>
+      </div>
+
+      <!-- TAB 1: OVERVIEW & MASTER PLAN -->
+      <section id="tab_overview" class="space-y-3">
+        <!-- GIS ZONING & KHASRA IDENTITY BAR -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div class="bg-amber-50/70 p-3 rounded-xl border border-amber-200">
+            <div class="flex justify-between items-center">
+              <p class="text-[10px] font-bold uppercase text-amber-800">FDP 2031 Land Use Zoning</p>
+              <button onclick="openOverlayModal('master_plan')" class="text-[10px] font-bold text-amber-900 underline">Configure</button>
+            </div>
+            <p id="ovFdpZone" class="text-xs font-extrabold text-slate-900 mt-1">--</p>
+          </div>
+          <div class="bg-cyan-50/70 p-3 rounded-xl border border-cyan-200">
+            <div class="flex justify-between items-center">
+              <p class="text-[10px] font-bold uppercase text-cyan-800">Khasra / Murabba & Village</p>
+              <button onclick="openOverlayModal('khasra')" class="text-[10px] font-bold text-cyan-900 underline">Configure</button>
+            </div>
+            <p id="ovKhasraInfo" class="text-xs font-extrabold text-slate-900 mt-1">--</p>
+            <button id="ovOwnJumpBtn" onclick="switchTab('ownership')" class="mt-1.5 text-[10px] font-bold text-indigo-700 hover:underline">Fetch / Attach Jamabandi Ownership →</button>
+          </div>
+        </div>
+
+        <!-- MASTER PLAN 2031 ZONE DETAILS -->
+        <div id="mpDetailsCard" class="bg-white rounded-2xl p-4 shadow-sm border border-amber-200 space-y-2.5 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+            <div>
+              <h3 class="text-xs font-bold uppercase text-amber-800">Master Plan 2031 (FDP) & TOD Compliance</h3>
+              <p id="mpDetailMethod" class="text-[10px] text-slate-500">--</p>
+            </div>
+            <span id="mpDetailBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900">--</span>
+          </div>
+          <p id="mpDetailZone" class="text-sm font-extrabold text-slate-900">--</p>
+          <p id="mpDetailNotes" class="text-[11px] text-slate-600">--</p>
+          <div id="mpDetailOverlays" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"></div>
+          <div id="mpDetailTypologies" class="pt-2 border-t border-slate-100 space-y-1"></div>
+        </div>
+
+        <!-- AREA & REGULATORY KPI CARDS -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+          <div class="bg-white p-3 rounded-xl border border-slate-200">
+            <p class="text-[10px] font-bold uppercase text-slate-400">Parcel Area</p>
+            <p id="ovAreaAcres" class="text-base font-extrabold text-slate-900 mt-0.5">--</p>
+            <p id="ovAreaSqyd" class="text-[10px] text-slate-500">-- Sq.yd</p>
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-slate-200">
+            <p class="text-[10px] font-bold uppercase text-slate-400">Metro Corridor / TOD</p>
+            <p id="ovMetroKm" class="text-base font-extrabold text-slate-900 mt-0.5">--</p>
+            <p id="ovTodFlag" class="text-[10px] text-indigo-700 font-semibold leading-tight">--</p>
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-slate-200">
+            <p class="text-[10px] font-bold uppercase text-slate-400">HARERA Supply</p>
+            <p id="ovHareraTotal" class="text-base font-extrabold text-slate-900 mt-0.5">--</p>
+            <p id="ovHareraLapsed" class="text-[10px] text-rose-600 font-semibold">--</p>
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-slate-200">
+            <p class="text-[10px] font-bold uppercase text-slate-400">Global City / RRTS</p>
+            <p id="ovGlobalCity" class="text-xs font-bold text-slate-800 mt-1">--</p>
+            <p id="ovRrts" class="text-[10px] text-slate-500 mt-0.5">--</p>
+          </div>
+        </div>
+
+        <!-- SOCIAL & CIVIC INFRASTRUCTURE -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2.5">
+          <h3 class="text-xs font-bold uppercase text-slate-500">Social & Transit Infrastructure (Verified)</h3>
+          <div id="poiCountsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
+          <div id="nearestPoisList" class="text-xs space-y-1.5 pt-2 border-t border-slate-100"></div>
+        </div>
+
+        <!-- INFRASTRUCTURE CATALYSTS -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2">
+          <h3 class="text-xs font-bold uppercase text-slate-500">Upcoming & Operational Infrastructure Catalysts</h3>
+          <div id="catalystsList" class="space-y-1.5 text-xs"></div>
+        </div>
+
+        <p id="disclaimerBox" class="text-[11px] text-slate-500 bg-amber-50 border border-amber-200 rounded-xl p-2.5"></p>
+      </section>
+
+      <!-- TAB 2: BYLAWS, FSI & DEVELOPMENT FEASIBILITY (NO VALUATION) -->
+      <section id="tab_bylaws" class="hidden space-y-3">
+        <div class="bg-indigo-50 rounded-2xl p-3.5 border border-indigo-200 text-xs flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="font-bold text-indigo-950 uppercase">Technical & Regulatory Development Feasibility (Non-Valuation)</p>
+            <p class="text-[11px] text-indigo-800">Evaluated strictly against DTCP Haryana / Haryana Building Code (2026) & Haryana TOD Policy corridor norms.</p>
+          </div>
+          <button onclick="downloadFeasibilityReport()" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-indigo-700 text-white font-bold text-[11px]">
+            📄 Export Detailed DOCX Report
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
+            <h3 class="text-xs font-bold uppercase text-slate-600">Haryana 2026 Typology & Permissible Built-Up Matrix</h3>
+            <span class="text-[10px] text-slate-500">Source: DTCP Haryana / HBC 2026</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-100 text-[10px] uppercase text-slate-600">
+                <tr>
+                  <th class="px-3 py-2">Typology & Regulatory Criteria</th>
+                  <th class="px-3 py-2">Status</th>
+                  <th class="px-3 py-2">Max GC</th>
+                  <th class="px-3 py-2">Base FAR</th>
+                  <th class="px-3 py-2">Max FAR (w/ TDR/TOD)</th>
+                  <th class="px-3 py-2">Parking Norms</th>
+                </tr>
+              </thead>
+              <tbody id="hbuTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: LOCALITY-MATCHED HARERA COMPARABLE SUPPLY & LAPSED RISK -->
+      <section id="tab_harera" class="hidden space-y-3">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+          <div class="bg-white p-3 rounded-xl border border-slate-200">
+            <p class="text-[10px] font-bold uppercase text-slate-400">Total in Catchment</p>
+            <p id="hrTotal" class="text-xl font-black text-slate-900">0</p>
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-indigo-200">
+            <p class="text-[10px] font-bold uppercase text-indigo-600">Same Sector / Locality</p>
+            <p id="hrSameSec" class="text-xl font-black text-indigo-700">0</p>
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-emerald-200">
+            <p class="text-[10px] font-bold uppercase text-emerald-600">Active Registered</p>
+            <p id="hrActive" class="text-xl font-black text-emerald-600">0</p>
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-rose-200">
+            <p class="text-[10px] font-bold uppercase text-rose-600">Lapsed (Risk Flag)</p>
+            <p id="hrLapsed" class="text-xl font-black text-rose-600">0</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 space-y-2 text-xs">
+          <p class="font-bold uppercase text-[11px] text-slate-500">Top Developers & Launch Years in Locality</p>
+          <div id="topBuildersWrap" class="flex flex-wrap gap-1.5"></div>
+          <div id="launchTimelineWrap" class="flex flex-wrap gap-1.5 pt-1"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap gap-2 justify-between items-center">
+            <h3 class="text-xs font-bold uppercase text-slate-600">Comparable HARERA Projects by Locality</h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="compLocalityFilter" onchange="renderCompsTable()" class="rounded-lg border border-slate-300 px-2 py-1 text-xs bg-white font-semibold">
+                <option value="ALL">All in Radius</option>
+                <option value="Same Sector / Locality">Same Sector / Locality Only</option>
+                <option value="Same Corridor">Same Corridor</option>
+              </select>
+              <select id="compStatusFilter" onchange="renderCompsTable()" class="rounded-lg border border-slate-300 px-2 py-1 text-xs bg-white">
+                <option value="ALL">All Status</option>
+                <option value="Active">Active Only</option>
+                <option value="Lapsed">Lapsed Only</option>
+              </select>
+              <input id="compSearch" type="text" placeholder="Filter project/builder..." oninput="renderCompsTable()" class="rounded-lg border border-slate-300 px-2.5 py-1 text-xs w-40" />
+            </div>
+          </div>
+          <div class="overflow-x-auto max-h-[420px] overflow-y-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-100 text-[10px] uppercase text-slate-600 sticky top-0">
+                <tr>
+                  <th class="px-3 py-2">Project / RERA ID</th>
+                  <th class="px-3 py-2">Builder</th>
+                  <th class="px-3 py-2">Locality / Dist</th>
+                  <th class="px-3 py-2">Status</th>
+                  <th class="px-3 py-2">Links</th>
+                </tr>
+              </thead>
+              <tbody id="compsTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: OFFICIAL 2026-27 DC COLLECTOR RATES -->
+      <section id="tab_collector" class="hidden space-y-3">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Official District Gurugram Collector Rates (2026–27)</h3>
+            <p class="text-xs text-slate-500">All 9 signed Tehsil / Sub-Tehsil PDFs downloaded locally from gurugram.gov.in for statutory circle-rate reference.</p>
+          </div>
+          <div id="collectorPdfGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: SMART ON-DEMAND KHASRA OWNERSHIP (JAMABANDI CACHE + GEMINI) -->
+      <section id="tab_ownership" class="hidden space-y-3">
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 space-y-2 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">Khasra Ownership (Jamabandi On-Demand Cache)</h3>
+              <p class="text-[11px] text-slate-500">Click a cyan Khasra (or Shift+Click multiple) to copy keys, parse a Nakal PDF, and cache permanently by UQ.</p>
+            </div>
+            <span id="ownGeminiPill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700">Checking AI...</span>
+          </div>
+          <div id="ownParcelSwitcher" class="hidden flex flex-wrap gap-1.5 pt-2 border-t border-slate-100"></div>
+        </div>
+
+        <div class="bg-cyan-50/70 rounded-2xl p-3.5 border border-cyan-200 space-y-2 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="font-bold text-cyan-950 uppercase">Step 1 — Lookup Keys for Selected Khasra</p>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="copyAllLookupKeys(this)" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[10px] font-bold">Copy All Keys</button>
+              <a href="https://jamabandi.nic.in/" target="_blank" class="px-2.5 py-1 rounded-lg bg-cyan-700 hover:bg-cyan-800 text-white text-[10px] font-bold">Jamabandi (Free Nakal) ↗</a>
+              <a href="https://revenueharyana.gov.in/" target="_blank" class="px-2.5 py-1 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-[10px] font-bold">Certified Copy (₹100) ↗</a>
+            </div>
+          </div>
+          <div id="ownLookupKeys" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        </div>
+
+        <div id="ownCachedContainer" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-emerald-200 space-y-3 text-xs"></div>
+
+        <div class="bg-indigo-50 rounded-2xl p-3.5 border border-dashed border-indigo-300 space-y-2 text-xs">
+          <p class="font-bold text-indigo-950 uppercase">Step 2 — Upload Jamabandi Nakal (PDF / JPG / PNG / WebP)</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <select id="ownSourceType" class="rounded-lg border border-indigo-300 px-2.5 py-1.5 bg-white font-semibold">
+              <option>Jamabandi Nakal (Reference Only)</option>
+              <option>Certified Copy (revenueharyana.gov.in)</option>
+              <option>Mutation / Intkal Extract</option>
+              <option>Broker / Client Provided Scan</option>
+            </select>
+            <input id="ownFileInput" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,image/*" class="text-xs" />
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[10px] text-indigo-800">Note: Haryana rewrites Jamabandi roughly every 5 years — verify pending mutations (intkal) before disbursement.</span>
+            <button type="button" id="ownParseBtn" onclick="uploadAndParseNakal()" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold shrink-0">✨ Parse & Save to Cache</button>
+          </div>
+          <div id="ownUploadStatus" class="hidden p-2 rounded-lg bg-white border border-indigo-200 text-[11px]"></div>
+        </div>
+
+        <details id="ownManualDetails" class="bg-white rounded-2xl shadow-sm border border-slate-200 text-xs">
+          <summary class="px-4 py-2.5 font-bold text-slate-800 cursor-pointer select-none bg-slate-50 rounded-2xl">
+            Step 3 — Manual Entry / Verify & Edit Ownership Record
+          </summary>
+          <div class="p-4 space-y-2.5 border-t border-slate-200">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div><label class="text-[10px] font-bold">District</label><input id="mo_district" class="mt-0.5 w-full rounded border border-slate-300 px-2 py-1" /></div>
+              <div><label class="text-[10px] font-bold">Tehsil</label><input id="mo_tehsil" class="mt-0.5 w-full rounded border border-slate-300 px-2 py-1" /></div>
+              <div><label class="text-[10px] font-bold">Village</label><input id="mo_village" class="mt-0.5 w-full rounded border border-slate-300 px-2 py-1" /></div>
+              <div><label class="text-[10px] font-bold">Jamabandi Year</label><input id="mo_year" placeholder="e.g. 2021-22" class="mt-0.5 w-full rounded border border-slate-300 px-2 py-1" /></div>
+              <div><label class="text-[10px] font-bold">Murabba</label><input id="mo_murabba" class="mt-0.5 w-full rounded border border-slate-300 px-2 py-1" /></div>
+              <div><label class="text-[10px] font-bold">Khasra / Killa</label><input id="mo_khasra" class="mt-0.5 w-full rounded border border-slate-300 px-2 py-1" /></div>
+              <div><label class="text-[10px] font-bold">Khewat No.</label><input id="mo_khewat" class="mt-0.5 w-full rounded border border-slate-300 px-2 py-1" /></div>
+              <div><label class="text-[10px] font-bold">Khatauni No.</label><input id="mo_khatauni" class="mt-0.5 w-full rounded border border-slate-300 px-2 py-1" /></div>
+            </div>
+
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+              <div><label class="text-[10px] font-bold">Kanal</label><input id="mo_kanal" type="number" step="1" value="0" class="mt-0.5 w-full rounded border border-slate-300 px-2 py-1" /></div>
+              <div><label class="text-[10px] font-bold">Marla</label><input id="mo_marla" type="number" step="0.5" value="0" class="mt-0.5 w-full rounded border border-slate-300 px-2 py-1" /></div>
+              <div><label class="text-[10px] font-bold">Sarsai</label><input id="mo_sarsai" type="number" step="0.5" value="0" class="mt-0.5 w-full rounded border border-slate-300 px-2 py-1" /></div>
+              <div class="col-span-3"><label class="text-[10px] font-bold">Cultivator (Kashtkar) / Land Type</label>
+                <div class="grid grid-cols-2 gap-1 mt-0.5">
+                  <input id="mo_cultivator" placeholder="Khud Kasht / Tenant" class="rounded border border-slate-300 px-2 py-1" />
+                  <input id="mo_land_type" placeholder="Chahi / Gair Mumkin" class="rounded border border-slate-300 px-2 py-1" />
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <label class="text-[10px] font-bold uppercase text-slate-600">Owners (Malik) & Share (Hissa)</label>
+                <button type="button" onclick="addOwnerRow()" class="px-2 py-0.5 rounded bg-slate-200 hover:bg-slate-300 text-[10px] font-bold">+ Add Owner</button>
+              </div>
+              <div id="moOwnersWrap" class="space-y-1.5"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div><label class="text-[10px] font-bold">Mutation / Intkal Status</label><input id="mo_mutation" placeholder="e.g. No pending mutation / Intkal #1408" class="mt-0.5 w-full rounded border border-slate-300 px-2 py-1" /></div>
+              <div><label class="text-[10px] font-bold">Encumbrance / Red Flags (comma-separated)</label><input id="mo_enc_flags" placeholder="e.g. Bank Rahan, Stay Order" class="mt-0.5 w-full rounded border border-slate-300 px-2 py-1" /></div>
+            </div>
+            <div><label class="text-[10px] font-bold">Remarks (Kaifiyat)</label><textarea id="mo_kaifiyat" rows="2" class="mt-0.5 w-full rounded border border-slate-300 px-2 py-1"></textarea></div>
+            <input id="mo_uq" type="hidden" />
+            <div class="flex items-center justify-between">
+              <label class="flex items-center gap-1.5 font-semibold text-rose-700"><input id="mo_enc_flag" type="checkbox" /> Mark as Encumbered / Risk Flag</label>
+              <button type="button" onclick="saveManualOwnership()" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold">💾 Save / Update Cache</button>
+            </div>
+          </div>
+        </details>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden text-xs">
+          <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap gap-2 justify-between items-center">
+            <h4 class="font-bold uppercase text-[11px] text-slate-600">Saved Ownership Records (SQLite Cache)</h4>
+            <div class="flex items-center gap-2">
+              <input id="ownSavedSearch" type="text" placeholder="Search village, khasra, owner..." oninput="refreshSavedOwnershipList()" class="rounded-lg border border-slate-300 px-2.5 py-1 text-xs w-48" />
+              <button type="button" onclick="refreshSavedOwnershipList()" class="px-2 py-1 rounded bg-slate-200 hover:bg-slate-300 font-bold text-[10px]">↻</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto max-h-60 overflow-y-auto">
+            <table class="w-full text-left text-[11px]">
+              <thead class="bg-slate-100 text-[10px] uppercase text-slate-600 sticky top-0">
+                <tr>
+                  <th class="px-3 py-2">Khasra / Village</th>
+                  <th class="px-3 py-2">Owner(s) & Khewat</th>
+                  <th class="px-3 py-2">Area (Doc)</th>
+                  <th class="px-3 py-2">Flags</th>
+                  <th class="px-3 py-2 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ownSavedTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ==================== OVERLAY MANAGER MODAL ==================== -->
+  <div id="overlayModal" class="hidden fixed inset-0 z-[1000] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+      <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-bold">GIS Overlay Manager — Master Plan 2031 & Khasra Map</h3>
+          <p class="text-[11px] text-slate-300">Load local GeoJSON / GeoParquet / DTCP PDF-PNG OR connect live GMDA / HARSAC / Jamabandi WMS/ArcGIS URLs</p>
+        </div>
+        <button onclick="closeOverlayModal()" class="text-slate-300 hover:text-white text-sm font-bold">✕</button>
+      </div>
+
+      <div class="p-5 space-y-4 text-xs">
+        <div class="flex gap-2">
+          <button id="ovTab_master_plan" onclick="switchOverlayModalTab('master_plan')" class="tab-btn active px-3.5 py-1.5 rounded-lg border border-slate-300 font-bold">1. Master Plan 2031 Overlay</button>
+          <button id="ovTab_khasra" onclick="switchOverlayModalTab('khasra')" class="tab-btn px-3.5 py-1.5 rounded-lg border border-slate-300 font-bold">2. Khasra / Cadastral Overlay</button>
+        </div>
+
+        <div id="ovStatusBanner" class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 font-semibold"></div>
+
+        <div class="p-3.5 rounded-xl bg-indigo-50 border border-dashed border-indigo-300 space-y-2">
+          <p class="font-bold text-indigo-900">Option A — Upload Local GIS File or Official Map Image/PDF</p>
+          <p id="ovUploadHint" class="text-[11px] text-indigo-800"></p>
+          <div class="flex items-center gap-2">
+            <input id="ovFileInput" type="file" accept=".geojson,.json,.parquet,.png,.jpg,.jpeg,.pdf" class="flex-1 text-xs" />
+            <button id="ovUploadBtn" onclick="uploadOverlayFile()" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold">Upload & Activate</button>
+          </div>
+        </div>
+
+        <div id="ovRasterCalibBox" class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <p class="font-bold text-amber-900">Option B — Calibrate Raster Overlay Bounds (South / West / North / East)</p>
+            <div class="flex gap-1">
+              <button onclick="nudgeRaster(0.002, 0)" class="px-2 py-0.5 rounded bg-white border border-amber-300 font-bold">↑</button>
+              <button onclick="nudgeRaster(-0.002, 0)" class="px-2 py-0.5 rounded bg-white border border-amber-300 font-bold">↓</button>
+              <button onclick="nudgeRaster(0, -0.002)" class="px-2 py-0.5 rounded bg-white border border-amber-300 font-bold">←</button>
+              <button onclick="nudgeRaster(0, 0.002)" class="px-2 py-0.5 rounded bg-white border border-amber-300 font-bold">→</button>
+              <button onclick="scaleRaster(0.003)" class="px-2 py-0.5 rounded bg-white border border-amber-300 font-bold">+</button>
+              <button onclick="scaleRaster(-0.003)" class="px-2 py-0.5 rounded bg-white border border-amber-300 font-bold">−</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-4 gap-2">
+            <div><label class="text-[10px] font-bold">South Lat</label><input id="ovSouth" type="number" step="0.0005" class="mt-0.5 w-full rounded border border-amber-300 px-2 py-1 bg-white" /></div>
+            <div><label class="text-[10px] font-bold">West Lon</label><input id="ovWest" type="number" step="0.0005" class="mt-0.5 w-full rounded border border-amber-300 px-2 py-1 bg-white" /></div>
+            <div><label class="text-[10px] font-bold">North Lat</label><input id="ovNorth" type="number" step="0.0005" class="mt-0.5 w-full rounded border border-amber-300 px-2 py-1 bg-white" /></div>
+            <div><label class="text-[10px] font-bold">East Lon</label><input id="ovEast" type="number" step="0.0005" class="mt-0.5 w-full rounded border border-amber-300 px-2 py-1 bg-white" /></div>
+          </div>
+          <div class="flex justify-end">
+            <button onclick="saveRasterBounds()" class="px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold">Save Raster Bounds</button>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-teal-50 border border-teal-200 space-y-2">
+          <p class="font-bold text-teal-900">Option C — Connect Live GMDA OneMap / HARSAC / Jamabandi MapServer or WMS URL</p>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="text-[10px] font-bold">Protocol</label>
+              <select id="ovLiveMode" class="mt-0.5 w-full rounded border border-teal-300 px-2 py-1 bg-white font-semibold">
+                <option value="arcgis">ArcGIS MapServer</option>
+                <option value="wms">OGC WMS</option>
+              </select>
+            </div>
+            <div class="col-span-2">
+              <label class="text-[10px] font-bold">Layer IDs / WMS Layer Name</label>
+              <input id="ovLiveLayers" placeholder="e.g. 0,1 or khasra_boundary" class="mt-0.5 w-full rounded border border-teal-300 px-2 py-1 bg-white" />
+            </div>
+          </div>
+          <div>
+            <label class="text-[10px] font-bold">Service Base URL</label>
+            <input id="ovLiveUrl" placeholder="e.g. https://..." class="mt-0.5 w-full rounded border border-teal-300 px-2 py-1 bg-white" />
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <input id="ovLiveReferer" placeholder="Referer header" class="flex-1 rounded border border-teal-300 px-2 py-1 bg-white text-[11px]" />
+            <button onclick="saveLiveService()" class="px-3.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-bold shrink-0">Connect Live Layer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  let map, drawnItems, metroLayer, catalystLayer, hareraLayer, poiLayer, sitePinLayer, radiusCircle;
+  let masterPlanLeafletLayer = null;
+  let khasraLeafletLayer = null;
+  let overlayConfig = null;
+  let activeModalLayer = "master_plan";
+  let bootstrapData = null;
+  let currentSite = { lat: 28.4507, lon: 77.0738, polygon: null };
+  let selectedKhasraFeatures = [];
+  let lastAnalysis = null;
+  let khasraFetchTimer = null;
+
+  function initMap() {
+    map = L.map("map", { center: [28.4507, 77.0738], zoom: 13 });
+
+    const googleHybrid = L.tileLayer("https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}", {
+      maxZoom: 20,
+      attribution: "Google Satellite Hybrid"
+    });
+    const osmStreet = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: "OpenStreetMap"
+    });
+    googleHybrid.addTo(map);
+    L.control.layers({ "Google Satellite Hybrid": googleHybrid, "OpenStreetMap Street": osmStreet }).addTo(map);
+
+    metroLayer = L.layerGroup().addTo(map);
+    catalystLayer = L.layerGroup().addTo(map);
+    hareraLayer = L.layerGroup().addTo(map);
+    poiLayer = L.layerGroup().addTo(map);
+    sitePinLayer = L.layerGroup().addTo(map);
+    drawnItems = new L.FeatureGroup().addTo(map);
+
+    const drawControl = new L.Control.Draw({
+      draw: {
+        polygon: { allowIntersection: false, showArea: true, shapeOptions: { color: "#10b981", weight: 3, fillOpacity: 0.25 } },
+        rectangle: { shapeOptions: { color: "#10b981", weight: 3, fillOpacity: 0.25 } },
+        polyline: false, circle: false, marker: false, circlemarker: false
+      },
+      edit: { featureGroup: drawnItems }
+    });
+    map.addControl(drawControl);
+
+    map.on(L.Draw.Event.CREATED, function (e) {
+      selectedKhasraFeatures = [];
+      updateKhasraSelectionPill();
+      drawnItems.clearLayers();
+      drawnItems.addLayer(e.layer);
+      const gj = e.layer.toGeoJSON();
+      const center = e.layer.getBounds().getCenter();
+      currentSite = { lat: center.lat, lon: center.lng, polygon: gj };
+      document.getElementById("latLonInput").value = `${center.lat.toFixed(5)}, ${center.lng.toFixed(5)}`;
+      runFeasibilityAnalysis(true);
+    });
+
+    map.on("click", function (e) {
+      selectedKhasraFeatures = [];
+      updateKhasraSelectionPill();
+      drawnItems.clearLayers();
+      currentSite = { lat: e.latlng.lat, lon: e.latlng.lng, polygon: null };
+      document.getElementById("latLonInput").value = `${e.latlng.lat.toFixed(5)}, ${e.latlng.lng.toFixed(5)}`;
+      runFeasibilityAnalysis(false);
+    });
+
+    map.on("moveend zoomend", function () {
+      clearTimeout(khasraFetchTimer);
+      khasraFetchTimer = setTimeout(() => {
+        if (overlayConfig?.khasra && ["parquet", "geojson"].includes(overlayConfig.khasra.mode)) {
+          refreshVectorKhasrasInView();
+        }
+        if (overlayConfig?.master_plan?.mode === "vector") {
+          refreshVectorMasterPlanInView();
+        }
+      }, 250);
+    });
+  }
+
+  function buildFeasibilityPayload(fromPolygon) {
+    return {
+      lat: currentSite.lat,
+      lon: currentSite.lon,
+      polygon_geojson: currentSite.polygon,
+      selected_khasras: selectedKhasraFeatures.map(f => f.properties?.khasra_label).filter(Boolean),
+      area_acres: fromPolygon ? null : (parseFloat(document.getElementById("inAcres").value) || 5.0),
+      road_width_m: parseFloat(document.getElementById("inRoad").value) || 24.0,
+      radius_km: parseFloat(document.getElementById("inRadius").value) || 5.0,
+    };
+  }
+
+  async function downloadFeasibilityReport() {
+    const btn = document.getElementById("exportDocxBtn");
+    const oldTxt = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "⏳ Rendering 3 Map Plates & DOCX...";
+    try {
+      const r = await fetch("/api/feasibility/export-docx", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(buildFeasibilityPayload(false)),
+      });
+      if (!r.ok) {
+        let msg = r.statusText;
+        try { const err = await r.json(); msg = err.detail || msg; } catch (_) {}
+        alert("Report export failed: " + msg);
+        return;
+      }
+      const blob = await r.blob();
+      const cd = r.headers.get("Content-Disposition") || "";
+      const match = cd.match(/filename="([^"]+)"/);
+      const fname = match ? match[1] : "Gurgaon_Feasibility_Report.docx";
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fname;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      alert("Export error: " + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = oldTxt;
+    }
+  }
+
+  // ==================== CUSTOM WMS/ARCGIS PROXY TILE LAYER ====================
+  function createProxyTileLayer(layerKey, opacity) {
+    const ProxyLayer = L.TileLayer.extend({
+      getTileUrl: function (coords) {
+        const tileBounds = this._tileCoordsToBounds(coords);
+        const sw = L.CRS.EPSG3857.project(tileBounds.getSouthWest());
+        const ne = L.CRS.EPSG3857.project(tileBounds.getNorthEast());
+        const bbox = `${sw.x},${sw.y},${ne.x},${ne.y}`;
+        return `/api/gis/proxy-wms?layer=${encodeURIComponent(layerKey)}&bbox=${encodeURIComponent(bbox)}&width=256&height=256&srs=EPSG:3857`;
+      }
+    });
+    return new ProxyLayer("", { opacity: opacity, tileSize: 256, maxZoom: 20 });
+  }
+
+  function getMasterPlanZoneColor(landuse) {
+    const z = (landuse || "").toLowerCase();
+    if (z.includes("res")) return "#facc15";
+    if (z.includes("comm") || z.includes("retail")) return "#f97316";
+    if (z.includes("ind")) return "#a855f7";
+    if (z.includes("open") || z.includes("green") || z.includes("park") || z.includes("agri")) return "#10b981";
+    if (z.includes("pub") || z.includes("inst") || z.includes("util")) return "#3b82f6";
+    if (z.includes("trans") || z.includes("road")) return "#94a3b8";
+    return "#fbbf24";
+  }
+
+  function updateOverlayBadges() {
+    if (!overlayConfig) return;
+    const mp = overlayConfig.master_plan;
+    const kh = overlayConfig.khasra;
+    const modeLabels = {
+      none: ["Not Loaded", "bg-slate-200 text-slate-600"],
+      vector: ["Vector GeoJSON", "bg-emerald-100 text-emerald-800"],
+      parquet: ["GeoParquet", "bg-cyan-100 text-cyan-800"],
+      geojson: ["Vector GeoJSON", "bg-cyan-100 text-cyan-800"],
+      raster: ["Raster Map", "bg-amber-100 text-amber-800"],
+      arcgis: ["Live ArcGIS", "bg-teal-100 text-teal-800"],
+      wms: ["Live WMS", "bg-teal-100 text-teal-800"],
+    };
+    const [mpTxt, mpCls] = modeLabels[mp.mode] || modeLabels.none;
+    document.getElementById("badgeMasterPlan").textContent = mpTxt;
+    document.getElementById("badgeMasterPlan").className = `px-1.5 py-0.5 rounded text-[9px] font-bold ${mpCls}`;
+    const [khTxt, khCls] = modeLabels[kh.mode] || modeLabels.none;
+    document.getElementById("badgeKhasra").textContent = khTxt;
+    document.getElementById("badgeKhasra").className = `px-1.5 py-0.5 rounded text-[9px] font-bold ${khCls}`;
+    document.getElementById("opMasterPlan").value = mp.opacity ?? 0.55;
+    document.getElementById("opKhasra").value = kh.opacity ?? 0.85;
+  }
+
+  function syncMasterPlanLayer() {
+    if (masterPlanLeafletLayer) { map.removeLayer(masterPlanLeafletLayer); masterPlanLeafletLayer = null; }
+    if (!overlayConfig || !document.getElementById("chkMasterPlan").checked) return;
+    const cfg = overlayConfig.master_plan;
+    const op = parseFloat(document.getElementById("opMasterPlan").value) || 0.55;
+    if (cfg.mode === "raster" && cfg.raster_file) {
+      masterPlanLeafletLayer = L.imageOverlay(`/overlays/files/${encodeURIComponent(cfg.raster_file)}?t=${Date.now()}`, cfg.raster_bounds, { opacity: op, interactive: false }).addTo(map);
+    } else if (cfg.mode === "arcgis" || cfg.mode === "wms") {
+      masterPlanLeafletLayer = createProxyTileLayer("master_plan", op).addTo(map);
+    } else if (cfg.mode === "vector") {
+      refreshVectorMasterPlanInView();
+    }
+  }
+
+  async function refreshVectorMasterPlanInView() {
+    if (!overlayConfig || overlayConfig.master_plan.mode !== "vector" || !document.getElementById("chkMasterPlan").checked) return;
+    const b = map.getBounds();
+    const bbox = `${b.getWest()},${b.getSouth()},${b.getEast()},${b.getNorth()}`;
+    const op = parseFloat(document.getElementById("opMasterPlan").value) || 0.55;
+    try {
+      const r = await fetch(`/api/gis/master-plan?bbox=${encodeURIComponent(bbox)}`);
+      const gj = await r.json();
+      if (masterPlanLeafletLayer) map.removeLayer(masterPlanLeafletLayer);
+      masterPlanLeafletLayer = L.geoJSON(gj, {
+        style: feat => ({ color: "#eab308", weight: 1.2, fillColor: getMasterPlanZoneColor(feat.properties?.landuse), fillOpacity: op * 0.55, opacity: op }),
+        onEachFeature: (feat, lyr) => lyr.bindTooltip(`${feat.properties?.landuse || "Zone"}${feat.properties?.sector ? " (" + feat.properties.sector + ")" : ""}`, { sticky: true })
+      }).addTo(map);
+      masterPlanLeafletLayer.bringToBack();
+    } catch (e) {}
+  }
+
+  function syncKhasraLayer() {
+    if (khasraLeafletLayer) { map.removeLayer(khasraLeafletLayer); khasraLeafletLayer = null; }
+    document.getElementById("khasraZoomHint").classList.add("hidden");
+    if (!overlayConfig || !document.getElementById("chkKhasra").checked) return;
+    const cfg = overlayConfig.khasra;
+    const op = parseFloat(document.getElementById("opKhasra").value) || 0.85;
+    if (cfg.mode === "raster" && cfg.raster_file) {
+      khasraLeafletLayer = L.imageOverlay(`/overlays/files/${encodeURIComponent(cfg.raster_file)}?t=${Date.now()}`, cfg.raster_bounds, { opacity: op, interactive: false }).addTo(map);
+    } else if (cfg.mode === "arcgis" || cfg.mode === "wms") {
+      khasraLeafletLayer = createProxyTileLayer("khasra", op).addTo(map);
+    } else if (cfg.mode === "parquet" || cfg.mode === "geojson") {
+      refreshVectorKhasrasInView();
+    }
+  }
+
+  async function refreshVectorKhasrasInView() {
+    if (!overlayConfig || !["parquet", "geojson"].includes(overlayConfig.khasra.mode) || !document.getElementById("chkKhasra").checked) return;
+    const hint = document.getElementById("khasraZoomHint");
+    if (map.getZoom() < 14) {
+      if (khasraLeafletLayer) { map.removeLayer(khasraLeafletLayer); khasraLeafletLayer = null; }
+      hint.classList.remove("hidden");
+      return;
+    }
+    hint.classList.add("hidden");
+    const b = map.getBounds();
+    const bbox = `${b.getWest()},${b.getSouth()},${b.getEast()},${b.getNorth()}`;
+    const op = parseFloat(document.getElementById("opKhasra").value) || 0.85;
+    try {
+      const r = await fetch(`/api/gis/khasras?bbox=${encodeURIComponent(bbox)}`);
+      const gj = await r.json();
+      if (khasraLeafletLayer) map.removeLayer(khasraLeafletLayer);
+      khasraLeafletLayer = L.geoJSON(gj, {
+        style: () => ({ color: "#22d3ee", weight: 1.5, opacity: op, fillColor: "#06b6d4", fillOpacity: 0.08 }),
+        onEachFeature: (feat, lyr) => {
+          const p = feat.properties || {};
+          const lbl = (p.khasra_label || "").trim();
+          const locParts = [p.village, p.tehsil].filter(Boolean).join(", ");
+          const locStr = locParts ? ` (${locParts})` : "";
+          if (map.getZoom() >= 16 && p.has_number && lbl) {
+            lyr.bindTooltip(lbl, { permanent: true, direction: "center", className: "khasra-tooltip" });
+          } else if (lbl) {
+            lyr.bindTooltip(`Khasra ${lbl}${locStr}`, { sticky: true });
+          } else {
+            lyr.bindTooltip(`Unnumbered Parcel${locStr}`, { sticky: true });
+          }
+          lyr.on("click", function (ev) {
+            L.DomEvent.stopPropagation(ev);
+            handleKhasraClick(feat, ev.originalEvent.shiftKey);
+          });
+        }
+      }).addTo(map);
+    } catch (e) {}
+  }
+
+  async function handleKhasraClick(feat, isShift) {
+    if (!isShift) {
+      selectedKhasraFeatures = [feat];
+    } else {
+      const uid = feat.properties?.khasra_uid || feat.properties?.khasra_label;
+      const existsIdx = selectedKhasraFeatures.findIndex(f => (f.properties?.khasra_uid || f.properties?.khasra_label) === uid);
+      if (existsIdx >= 0) selectedKhasraFeatures.splice(existsIdx, 1);
+      else selectedKhasraFeatures.push(feat);
+    }
+    if (!selectedKhasraFeatures.length) { clearKhasraSelection(); return; }
+    updateKhasraSelectionPill();
+    drawnItems.clearLayers();
+
+    if (selectedKhasraFeatures.length === 1) {
+      const lyr = L.geoJSON(selectedKhasraFeatures[0], { style: { color: "#10b981", weight: 3, fillColor: "#10b981", fillOpacity: 0.3 } });
+      lyr.eachLayer(l => drawnItems.addLayer(l));
+      const c = lyr.getBounds().getCenter();
+      currentSite = { lat: c.lat, lon: c.lng, polygon: selectedKhasraFeatures[0] };
+      document.getElementById("latLonInput").value = `${c.lat.toFixed(5)}, ${c.lng.toFixed(5)}`;
+      runFeasibilityAnalysis(true);
+    } else {
+      const r = await fetch("/api/gis/merge-polygons", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ geometries: selectedKhasraFeatures }),
+      });
+      if (!r.ok) return;
+      const merged = await r.json();
+      const mergedFeat = { type: "Feature", geometry: merged.geometry, properties: {} };
+      const lyr = L.geoJSON(mergedFeat, { style: { color: "#10b981", weight: 3, fillColor: "#10b981", fillOpacity: 0.3 } });
+      lyr.eachLayer(l => drawnItems.addLayer(l));
+      currentSite = { lat: merged.centroid.lat, lon: merged.centroid.lon, polygon: mergedFeat };
+      document.getElementById("latLonInput").value = `${merged.centroid.lat.toFixed(5)}, ${merged.centroid.lon.toFixed(5)}`;
+      runFeasibilityAnalysis(true);
+    }
+  }
+
+  function updateKhasraSelectionPill() {
+    const bar = document.getElementById("khasraSelectionBar");
+    if (!selectedKhasraFeatures.length) { bar.classList.add("hidden"); return; }
+    const labels = selectedKhasraFeatures.map(f => f.properties?.khasra_label || "Unnumbered").join(", ");
+    document.getElementById("khasraSelectionText").textContent = `Selected Khasra(s): ${labels} (Shift+Click to add)`;
+    bar.classList.remove("hidden");
+  }
+
+  function clearKhasraSelection() {
+    selectedKhasraFeatures = [];
+    drawnItems.clearLayers();
+    updateKhasraSelectionPill();
+  }
+
+  function updateLayerOpacity(layerKey, val) {
+    const op = parseFloat(val);
+    if (layerKey === "master_plan" && masterPlanLeafletLayer) {
+      if (masterPlanLeafletLayer.setOpacity) masterPlanLeafletLayer.setOpacity(op);
+      else if (masterPlanLeafletLayer.setStyle) masterPlanLeafletLayer.setStyle({ opacity: op, fillOpacity: op * 0.55 });
+    }
+    if (layerKey === "khasra" && khasraLeafletLayer) {
+      if (khasraLeafletLayer.setOpacity) khasraLeafletLayer.setOpacity(op);
+      else if (khasraLeafletLayer.setStyle) khasraLeafletLayer.setStyle({ opacity: op });
+    }
+  }
+
+  function openOverlayModal(initialLayer = "master_plan") {
+    document.getElementById("overlayModal").classList.remove("hidden");
+    switchOverlayModalTab(initialLayer);
+  }
+  function closeOverlayModal() { document.getElementById("overlayModal").classList.add("hidden"); }
+
+  function switchOverlayModalTab(layerKey) {
+    activeModalLayer = layerKey;
+    ["master_plan", "khasra"].forEach(k => document.getElementById(`ovTab_${k}`).classList.toggle("active", k === layerKey));
+    const cfg = overlayConfig?.[layerKey];
+    if (!cfg) return;
+    document.getElementById("ovStatusBanner").innerHTML =
+      `Current <b>${layerKey === 'master_plan' ? 'Master Plan 2031' : 'Khasra / Cadastral'}</b> Mode: <span class="uppercase text-indigo-700">${cfg.mode}</span>` +
+      (cfg.raster_file ? ` • File: ${cfg.raster_file}` : (cfg.vector_file ? ` • Vector loaded` : (cfg.service_url ? ` • ${cfg.service_url}` : " • Ready to configure")));
+    document.getElementById("ovUploadHint").textContent = layerKey === "master_plan"
+      ? "Upload DTCP FDP 2031 as GeoJSON (.geojson) or official coloured PDF/PNG/JPG."
+      : "Upload Gurgaon Khasras as GeoParquet (.parquet) or GeoJSON (.geojson) for clickable parcels.";
+    const b = cfg.raster_bounds || [[28.28784, 76.82657], [28.55523, 77.13585]];
+    document.getElementById("ovSouth").value = b[0][0];
+    document.getElementById("ovWest").value = b[0][1];
+    document.getElementById("ovNorth").value = b[1][0];
+    document.getElementById("ovEast").value = b[1][1];
+    document.getElementById("ovLiveMode").value = cfg.mode === "wms" ? "wms" : "arcgis";
+    document.getElementById("ovLiveUrl").value = cfg.service_url || "";
+    document.getElementById("ovLiveLayers").value = cfg.wms_layers || "";
+    document.getElementById("ovLiveReferer").value = cfg.referer || "";
+  }
+
+  async function uploadOverlayFile() {
+    const inp = document.getElementById("ovFileInput");
+    if (!inp.files.length) { alert("Select a file first."); return; }
+    const btn = document.getElementById("ovUploadBtn");
+    btn.disabled = true; btn.textContent = "Uploading...";
+    const fd = new FormData(); fd.append("layer", activeModalLayer); fd.append("file", inp.files[0]);
+    try {
+      const r = await fetch("/api/overlays/upload", { method: "POST", body: fd });
+      const d = await r.json();
+      if (!r.ok) { alert("Upload failed: " + (d.detail || r.statusText)); return; }
+      overlayConfig = d.config; inp.value = "";
+      updateOverlayBadges();
+      if (activeModalLayer === "master_plan") syncMasterPlanLayer(); else syncKhasraLayer();
+      switchOverlayModalTab(activeModalLayer);
+      rerunCurrentSite();
+    } finally { btn.disabled = false; btn.textContent = "Upload & Activate"; }
+  }
+
+  function nudgeRaster(dLat, dLon) {
+    ["ovSouth", "ovNorth"].forEach(id => document.getElementById(id).value = (parseFloat(document.getElementById(id).value) + dLat).toFixed(5));
+    ["ovWest", "ovEast"].forEach(id => document.getElementById(id).value = (parseFloat(document.getElementById(id).value) + dLon).toFixed(5));
+    saveRasterBounds();
+  }
+  function scaleRaster(delta) {
+    document.getElementById("ovSouth").value = (parseFloat(document.getElementById("ovSouth").value) - delta).toFixed(5);
+    document.getElementById("ovWest").value = (parseFloat(document.getElementById("ovWest").value) - delta).toFixed(5);
+    document.getElementById("ovNorth").value = (parseFloat(document.getElementById("ovNorth").value) + delta).toFixed(5);
+    document.getElementById("ovEast").value = (parseFloat(document.getElementById("ovEast").value) + delta).toFixed(5);
+    saveRasterBounds();
+  }
+  async function saveRasterBounds() {
+    const bounds = [[parseFloat(document.getElementById("ovSouth").value), parseFloat(document.getElementById("ovWest").value)], [parseFloat(document.getElementById("ovNorth").value), parseFloat(document.getElementById("ovEast").value)]];
+    const r = await fetch("/api/overlays/settings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ layer: activeModalLayer, raster_bounds: bounds }) });
+    const d = await r.json();
+    if (r.ok) { overlayConfig = d.config; if (activeModalLayer === "master_plan") syncMasterPlanLayer(); else syncKhasraLayer(); }
+  }
+  async function saveLiveService() {
+    const url = document.getElementById("ovLiveUrl").value.trim();
+    if (!url) { alert("Enter a URL first."); return; }
+    const r = await fetch("/api/overlays/settings", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ layer: activeModalLayer, mode: document.getElementById("ovLiveMode").value, service_url: url, wms_layers: document.getElementById("ovLiveLayers").value.trim(), referer: document.getElementById("ovLiveReferer").value.trim() }),
+    });
+    const d = await r.json();
+    if (r.ok) { overlayConfig = d.config; updateOverlayBadges(); if (activeModalLayer === "master_plan") syncMasterPlanLayer(); else syncKhasraLayer(); switchOverlayModalTab(activeModalLayer); }
+  }
+
+  function toggleOverlay(name) {
+    const mapMap = {
+      metro: [document.getElementById("chkMetro").checked, metroLayer],
+      catalysts: [document.getElementById("chkCatalysts").checked, catalystLayer],
+      harera: [document.getElementById("chkHarera").checked, hareraLayer],
+      pois: [document.getElementById("chkPois").checked, poiLayer],
+    };
+    const [show, layer] = mapMap[name];
+    if (show) layer.addTo(map); else map.removeLayer(layer);
+  }
+
+  function switchTab(name) {
+    ["overview", "bylaws", "harera", "collector", "ownership"].forEach(t => {
+      document.getElementById(`tab_${t}`).classList.toggle("hidden", t !== name);
+      document.getElementById(`tabBtn_${t}`).classList.toggle("active", t === name);
+    });
+    if (name === "ownership") refreshSavedOwnershipList();
+  }
+
+  async function loadBootstrap() {
+    const r = await fetch("/api/bootstrap");
+    bootstrapData = await r.json();
+    overlayConfig = bootstrapData.overlay_config;
+    updateOverlayBadges();
+    syncMasterPlanLayer();
+    syncKhasraLayer();
+
+    const st = bootstrapData.stats || {};
+    document.getElementById("headerStats").textContent =
+      `${st.total_harera} HARERA Projects (${st.active_harera} Active • ${st.lapsed_harera} Lapsed) • ${st.total_pois} POIs • ${st.cached_ownership || 0} Cached Ownership`;
+
+    const sel = document.getElementById("sectorJump");
+    const sectorKeys = Object.keys(bootstrapData.sectors || {}).sort((a, b) => {
+      const ma = a.match(/\d+/), mb = b.match(/\d+/);
+      if (ma && mb) return parseInt(ma[0]) - parseInt(mb[0]) || a.localeCompare(b);
+      return a.localeCompare(b);
+    });
+    sel.innerHTML = `<option value="">Jump to Sector (${sectorKeys.length})...</option>` +
+      sectorKeys.map(s => `<option value="${s}">${s}</option>`).join("");
+
+    // Render Operational & Approved Metro Corridors + Stations (for visual TOD verification)
+    metroLayer.clearLayers();
+    (bootstrapData.metro_corridors || []).forEach(cor => {
+      const isOp = cor.status === "Operational";
+      L.polyline(cor.coords, {
+        color: isOp ? "#0284c7" : "#6366f1",
+        weight: isOp ? 4 : 3,
+        dashArray: isOp ? null : "7,6",
+        opacity: 0.85,
+      }).bindTooltip(`${cor.name} (${cor.status})`).addTo(metroLayer);
+    });
+    (bootstrapData.metro_stations || []).forEach(ms => {
+      const isOp = ms.status === "Operational";
+      L.circleMarker([ms.lat, ms.lon], {
+        radius: isOp ? 5.5 : 4.5,
+        color: "#ffffff",
+        weight: 1.5,
+        fillColor: isOp ? "#0284c7" : "#6366f1",
+        fillOpacity: 1,
+      }).bindPopup(`<b>${ms.name}</b><br/>${ms.line}<br/>Status: <b>${ms.status}</b>`).addTo(metroLayer);
+    });
+
+    catalystLayer.clearLayers();
+    (bootstrapData.catalysts || []).forEach(c => {
+      const isGlobal = c.name.toLowerCase().includes("global city");
+      const color = isGlobal ? "#f59e0b" : "#38bdf8";
+      L.circle([c.lat, c.lon], { radius: (c.influence_km || 0.8) * 1000, color, weight: 1.2, dashArray: "5,5", fillOpacity: 0.06 }).addTo(catalystLayer);
+      L.circleMarker([c.lat, c.lon], { radius: 5, color: "#ffffff", weight: 1.5, fillColor: color, fillOpacity: 1 })
+        .bindPopup(`<b>${c.name}</b><br/>${c.type} • <i>${c.stage}</i><br/>Influence: ${c.influence_km} km`).addTo(catalystLayer);
+    });
+
+    hareraLayer.clearLayers();
+    (bootstrapData.sector_supply_pins || []).forEach(p => {
+      const lapsedRatio = p.total ? p.lapsed / p.total : 0;
+      const fill = lapsedRatio > 0.30 ? "#ef4444" : (lapsedRatio > 0.15 ? "#f59e0b" : "#10b981");
+      L.circleMarker([p.lat, p.lon], { radius: Math.min(12, 5 + Math.sqrt(p.total)), color: "#0f172a", weight: 1.2, fillColor: fill, fillOpacity: 0.8 })
+        .bindPopup(`<b>${p.sector}</b> (${p.corridor})<br/>HARERA Projects: <b>${p.total}</b><br/>Active: ${p.active} | Lapsed: ${p.lapsed}`).addTo(hareraLayer);
+    });
+
+    const cGrid = document.getElementById("collectorPdfGrid");
+    cGrid.innerHTML = (bootstrapData.collector_pdfs || []).map(pdf => `
+      <a href="${pdf.url}" target="_blank" class="flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300">
+        <div>
+          <p class="font-bold text-slate-800">${pdf.tehsil}</p>
+          <p class="text-[10px] text-slate-500">FY 2026-27 Signed PDF • ${pdf.size_mb} MB</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold">Open PDF ↗</span>
+      </a>`).join("");
+
+    document.getElementById("latLonInput").value = "28.4507, 77.0738";
+    runFeasibilityAnalysis(false);
+  }
+
+  function jumpToSector() {
+    const sec = document.getElementById("sectorJump").value;
+    if (!sec || !bootstrapData?.sectors?.[sec]) return;
+    const c = bootstrapData.sectors[sec];
+    clearKhasraSelection();
+    currentSite = { lat: c.lat, lon: c.lon, polygon: null };
+    document.getElementById("latLonInput").value = `${c.lat.toFixed(5)}, ${c.lon.toFixed(5)}`;
+    map.setView([c.lat, c.lon], 14);
+    runFeasibilityAnalysis(false);
+  }
+
+  function analyzeFromLatLonInput() {
+    const raw = document.getElementById("latLonInput").value.trim();
+    const parts = raw.split(/[,\s]+/).map(Number).filter(n => !isNaN(n));
+    if (parts.length < 2) { alert("Enter valid coordinates like: 28.4507, 77.0738"); return; }
+    clearKhasraSelection();
+    currentSite = { lat: parts[0], lon: parts[1], polygon: null };
+    map.setView([parts[0], parts[1]], 15);
+    runFeasibilityAnalysis(false);
+  }
+
+  function rerunCurrentSite() { runFeasibilityAnalysis(false); }
+
+  async function runFeasibilityAnalysis(fromPolygon) {
+    const r = await fetch("/api/feasibility/analyze", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(buildFeasibilityPayload(fromPolygon)),
+    });
+    if (!r.ok) { alert("Analysis failed."); return; }
+    lastAnalysis = await r.json();
+    if (fromPolygon && lastAnalysis.site?.area_acres) {
+      document.getElementById("inAcres").value = lastAnalysis.site.area_acres;
+    }
+    renderMapSiteOverlay(lastAnalysis);
+    renderDossier(lastAnalysis);
+  }
+
+  function renderMapSiteOverlay(d) {
+    sitePinLayer.clearLayers();
+    const { lat, lon, nearest_sector, corridor, area_acres } = d.site;
+    const radM = (d.harera_supply.radius_km || 5) * 1000;
+
+    radiusCircle = L.circle([lat, lon], { radius: radM, color: "#10b981", weight: 2, dashArray: "6,6", fillOpacity: 0.04 }).addTo(sitePinLayer);
+
+    const khPopup = (d.site.khasra_numbers || []).length ? `<br/>Khasra: <b>${d.site.khasra_numbers.slice(0, 5).join(", ")}</b>` : "";
+    const villPopup = (d.site.revenue_villages || []).length ? `<br/>Village: ${d.site.revenue_villages[0]}${(d.site.tehsils || []).length ? " (" + d.site.tehsils[0] + ")" : ""}` : "";
+    L.circleMarker([lat, lon], { radius: 9, color: "#ffffff", weight: 3, fillColor: "#dc2626", fillOpacity: 1 })
+      .bindPopup(`<b>Selected Site</b><br/>Near ${nearest_sector} (${corridor})${khPopup}${villPopup}<br/>Area: ${area_acres} Acres`).addTo(sitePinLayer).openPopup();
+
+    poiLayer.clearLayers();
+    const catColors = { "Hospital": "#e11d48", "School": "#2563eb", "Mall / Retail": "#9333ea", "Metro/Rail Station": "#0284c7" };
+    Object.entries(d.marketability.poi_summary.nearest || {}).forEach(([cat, items]) => {
+      items.forEach(p => {
+        L.circleMarker([p.lat, p.lon], { radius: 4.5, color: "#ffffff", weight: 1, fillColor: catColors[cat] || "#475569", fillOpacity: 0.9 })
+          .bindPopup(`<b>${p.name}</b><br/>${cat} • ${p.distance_km} km away`).addTo(poiLayer);
+      });
+    });
+  }
+
+  function renderDossier(d) {
+    const s = d.site, rf = d.regulatory_flags, m = d.marketability, hs = d.harera_supply, tod = d.transit_tod || {};
+
+    document.getElementById("corridorBadge").textContent = `${s.corridor} • ${s.nearest_sector} (${s.nearest_sector_dist_km} km)`;
+    document.getElementById("siteTitle").textContent = `${s.nearest_sector} Land Parcel (${s.lat}, ${s.lon})`;
+    document.getElementById("siteSub").textContent = `Area Source: ${s.area_source} • Approach Road: ${s.road_width_m} m`;
+    document.getElementById("marketScore").textContent = `${m.score}/100`;
+
+    document.getElementById("ovFdpZone").textContent = rf.fdp_2031_landuse || "--";
+
+    const mp = d.master_plan_details || {};
+    document.getElementById("mpDetailZone").textContent = mp.zone_name || rf.fdp_2031_landuse || "--";
+    document.getElementById("mpDetailMethod").textContent = `${mp.detection_method || "FDP 2031"} • Source: ${mp.source_label || "DTCP Haryana"}`;
+    document.getElementById("mpDetailBadge").textContent = `TOD: ${rf.tod_tier || "Check"} • Overlay: ${(mp.overlay_mode || "none").toUpperCase()}`;
+    document.getElementById("mpDetailNotes").textContent = mp.zone_notes || "";
+
+    const opSt = tod.nearest_operational_station || {};
+    const anySt = tod.nearest_any_station || {};
+    document.getElementById("mpDetailOverlays").innerHTML = `
+      <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
+        <p class="text-[10px] font-bold text-slate-400 uppercase">Haryana TOD & Metro Proximity</p>
+        <p class="font-semibold text-slate-800 mt-0.5">${escHtml(rf.metro_tod_status || "—")}</p>
+        <p class="text-[10px] text-slate-600 mt-0.5">Operational: <b>${escHtml(opSt.name || "—")}</b> (${opSt.distance_km ?? "—"} km)</p>
+        ${anySt.name && anySt.name !== opSt.name ? `<p class="text-[10px] text-indigo-700">Nearest Approved/UC: <b>${escHtml(anySt.name)}</b> (${anySt.distance_km} km)</p>` : ""}
+      </div>
+      <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
+        <p class="text-[10px] font-bold text-slate-400 uppercase">Corridor & Special Policy Zones</p>
+        <p class="font-semibold text-slate-800 mt-0.5">${escHtml(mp.corridor || s.corridor)} • ${escHtml(mp.nearest_sector || s.nearest_sector)}</p>
+        <p class="text-[10px] text-slate-600 mt-0.5">${escHtml(rf.rrts_tod_status || "")}</p>
+        <p class="text-[10px] text-slate-500">${mp.global_city_300_far ? "Inside Global City 300 FAR Zone" : "Standard Haryana Building Code 2026 / TOD Rules"}</p>
+      </div>`;
+
+    const eligList = mp.eligible_typologies || [];
+    document.getElementById("mpDetailTypologies").innerHTML = eligList.length
+      ? `<p class="text-[10px] font-bold uppercase text-slate-500">Eligible / Conditional Typologies (${s.area_acres} Ac)</p>` +
+        eligList.map(t => `<div class="flex items-center justify-between py-1 px-2 rounded bg-slate-50 border border-slate-100"><span class="font-semibold text-slate-800">${escHtml(t.typology)} <span class="text-[10px] text-slate-500">(${escHtml(t.eligibility)})</span></span><span class="font-mono text-[10px] text-indigo-800 font-bold">FAR ${t.base_far}→${t.max_far_with_tdr} • GC ${t.max_ground_coverage_pct}% • Max ${t.max_far_sqft.toLocaleString("en-IN")} sf</span></div>`).join("")
+      : `<p class="text-[11px] text-slate-400">Adjust parcel area or road width to check eligible typologies.</p>`;
+
+    const khList = s.khasra_numbers || [];
+    const villList = s.revenue_villages || [];
+    const tehList = s.tehsils || [];
+    const uqList = s.uq_ids || [];
+    const khEl = document.getElementById("ovKhasraInfo");
+    if (khList.length || villList.length) {
+      let khHtml = khList.length ? `Khasra: ${khList.join(", ")}` : "Unnumbered parcel";
+      if (villList.length) khHtml += ` • Village: ${villList.join(", ")}`;
+      if (tehList.length) khHtml += ` (${tehList.join(", ")})`;
+      if (uqList.length === 1) khHtml += `<span class="block text-[10px] font-mono font-normal text-slate-500 mt-0.5">UQ: ${uqList[0]}</span>`;
+      khEl.innerHTML = khHtml;
+    } else {
+      khEl.textContent = "No Khasra match at this point (click inside a cyan parcel)";
+    }
+
+    document.getElementById("ovAreaAcres").textContent = `${s.area_acres} Acres`;
+    document.getElementById("ovAreaSqyd").textContent = `${s.area_sqyd.toLocaleString("en-IN")} Sq.yd (${Math.round(s.area_sqft).toLocaleString("en-IN")} Sq.ft)`;
+    document.getElementById("ovMetroKm").textContent = rf.nearest_metro_km !== null ? `${rf.nearest_metro_km} km` : "N/A";
+    document.getElementById("ovTodFlag").textContent = `${rf.tod_tier || ""} TOD • Op: ${rf.nearest_operational_metro_km ?? "--"} km`;
+    document.getElementById("ovHareraTotal").textContent = `${hs.total_projects} (${hs.same_sector_count} Local)`;
+    document.getElementById("ovHareraLapsed").textContent = `${hs.lapsed_projects} Lapsed (${hs.lapsed_pct}%)`;
+    document.getElementById("ovGlobalCity").textContent = rf.global_city_300_far ? "Inside Global City 300 FAR" : "Outside Global City Zone";
+    document.getElementById("ovRrts").textContent = rf.rrts_tod_status;
+
+    const cats = ["Hospital", "School", "Mall / Retail", "Metro/Rail Station"];
+    document.getElementById("poiCountsGrid").innerHTML = cats.map(c => `
+      <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+        <p class="text-[10px] font-bold text-slate-500">${c}</p>
+        <p class="font-extrabold text-slate-900 mt-0.5">${m.poi_summary.within_3km?.[c] || 0} <span class="text-[10px] font-normal text-slate-500">(3 km)</span> / ${m.poi_summary.within_5km?.[c] || 0} <span class="text-[10px] font-normal text-slate-500">(5 km)</span></p>
+      </div>`).join("");
+
+    const nearLines = cats.map(c => {
+      const list = (m.poi_summary.nearest?.[c] || []).slice(0, 3).map(x => `${x.name} (${x.distance_km} km)`).join(" • ");
+      return list ? `<p><strong class="text-slate-700">${c}:</strong> <span class="text-slate-600">${list}</span></p>` : "";
+    }).join("");
+    document.getElementById("nearestPoisList").innerHTML = nearLines || `<p class="text-slate-400">No POIs mapped within 8 km.</p>`;
+
+    document.getElementById("catalystsList").innerHTML = (m.catalysts || []).map(c => {
+      const badge = c.in_influence_zone
+        ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">IN ZONE</span>`
+        : `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold text-[10px]">${c.distance_km} km</span>`;
+      return `
+        <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-200">
+          <div>
+            <p class="font-bold text-slate-800">${c.name}</p>
+            <p class="text-[10px] text-slate-500">${c.type} • <b>${c.stage}</b> • Source: ${c.source}</p>
+          </div>
+          ${badge}
+        </div>`;
+    }).join("");
+
+    document.getElementById("disclaimerBox").textContent = `Note: ${rf.disclaimer}`;
+
+    // Tab 2: Regulatory & Development Feasibility Table (NO VALUATION)
+    document.getElementById("hbuTableBody").innerHTML = (d.hbu_matrix || []).map(row => {
+      const cls = row.eligibility === "Eligible"
+        ? "bg-emerald-100 text-emerald-800"
+        : row.eligibility === "Conditional"
+        ? "bg-amber-100 text-amber-800"
+        : "bg-slate-200 text-slate-600";
+      return `
+        <tr class="hover:bg-slate-50 ${row.eligibility === 'Ineligible' ? 'opacity-60' : ''}">
+          <td class="px-3 py-2.5">
+            <p class="font-bold text-slate-900">${row.typology}</p>
+            <p class="text-[10px] text-slate-500">Min ${row.min_area_acres} Ac • ${row.reason}</p>
+          </td>
+          <td class="px-3 py-2.5"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${cls}">${row.eligibility}</span></td>
+          <td class="px-3 py-2.5 font-mono text-[11px]"><b>${row.max_ground_coverage_pct}%</b><br/><span class="text-slate-500">${row.max_gc_sqft.toLocaleString("en-IN")} sf</span></td>
+          <td class="px-3 py-2.5 font-mono text-[11px]"><b>${row.base_far}%</b><br/><span class="text-slate-500">${row.base_far_sqft.toLocaleString("en-IN")} sf</span></td>
+          <td class="px-3 py-2.5 font-mono text-[11px]"><b class="text-indigo-800">${row.max_far_with_tdr}%</b><br/><span class="text-slate-600">${row.max_far_sqft.toLocaleString("en-IN")} sf</span></td>
+          <td class="px-3 py-2.5 text-[10px] text-slate-600">${row.parking_norm || "As per HBC 2026"}</td>
+        </tr>`;
+    }).join("");
+
+    // Tab 3: HARERA Locality Comps
+    document.getElementById("hrTotal").textContent = hs.total_projects;
+    document.getElementById("hrSameSec").textContent = hs.same_sector_count || 0;
+    document.getElementById("hrActive").textContent = hs.active_projects;
+    document.getElementById("hrLapsed").textContent = `${hs.lapsed_projects} (${hs.lapsed_pct}%)`;
+
+    document.getElementById("topBuildersWrap").innerHTML = (hs.top_builders || []).map(b =>
+      `<span class="px-2 py-0.5 rounded-lg bg-slate-100 border border-slate-200 font-semibold text-[11px]">${b.builder} (${b.projects})</span>`
+    ).join("") || `<span class="text-slate-400">No builders in radius.</span>`;
+
+    document.getElementById("launchTimelineWrap").innerHTML = Object.entries(hs.launch_timeline || {}).map(([yr, cnt]) =>
+      `<span class="px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-800 font-bold text-[10px]">${yr}: ${cnt}</span>`
+    ).join("");
+
+    renderCompsTable();
+    renderOwnershipTab(d);
+  }
+
+  function renderCompsTable() {
+    if (!lastAnalysis) return;
+    const locF = document.getElementById("compLocalityFilter").value;
+    const statusF = document.getElementById("compStatusFilter").value;
+    const q = document.getElementById("compSearch").value.trim().toLowerCase();
+    const list = (lastAnalysis.harera_supply.projects || []).filter(p => {
+      if (locF !== "ALL" && p.locality_match !== locF) return false;
+      if (statusF !== "ALL" && p.status !== statusF) return false;
+      if (q && !(p.project_name.toLowerCase().includes(q) || (p.builder || "").toLowerCase().includes(q) || (p.sector || "").toLowerCase().includes(q) || (p.location || "").toLowerCase().includes(q) || (p.project_id || "").toLowerCase().includes(q))) return false;
+      return true;
+    });
+
+    document.getElementById("compsTableBody").innerHTML = list.length ? list.map(p => {
+      const badge = p.status === "Lapsed"
+        ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold text-[10px]">Lapsed</span>`
+        : `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">Active</span>`;
+      const tierCls = p.locality_match === "Same Sector / Locality"
+        ? "bg-indigo-100 text-indigo-800"
+        : (p.locality_match === "Same Corridor" ? "bg-sky-100 text-sky-800" : "bg-slate-100 text-slate-600");
+      const firstLink = (p.links || []).find(u => u && u.startsWith("http"));
+      const linkHtml = firstLink ? `<a href="${firstLink}" target="_blank" class="text-indigo-700 font-bold hover:underline">HARERA ↗</a>` : `<span class="text-slate-400">--</span>`;
+      return `
+        <tr class="hover:bg-slate-50">
+          <td class="px-3 py-2">
+            <p class="font-bold text-slate-900">${escHtml(p.project_name)}</p>
+            <p class="text-[10px] font-mono text-slate-500">${escHtml(p.project_id)} • Valid: ${escHtml(p.valid_upto || 'NA')}</p>
+          </td>
+          <td class="px-3 py-2 text-[11px] text-slate-700">${escHtml(p.builder)}</td>
+          <td class="px-3 py-2 text-[11px]">
+            <b>${escHtml(p.sector)}</b> • <span class="text-slate-600">${p.distance_km} km</span><br/>
+            <span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${tierCls}">${escHtml(p.locality_match || "Catchment")}</span>
+          </td>
+          <td class="px-3 py-2">${badge}</td>
+          <td class="px-3 py-2">${linkHtml}</td>
+        </tr>`;
+    }).join("") : `<tr><td colspan="5" class="px-3 py-6 text-center text-slate-400">No matching HARERA projects found for this filter.</td></tr>`;
+  }
+
+  // ==================== ON-DEMAND KHASRA OWNERSHIP MODULE ====================
+  let activeOwnershipRecords = [];
+  let activeOwnershipMap = {};
+  let activeOwnerIdx = 0;
+  let lastUploadedDocMeta = { source_file: "", source_original_name: "" };
+
+  function escHtml(val) {
+    return String(val ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  }
+  function copyVal(text, btn) {
+    if (!text) return;
+    navigator.clipboard.writeText(text).then(() => {
+      if (!btn) return;
+      const old = btn.textContent; btn.textContent = "Copied!";
+      setTimeout(() => btn.textContent = old, 1100);
+    });
+  }
+  function getActiveParcelMeta() {
+    if (activeOwnershipRecords.length && activeOwnershipRecords[activeOwnerIdx]) return activeOwnershipRecords[activeOwnerIdx];
+    const s = lastAnalysis?.site || {};
+    return {
+      uq: (s.uq_ids || [])[0] || "", district: (s.districts || [])[0] || "Gurugram",
+      tehsil: (s.tehsils || [])[0] || "", village: (s.revenue_villages || [])[0] || "",
+      murabba: "", khasra_no: "", khasra_label: (s.khasra_numbers || [])[0] || "",
+      polygon_area_acres: s.area_acres || 0, lat: s.lat, lon: s.lon,
+    };
+  }
+  function copyAllLookupKeys(btn) {
+    const p = getActiveParcelMeta();
+    copyVal([
+      `District: ${p.district || "Gurugram"}`, `Tehsil: ${p.tehsil || "NA"}`, `Village: ${p.village || "NA"}`,
+      `Mustil/Murabba: ${p.murabba || "0"}`, `Khasra/Killa: ${p.khasra_no || p.khasra_label || "NA"}`, `UQ ID: ${p.uq || "NA"}`
+    ].join("\n"), btn);
+  }
+
+  function renderOwnershipTab(d) {
+    const gem = d.ownership?.gemini || {};
+    const pill = document.getElementById("ownGeminiPill");
+    if (gem.ready) {
+      pill.textContent = `AI Ready (${gem.model})`;
+      pill.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800";
+    } else if (!gem.has_sdk) {
+      pill.textContent = "Install google-genai (Manual Mode)";
+      pill.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800";
+    } else {
+      pill.textContent = "Add GEMINI_API_KEY in .env (Manual Mode)";
+      pill.className = "px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800";
+    }
+
+    activeOwnershipRecords = d.site?.khasra_records || [];
+    activeOwnershipMap = d.ownership?.records || {};
+    if (activeOwnerIdx >= activeOwnershipRecords.length) activeOwnerIdx = 0;
+
+    const cachedCnt = Object.keys(activeOwnershipMap).length;
+    document.getElementById("ownTabBadge").textContent = String(cachedCnt);
+    document.getElementById("ovOwnJumpBtn").textContent = cachedCnt
+      ? `✅ ${cachedCnt} Cached Ownership Record(s) — View in Tab 5 →`
+      : "Fetch / Attach Jamabandi Ownership →";
+
+    const switcher = document.getElementById("ownParcelSwitcher");
+    if (activeOwnershipRecords.length > 1) {
+      switcher.classList.remove("hidden");
+      switcher.innerHTML = activeOwnershipRecords.map((rec, idx) => {
+        const isCached = Boolean(activeOwnershipMap[rec.uq]);
+        const activeCls = idx === activeOwnerIdx ? "bg-slate-900 text-white border-slate-900" : "bg-slate-50 text-slate-800 border-slate-300";
+        return `<button type="button" onclick="activeOwnerIdx=${idx};renderActiveOwnershipParcel();" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold ${activeCls}">${isCached ? "✅ " : ""}${escHtml(rec.khasra_label || rec.uq)}</button>`;
+      }).join("");
+    } else {
+      switcher.classList.add("hidden");
+    }
+    renderActiveOwnershipParcel();
+  }
+
+  function renderActiveOwnershipParcel() {
+    const p = getActiveParcelMeta();
+    const fields = [
+      ["District", p.district || "Gurugram"], ["Tehsil", p.tehsil || "—"], ["Village", p.village || "—"],
+      ["Mustil / Murabba", p.murabba || "0"], ["Khasra / Killa", p.khasra_no || p.khasra_label || "—"], ["HARSAC UQ ID", p.uq || "—"],
+    ];
+    document.getElementById("ownLookupKeys").innerHTML = fields.map(([lbl, val]) => `
+      <div class="bg-white rounded-lg p-2 border border-cyan-200 flex items-center justify-between gap-1">
+        <div class="truncate">
+          <p class="text-[9px] font-bold uppercase text-slate-400">${escHtml(lbl)}</p>
+          <p class="font-bold text-slate-900 truncate" title="${escHtml(val)}">${escHtml(val)}</p>
+        </div>
+        ${val && val !== "—" ? `<button type="button" data-copy="${escHtml(val)}" onclick="copyVal(this.dataset.copy, this)" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[9px] font-bold shrink-0">Copy</button>` : ""}
+      </div>`).join("");
+
+    const cached = p.uq ? activeOwnershipMap[p.uq] : null;
+    const box = document.getElementById("ownCachedContainer");
+    if (cached) {
+      box.classList.remove("hidden");
+      const ownersRows = (cached.owners || []).map(o => `
+        <tr class="border-t border-slate-100">
+          <td class="px-2 py-1.5 font-semibold text-slate-900">${escHtml(o.name)}${o.name_hindi ? ` <span class="text-slate-500 font-normal">(${escHtml(o.name_hindi)})</span>` : ""}</td>
+          <td class="px-2 py-1.5 text-slate-600">${escHtml(o.father_or_husband || "—")}</td>
+          <td class="px-2 py-1.5 font-mono font-bold text-indigo-800">${escHtml(o.share_hissa || "—")}</td>
+        </tr>`).join("") || `<tr><td colspan="3" class="px-2 py-2 text-slate-400">No owner names stored.</td></tr>`;
+
+      const encBanner = cached.encumbrance_flag || (cached.encumbrance_flags || []).length
+        ? `<div class="p-2.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-900"><b>⚠️ Encumbrance / Risk Flags:</b> ${(cached.encumbrance_flags || []).map(escHtml).join(" • ") || "Marked encumbered"}</div>`
+        : `<div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold">✅ No mortgage, stay, or pending mutation flagged in cached remarks.</div>`;
+
+      const mmPct = cached.area_mismatch_pct;
+      const mmHtml = mmPct !== null && mmPct !== undefined
+        ? (Math.abs(mmPct) > 5 ? `<span class="text-rose-700 font-bold">⚠️ ${mmPct > 0 ? "+" : ""}${mmPct}% vs Map (${cached.polygon_area_acres} Ac)</span>` : `<span class="text-emerald-700 font-semibold">Matches Map (${mmPct > 0 ? "+" : ""}${mmPct}%)</span>`)
+        : "";
+
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+          <div>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">CACHED IN DB</span>
+            <span class="ml-1.5 text-[10px] font-semibold text-slate-500">${escHtml(cached.source_type)} • ${escHtml(cached.updated_at)}</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            ${cached.source_doc_url ? `<a href="${escHtml(cached.source_doc_url)}" target="_blank" class="px-2 py-1 rounded bg-slate-900 text-white text-[10px] font-bold">Open Nakal PDF ↗</a>` : ""}
+            <button type="button" data-uq="${escHtml(cached.uq)}" onclick="deleteOwnershipRecord(this.dataset.uq)" class="px-2 py-1 rounded bg-rose-100 hover:bg-rose-200 text-rose-800 text-[10px] font-bold">Delete</button>
+          </div>
+        </div>
+        ${encBanner}
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div class="p-2 rounded bg-slate-50 border border-slate-200"><p class="text-[9px] font-bold text-slate-400">Jamabandi Yr</p><p class="font-bold">${escHtml(cached.jamabandi_year || "—")}</p></div>
+          <div class="p-2 rounded bg-slate-50 border border-slate-200"><p class="text-[9px] font-bold text-slate-400">Khewat / Khatauni</p><p class="font-bold">${escHtml(cached.khewat_no || "—")} / ${escHtml(cached.khatauni_no || "—")}</p></div>
+          <div class="p-2 rounded bg-slate-50 border border-slate-200"><p class="text-[9px] font-bold text-slate-400">Cultivator / Type</p><p class="font-bold">${escHtml(cached.cultivator_kashtkar || "—")} (${escHtml(cached.land_type || "—")})</p></div>
+          <div class="p-2 rounded bg-slate-50 border border-slate-200"><p class="text-[9px] font-bold text-slate-400">Jamabandi Area</p><p class="font-bold">${escHtml(cached.area_raw_text || "—")} (${cached.area_acres_doc || 0} Ac)</p><p class="text-[9px]">${mmHtml}</p></div>
+        </div>
+        <div class="border border-slate-200 rounded-xl overflow-hidden">
+          <table class="w-full text-left text-[11px]">
+            <thead class="bg-slate-100 text-[10px] uppercase text-slate-600">
+              <tr><th class="px-2 py-1.5">Owner (Malik)</th><th class="px-2 py-1.5">Father / Husband</th><th class="px-2 py-1.5">Share (Hissa)</th></tr>
+            </thead>
+            <tbody>${ownersRows}</tbody>
+          </table>
+        </div>
+        <p><b>Mutation Status:</b> ${escHtml(cached.mutation_status || "Verify latest intkal register")}</p>
+        ${cached.remarks_kaifiyat ? `<p class="bg-amber-50 p-2 rounded border border-amber-200"><b>Kaifiyat:</b> ${escHtml(cached.remarks_kaifiyat)}</p>` : ""}
+      `;
+    } else { box.classList.add("hidden"); box.innerHTML = ""; }
+
+    const srcObj = cached || p;
+    document.getElementById("mo_uq").value = srcObj.uq || "";
+    document.getElementById("mo_district").value = srcObj.district || "Gurugram";
+    document.getElementById("mo_tehsil").value = srcObj.tehsil || "";
+    document.getElementById("mo_village").value = srcObj.village || "";
+    document.getElementById("mo_murabba").value = srcObj.murabba || "";
+    document.getElementById("mo_khasra").value = srcObj.khasra_no || "";
+    document.getElementById("mo_year").value = cached?.jamabandi_year || "";
+    document.getElementById("mo_khewat").value = cached?.khewat_no || "";
+    document.getElementById("mo_khatauni").value = cached?.khatauni_no || "";
+    document.getElementById("mo_kanal").value = cached?.area_kanal ?? 0;
+    document.getElementById("mo_marla").value = cached?.area_marla ?? 0;
+    document.getElementById("mo_sarsai").value = cached?.area_sarsai ?? 0;
+    document.getElementById("mo_cultivator").value = cached?.cultivator_kashtkar || "";
+    document.getElementById("mo_land_type").value = cached?.land_type || "";
+    document.getElementById("mo_mutation").value = cached?.mutation_status || "";
+    document.getElementById("mo_enc_flag").checked = Boolean(cached?.encumbrance_flag);
+    document.getElementById("mo_enc_flags").value = (cached?.encumbrance_flags || []).join(", ");
+    document.getElementById("mo_kaifiyat").value = cached?.remarks_kaifiyat || "";
+    lastUploadedDocMeta = { source_file: cached?.source_file || "", source_original_name: cached?.source_original_name || "" };
+
+    const wrap = document.getElementById("moOwnersWrap");
+    wrap.innerHTML = "";
+    ((cached?.owners || []).length ? cached.owners : [{ name: "", father_or_husband: "", share_hissa: "" }]).forEach(o => addOwnerRow(o));
+  }
+
+  function addOwnerRow(o = {}) {
+    const row = document.createElement("div");
+    row.className = "grid grid-cols-12 gap-1.5 items-center mo-owner-row";
+    row.innerHTML = `
+      <input class="col-span-5 rounded border border-slate-300 px-2 py-1 mo-o-name" placeholder="Owner name" value="${escHtml(o.name || "")}" />
+      <input class="col-span-4 rounded border border-slate-300 px-2 py-1 mo-o-father" placeholder="S/o or W/o" value="${escHtml(o.father_or_husband || "")}" />
+      <input class="col-span-2 rounded border border-slate-300 px-2 py-1 mo-o-share" placeholder="1/4" value="${escHtml(o.share_hissa || "")}" />
+      <button type="button" onclick="this.parentElement.remove()" class="col-span-1 text-rose-600 font-bold hover:text-rose-800">✕</button>`;
+    document.getElementById("moOwnersWrap").appendChild(row);
+  }
+
+  async function uploadAndParseNakal() {
+    const fInput = document.getElementById("ownFileInput");
+    if (!fInput.files.length) { alert("Select a Jamabandi Nakal PDF or image first."); return; }
+    const p = getActiveParcelMeta();
+    const btn = document.getElementById("ownParseBtn");
+    const st = document.getElementById("ownUploadStatus");
+    btn.disabled = true; btn.textContent = "Parsing Nakal...";
+    st.classList.remove("hidden"); st.textContent = "⏳ Extracting ownership details with Gemini...";
+
+    const fd = new FormData();
+    fd.append("file", fInput.files[0]); fd.append("uq", p.uq || "");
+    fd.append("district", p.district || "Gurugram"); fd.append("tehsil", p.tehsil || "");
+    fd.append("village", p.village || ""); fd.append("murabba", p.murabba || "");
+    fd.append("khasra_no", p.khasra_no || ""); fd.append("khasra_label", p.khasra_label || "");
+    fd.append("source_type", document.getElementById("ownSourceType").value);
+    fd.append("polygon_area_acres", String(p.polygon_area_acres || lastAnalysis?.site?.area_acres || 0));
+    fd.append("lat", p.lat !== undefined && p.lat !== null ? String(p.lat) : "");
+    fd.append("lon", p.lon !== undefined && p.lon !== null ? String(p.lon) : "");
+
+    try {
+      const r = await fetch("/api/ownership/extract-and-save", { method: "POST", body: fd });
+      const d = await r.json();
+      if (!r.ok) {
+        if (d.saved_file) { lastUploadedDocMeta = { source_file: d.saved_file, source_original_name: d.saved_original_name || "" }; document.getElementById("ownManualDetails").open = true; }
+        st.innerHTML = `<span class="text-rose-700 font-bold">⚠️ ${escHtml(d.detail || r.statusText)}</span>` + (d.source_doc_url ? ` <a href="${escHtml(d.source_doc_url)}" target="_blank" class="underline text-indigo-700 ml-1">Open file ↗</a>` : "");
+        return;
+      }
+      const saved = d.record;
+      activeOwnershipMap[saved.uq] = saved;
+      if (lastAnalysis?.ownership) lastAnalysis.ownership.records = activeOwnershipMap;
+      fInput.value = "";
+      st.innerHTML = `<span class="text-emerald-700 font-bold">✅ Extracted & cached for ${escHtml(saved.khasra_label || saved.uq)}</span>`;
+      renderOwnershipTab(lastAnalysis); refreshSavedOwnershipList();
+    } catch (e) {
+      st.innerHTML = `<span class="text-rose-700 font-bold">Network error: ${escHtml(e.message)}</span>`;
+    } finally { btn.disabled = false; btn.textContent = "✨ Parse & Save to Cache"; }
+  }
+
+  async function saveManualOwnership() {
+    const p = getActiveParcelMeta();
+    const owners = Array.from(document.querySelectorAll(".mo-owner-row")).map(el => ({
+      name: el.querySelector(".mo-o-name").value.trim(),
+      father_or_husband: el.querySelector(".mo-o-father").value.trim(),
+      share_hissa: el.querySelector(".mo-o-share").value.trim(),
+    })).filter(o => o.name);
+    const encList = document.getElementById("mo_enc_flags").value.split(",").map(s => s.trim()).filter(Boolean);
+    const payload = {
+      uq: document.getElementById("mo_uq").value.trim() || p.uq || "",
+      district: document.getElementById("mo_district").value.trim() || "Gurugram",
+      tehsil: document.getElementById("mo_tehsil").value.trim(),
+      village: document.getElementById("mo_village").value.trim(),
+      murabba: document.getElementById("mo_murabba").value.trim(),
+      khasra_no: document.getElementById("mo_khasra").value.trim(),
+      khasra_label: p.khasra_label || "",
+      jamabandi_year: document.getElementById("mo_year").value.trim(),
+      khewat_no: document.getElementById("mo_khewat").value.trim(),
+      khatauni_no: document.getElementById("mo_khatauni").value.trim(),
+      owners,
+      cultivator_kashtkar: document.getElementById("mo_cultivator").value.trim(),
+      area_kanal: parseFloat(document.getElementById("mo_kanal").value) || 0,
+      area_marla: parseFloat(document.getElementById("mo_marla").value) || 0,
+      area_sarsai: parseFloat(document.getElementById("mo_sarsai").value) || 0,
+      polygon_area_acres: p.polygon_area_acres || lastAnalysis?.site?.area_acres || 0,
+      land_type: document.getElementById("mo_land_type").value.trim(),
+      mutation_status: document.getElementById("mo_mutation").value.trim(),
+      encumbrance_flag: document.getElementById("mo_enc_flag").checked || encList.length > 0,
+      encumbrance_flags: encList,
+      remarks_kaifiyat: document.getElementById("mo_kaifiyat").value.trim(),
+      source_type: document.getElementById("ownSourceType").value,
+      source_file: lastUploadedDocMeta.source_file || "",
+      source_original_name: lastUploadedDocMeta.source_original_name || "",
+      ai_confidence: "Manual",
+      lat: p.lat ?? null, lon: p.lon ?? null,
+    };
+    const r = await fetch("/api/ownership/save-manual", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+    const d = await r.json();
+    if (!r.ok) { alert("Save failed: " + (d.detail || r.statusText)); return; }
+    activeOwnershipMap[d.record.uq] = d.record;
+    if (lastAnalysis?.ownership) lastAnalysis.ownership.records = activeOwnershipMap;
+    renderOwnershipTab(lastAnalysis); refreshSavedOwnershipList();
+  }
+
+  async function deleteOwnershipRecord(uq) {
+    if (!uq || !confirm("Delete this cached ownership record?")) return;
+    const r = await fetch(`/api/ownership/delete?uq=${encodeURIComponent(uq)}`, { method: "DELETE" });
+    if (!r.ok) { alert("Delete failed."); return; }
+    delete activeOwnershipMap[uq];
+    if (lastAnalysis) renderOwnershipTab(lastAnalysis);
+    refreshSavedOwnershipList();
+  }
+
+  async function refreshSavedOwnershipList() {
+    const q = (document.getElementById("ownSavedSearch")?.value || "").trim();
+    const r = await fetch(`/api/ownership/saved${q ? `?q=${encodeURIComponent(q)}` : ""}`);
+    if (!r.ok) return;
+    const d = await r.json();
+    const items = d.items || [];
+    document.getElementById("ownSavedTableBody").innerHTML = items.length ? items.map(it => {
+      const ownersTxt = (it.owners || []).map(o => o.name).join(", ") || "—";
+      const flagBadge = it.encumbrance_flag ? `<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-bold text-[9px]">Flagged</span>` : `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[9px]">Clear</span>`;
+      const jumpBtn = it.lat && it.lon ? `<button type="button" onclick="jumpToSavedParcel(${it.lat}, ${it.lon})" class="px-1.5 py-0.5 rounded bg-slate-900 text-white font-bold text-[9px]">Map</button>` : "";
+      return `
+        <tr class="hover:bg-slate-50">
+          <td class="px-3 py-2"><b>${escHtml(it.khasra_label || it.khasra_no)}</b><br/><span class="text-slate-500">${escHtml(it.village)} (${escHtml(it.tehsil)})</span></td>
+          <td class="px-3 py-2">${escHtml(ownersTxt)}<br/><span class="text-slate-400">Khewat: ${escHtml(it.khewat_no || "—")} • ${escHtml(it.jamabandi_year || "")}</span></td>
+          <td class="px-3 py-2">${escHtml(it.area_raw_text || "—")}<br/><span class="text-slate-500">${it.area_acres_doc || 0} Ac</span></td>
+          <td class="px-3 py-2">${flagBadge}</td>
+          <td class="px-3 py-2 text-right space-x-1">
+            ${jumpBtn}
+            ${it.source_doc_url ? `<a href="${escHtml(it.source_doc_url)}" target="_blank" class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold text-[9px]">PDF</a>` : ""}
+            <button type="button" data-uq="${escHtml(it.uq)}" onclick="deleteOwnershipRecord(this.dataset.uq)" class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-bold text-[9px]">Del</button>
+          </td>
+        </tr>`;
+    }).join("") : `<tr><td colspan="5" class="px-3 py-5 text-center text-slate-400">No ownership records cached yet.</td></tr>`;
+  }
+
+  function jumpToSavedParcel(lat, lon) {
+    clearKhasraSelection();
+    currentSite = { lat, lon, polygon: null };
+    document.getElementById("latLonInput").value = `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+    map.setView([lat, lon], 17);
+    runFeasibilityAnalysis(false);
+  }
+
+  initMap();
+  loadBootstrap();
+</script>
+<script src="/static/up_layer.js"></script>
+</body>
+</html>
