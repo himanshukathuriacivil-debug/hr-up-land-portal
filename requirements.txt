@@ -1,0 +1,11 @@
+﻿fastapi
+uvicorn[standard]
+requests
+pillow
+pydantic
+shapely
+python-docx
+pyarrow
+geopandas
+cryptography
+python-multipart
