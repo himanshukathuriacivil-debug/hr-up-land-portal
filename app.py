@@ -98,6 +98,42 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+import base64, os, secrets
+from fastapi import Request
+from fastapi.responses import Response
+
+@app.middleware("http")
+async def basic_auth_middleware(request: Request, call_next):
+    # Allow Render's internal health checks (HEAD /)
+    if request.method == "HEAD":
+        return await call_next(request)
+
+    users_env = os.getenv("PORTAL_USERS", "").strip()
+    if not users_env:
+        return await call_next(request)  # No auth if env var is unset (e.g., local PC)
+
+    valid_users = {}
+    for pair in users_env.split(","):
+        if ":" in pair:
+            u, p = pair.strip().split(":", 1)
+            valid_users[u.strip()] = p.strip()
+
+    auth = request.headers.get("Authorization", "")
+    if auth.startswith("Basic "):
+        try:
+            decoded = base64.b64decode(auth.split(" ", 1)[1]).decode("utf-8")
+            username, password = decoded.split(":", 1)
+            expected = valid_users.get(username)
+            if expected is not None and secrets.compare_digest(password, expected):
+                return await call_next(request)
+        except Exception:
+            pass
+
+    return Response(
+        content="Unauthorized — Company Login Required",
+        status_code=401,
+        headers={"WWW-Authenticate": 'Basic realm="Land Intelligence Portal"'},
+    )
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 SQFT_PER_ACRE = 43560.0
@@ -609,6 +645,41 @@ def _extract_khasra_meta(props: dict, uid: str = "") -> dict:
         ),
         substr_keys=("murr", "murab", "mustil", "musteel", "rect"),
         exclude_substrs=("area", "len", "code"),
+    )import base64, os, secrets
+from fastapi import Request
+from fastapi.responses import Response
+
+@app.middleware("http")
+async def basic_auth_middleware(request: Request, call_next):
+    # Allow Render's internal health checks (HEAD /)
+    if request.method == "HEAD":
+        return await call_next(request)
+
+    users_env = os.getenv("PORTAL_USERS", "").strip()
+    if not users_env:
+        return await call_next(request)  # No auth if env var is unset (e.g., local PC)
+
+    valid_users = {}
+    for pair in users_env.split(","):
+        if ":" in pair:
+            u, p = pair.strip().split(":", 1)
+            valid_users[u.strip()] = p.strip()
+
+    auth = request.headers.get("Authorization", "")
+    if auth.startswith("Basic "):
+        try:
+            decoded = base64.b64decode(auth.split(" ", 1)[1]).decode("utf-8")
+            username, password = decoded.split(":", 1)
+            expected = valid_users.get(username)
+            if expected is not None and secrets.compare_digest(password, expected):
+                return await call_next(request)
+        except Exception:
+            pass
+
+    return Response(
+        content="Unauthorized — Company Login Required",
+        status_code=401,
+        headers={"WWW-Authenticate": 'Basic realm="Land Intelligence Portal"'},
     )
     khasra = _pick(
         (
